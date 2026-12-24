@@ -1,6 +1,5 @@
 const walkGoals = {
   5: [0.45, 23.9, 0.12],
-  6: [36.6, 40.53, 0.39],
   9: [-42, 95.8, 0.52],
   10: [29.14, 150.79, 0.4],
   11: [-1, 151, 0.42],
@@ -18,7 +17,7 @@ const aboveDining = ([x, y, z]) =>
   z > 0.551 && z < 8.0 && x > -176 && x < -142.9 && y > -137 && y < -117.7;
 // The terrace and the auditorium share X/Y. Retain the terrace on the outdoor grid
 // and use a separate walk network below it, including both south entrances.
-const upperFloor = (p) => onOtherLevel(p) || aboveDining(p) || inAuditorium(p);
+const upperFloor = (p) => onOtherLevel(p) || aboveDining(p) || inAuditorium(p) || lexueLevel(p);
 class IndoorWalk {
   constructor(nav, room = 'library') {
     this.nav = nav;
@@ -73,6 +72,42 @@ class IndoorWalk {
       }
       if (Math.abs(p[2] - endZ) > 0.22) throw new Error(room + ' level mismatch ' + [p, endZ].join('/'));
     };
+    if (room === 'lexue') {
+      // Survey 142. Each pair of flights has its own landing pinned to the mesh.
+      const z = [0.166, 4.196, 8.246, 12.296, 16.346];
+      span(
+        z[0],
+        [
+          [76, 35.92],
+          [80, 35.92],
+          [82.59, 35.461],
+          [85.06, 35.461],
+        ],
+        z[0],
+        true,
+      );
+      for (let j = 1; j < z.length; j++) {
+        span(
+          z[j - 1],
+          [
+            [82.59, 35.461],
+            [82.59, 40.031],
+            [85.06, 40.031],
+            [85.06, 35.461],
+          ],
+          z[j],
+        );
+        span(z[j], [
+          [85.06, 35.461],
+          [82.59, 35.461],
+          [80, 35.92],
+          [76, 35.92],
+          [36.6, 35.92],
+          [33.8, 35.92],
+        ]);
+      }
+      return;
+    }
     if (room === 'auditorium') {
       // The center aisle and side aisles meet north of the first row.
       for (const sign of [-1, 1]) {
@@ -482,6 +517,10 @@ class AcrossCampus {
     return this.food;
   }
   indoor(point) {
+    if (lexueLevel(point)) {
+      if (!this.lexue) this.lexue = new IndoorWalk(this, 'lexue');
+      return this.lexue;
+    }
     if (inAuditorium(point)) {
       if (!this.hall) this.hall = new IndoorWalk(this, 'auditorium');
       return this.hall;

@@ -62,7 +62,7 @@ assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] 
 assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
 for z in zones:
     z.update(parts[z["file"]])
-    assert 1 <= z["spot"] <= 55 and all(1 <= n <= 55 for n in z["spots"])
+    assert 1 <= z["spot"] <= 59 and all(1 <= n <= 59 for n in z["spots"])
 for c in cameras:
     assert c["zones"] and all(1 <= i <= 15 for i in c["zones"]) and len(c["pose"]) == 8
 assert db["sourceRanges"] and db["colliders"] > 0
@@ -106,6 +106,16 @@ def partition():
                 & (xyz[:, 1] > 79)
                 & (xyz[:, 1] < 96)
                 & (xyz[:, 2] < 4.25)
+            )
+        elif zone == 3:
+            x, y, z = raw[begin:end, :12].copy().view("<f4").T
+            active[begin:end] |= ((x > 79) & (y > 33) & (y < 43)) | (
+                (np.abs(np.abs(x) - 29.4) < 3) & (y > 30) & (y < 80) & (z < 6)
+            )
+        elif zone == 7:
+            x, y, z = raw[begin:end, :12].copy().view("<f4").T
+            active[begin:end] |= (
+                (np.abs(x + 28.92) < 4.6) & (y > 12) & (y < 31) & (z < 9)
             )
         elif zone == 9:
             xyz = raw[begin:end, :12].copy().view("<f4")

@@ -140,8 +140,13 @@ function inCarPark(x, y) {
     v = b * 0.977189 - a * 0.21237;
   return u > -3.79 && u < 52.43 && v > -0.165 && v < 31.27;
 }
-// Ground floor underneath the Wanyou platform. Do not snap to the terrace
-// simply because the two positions have the same horizontal coordinates.
+// The outer gallery crosses the ground-floor passage. Retain altitude on every stair.
+const lexueLevel = ([x, y, z]) =>
+  z > -0.02 &&
+  z < 19.813 &&
+  ((x > 81.375 && x < 86.496 && y > 34.132 && y < 40.829) ||
+    (x > 30.377 && x < 86.496 && y > 33.72 && y < 49.31 && z > 0.617));
+// Ground floor under the terrace at Wanyou.
 const inAuditorium = ([x, y, z]) =>
   Math.abs(x) < 11.54 && y > 80.31 && y < 95.025 && z > -0.02 && z < 1.64;
 class WalkSpace {
@@ -373,6 +378,7 @@ class WalkSpace {
         f >= 0 &&
         f < 0.56 &&
         !inAuditorium([u, v, f]) &&
+        !lexueLevel([u, v, f]) &&
         space.access.near(u, v, 0.86, f) < 0
       )
         return null;

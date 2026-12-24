@@ -39,8 +39,8 @@ function check(note, P, startHeight, want) {
   }
 }
 for (let [label, cx, cy, L, D, n, stair] of [
-  ['BX', -55.61, 46.82, 54.82, 10.35, 9, 5],
-  ['LX', 56.65, 47.05, 48.8, 10.66, 8, 2],
+  ['BX', -55.61, 42.346, 54.82, 10.35, 9, 5],
+  ['LX', 56.65, 42.481, 48.8, 10.66, 8, 2],
   ['HX', 57.8, 85.47, 51.2, 10.8, 9, 5],
 ]) {
   let bay = (L - 0.72) / n,
@@ -64,10 +64,10 @@ for (let [label, cx, cy, L, D, n, stair] of [
   check(label + ' 5->1', path.slice().reverse(), 16.35, 0.166);
 }
 const journey = [
-  [47.242, 40.489],
-  [31.25, 40.489],
-  [31.25, 44.36],
-  [29.84, 47.5],
+  [47.242, 35.92],
+  [31.25, 35.92],
+  [31.25, 39.791],
+  [29.84, 42.931],
   [29.84, 79.308],
   [33.92, 79.308],
   [34.31, 79.0],
@@ -78,10 +78,10 @@ for (let j = 1; j <= 2; j++) {
   check('LX_HX ' + (j + 1) + 'F', journey, z, z);
   check('HX_LX ' + (j + 1) + 'F', [...journey].reverse(), z, z);
   const gp = [
-    [39.495, 40.473],
-    [31.25, 40.473],
-    [31.25, 44.36],
-    [29.84, 47.5],
+    [39.495, 35.904],
+    [31.25, 35.904],
+    [31.25, 39.791],
+    [29.84, 42.931],
     [29.84, 79.767],
     [19.36, 79.767],
     [11.611, 79.767],
@@ -89,10 +89,10 @@ for (let j = 1; j <= 2; j++) {
   check('LX_WY ' + (j + 1) + 'F', gp, z, z);
   check('WY_LX ' + (j + 1) + 'F', [...gp].reverse(), z, z);
   let b = [
-    [-53.55, 40.36],
-    [-31.36, 40.36],
-    [-31.36, 44.36],
-    [-28.92, 47.51],
+    [-53.55, 35.886],
+    [-31.36, 35.886],
+    [-31.36, 39.886],
+    [-28.92, 43.036],
     [-28.92, 79.87],
     [-11.65, 79.87],
   ];
@@ -571,6 +571,92 @@ pairs145(
   0.584,
   0.584,
 );
+// Straight lines test the width of the passages under the teaching blocks.
+// The first few metres of the west gallery are also visible under the gym canopy.
+for (const [tag, x, start] of [
+  ['BX', -28.92, -3.1],
+  ['LX', 29.84, 24.98],
+]) {
+  for (const dx of [0, -1, 1, -1.14, 1.14]) {
+    const a = Math.abs(dx) > 1 ? 30.65 : start;
+    pairs145(
+      tag + ' gallery ' + dx,
+      [
+        [x + dx, a],
+        [x + dx, 79.32],
+      ],
+      0.15,
+      0.165,
+    );
+  }
+}
+// East stair at the Lexue motto wall. Walk each tread, including the switchbacks.
+for (const d of [-0.35, 0, 0.35]) {
+  const a = 82.59 + d,
+    b = 85.06 + d;
+  const flights = [[a, 35.461]];
+  for (let f = 1; f <= 4; f++) {
+    flights.push([a, 40.031], [b, 40.031], [b, 35.461]);
+    if (f < 4) flights.push([a, 35.461]);
+  }
+  pairs145('LX glass stair 1–5 ' + d, flights, 0.166, 16.346);
+}
+pairs145(
+  'LX west end to east stair 3F',
+  [
+    [33.8, 35.92],
+    [80, 35.92],
+    [82.59, 35.461],
+  ],
+  8.246,
+  8.246,
+);
+pairs145(
+  'LX west end to east stair 5F',
+  [
+    [33.8, 35.92],
+    [80, 35.92],
+    [82.59, 35.461],
+  ],
+  16.346,
+  16.346,
+);
+// Walk the two risers next to the silver pier, then cross the flower bridge
+// and enter the upper arcade at Boxue. The same wall used to close both floors.
+for (const y of [17.516, 17.636, 17.703]) {
+  pairs145(
+    'Gym–Boxue flower bridge ' + y,
+    [
+      [-36.41, y],
+      [-31.633, y],
+      [-28.92, y],
+      [-28.92, 35.886],
+      [-31.36, 35.886],
+      [-31.36, 39.886],
+      [-28.92, 43.036],
+      [-28.92, 79.31],
+    ],
+    4.502,
+    4.196,
+  );
+}
+// The combined model includes the gate wall, hedges, benches and trees.
+// Check each street and connector in the same collision scene as the browser.
+const outsideRoutes = new Set([
+  'yardN',
+  'ne',
+  'eastcourtlink',
+  'bxhall',
+  'gymfront',
+  'lxhall',
+  'yardE',
+  'boxue-gallery',
+  'lexue-gallery',
+]);
+for (const way of JSON.parse(load('../reference.json')).paths) {
+  if (outsideRoutes.delete(way.key)) pairs145('Teaching area ' + way.key, way.p, 0.165, 0.165);
+}
+if (outsideRoutes.size) throw Error('Missing routes ' + [...outsideRoutes].join(', '));
 for (let k = 0; k < locations.length; k++) {
   const v = new Visitor(w);
   v.go(k);

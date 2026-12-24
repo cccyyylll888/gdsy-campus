@@ -137,11 +137,33 @@ vec3 windowBand14(vec3 shade,vec3 cam,vec3 to,float z0,float z1,vec2 a,vec2 b){
  vec3 blue=firmament(normalize(R),2.);
  vec3 env=mix(vec3(.113,.131,.112),min(blue,vec3(1.08)),smoothstep(.043,.41,R.z));
  if(reflecting==1 && r<0.)env=mix(env,probe(p,R,1.47,blue),.631);
+ // The open stair has blue solar-control glazing. The south face catches
+ // the sky above the trees. Close to the glass, see the handrails behind it.
+ if(a.x>80.0){
+  float outsideFace=1.0-step(0.0,r);
+  float upper=smoothstep(0.06,0.60,R.z);
+  float k=mix(.19,.55,upper)*outsideFace;
+  f=max(f,k);
+  vec3 skyTint=mix(vec3(.026,.066,.065),vec3(.102,.387,.736),upper);
+  env=mix(env*.84+vec3(.0,.026,.046),skyTint,.57*outsideFace);
+  float film=mix(.904,1.0,incidence)*(.987+.021*dust);
+  float plane=clamp(.9+.08*sin(1.7*floor(p.z/1.31)+floor(p.x*.71+p.y*.71)),.83,1.02);
+  return shade*mix(vec3(.69,.79,.829),vec3(.29,.515,.635),outsideFace)*film*(1.-f)+
+         env*f*plane+vec3(.003,.014,.017)*(.88+.4*dust);
+ }
  float edge=1.-smoothstep(.0,.034,min(abs(p.z-z0),abs(p.z-z1)));
  float film=mix(.813,1.,smoothstep(.14,.837,incidence))*(.974+.042*dust);
  return shade*vec3(.483,.541,.568)*film*(1.-f)+env*f*.583+vec3(.008,.015,.018)*(.82+.35*dust)+vec3(.021,.027,.031)*edge;
 }
 vec3 glaze14(vec3 base){
+ // The two exterior faces of the east stair share a glass corner. Apply
+ // transmission only between the eye and the visible tread or facade.
+ if(max(eye.x,P.x)>=83.60 && min(eye.x,P.x)<=86.44 &&
+    max(eye.y,P.y)>=34.181 && min(eye.y,P.y)<=39.391 &&
+    max(eye.z,P.z)>=.865 && min(eye.z,P.z)<=21.54){
+  base=windowBand14(base,eye,P,.865,21.54,vec2(83.60,34.181),vec2(86.44,34.181));
+  base=windowBand14(base,eye,P,.865,21.54,vec2(86.44,34.181),vec2(86.44,39.391));
+ }
  if((eye.y<160.6&&P.y<160.6)||(P.y>168.8&&eye.y>168.8))return base;
  if((eye.x<4.2&&P.x<4.2)||(P.x>36.41&&eye.x>36.41))return base;
  if((eye.z>7.3&&P.z>7.3)||(eye.z<.251&&P.z<.251))return base;

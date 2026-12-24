@@ -13,7 +13,7 @@ let passed = 0,
   totalMetres = 0;
 const tic = Date.now();
 for (let a of locations
-  .map((l, i) => (!l.fly && (!l.level || i === 40) && i !== 6 ? i : null))
+  .map((l, i) => (!l.fly && (!l.level || i === 40) ? i : null))
   .filter((a) => a !== null)) {
   let v = new Visitor(w);
   v.go(a);
@@ -27,7 +27,7 @@ for (let a of locations
       failed.push([a, b]);
       continue;
     }
-    if ((b === 40 || b >= 46) && Math.abs(r.at(-1)[2] - target[2]) > 0.52)
+    if ((b === 6 || b === 40 || b >= 46) && Math.abs(r.at(-1)[2] - target[2]) > 0.52)
       bad.push([a, b, 'goal floor', r.at(-1), target]);
     let trip = new FootTrip(r, locations[b].name, locations[b].at);
     if (a === 0)
@@ -54,7 +54,7 @@ for (let a of locations
     if (Math.hypot(dxAim, dyAim) > 0.1 && Math.abs(angdiff(yaw2(dxAim, dyAim), who.yaw)) > 0.025)
       bad.push([a, b, 'end heading', who.yaw, yaw2(dxAim, dyAim)]);
     if (!trip.ended) bad.push([a, b, 'unfinished']);
-    if ((b === 40 || b >= 46) && Math.abs(who.feet[2] - target[2]) > 0.544)
+    if ((b === 6 || b === 40 || b >= 46) && Math.abs(who.feet[2] - target[2]) > 0.544)
       bad.push([a, b, 'height', who.feet, target]);
     if (Math.hypot(who.feet[0] - target[0], who.feet[1] - target[1]) > 3.2)
       bad.push([a, b, 'off goal', who.feet, target]);
@@ -66,4 +66,4 @@ fs.writeFileSync('../.build/walks-final.json', JSON.stringify({ passed, failed, 
 console.log('Success', passed, 'paths tested', Math.round(totalMetres), 'm', Date.now() - tic + 'ms');
 console.log('Failed', failed.length, JSON.stringify(failed.slice(0, 38)));
 console.log('bad', bad.length, JSON.stringify(bad.slice(0, 10)));
-if (passed < 2491 || failed.length || bad.length) process.exitCode = 1;
+if (passed < 2964 || failed.length || bad.length) process.exitCode = 1;

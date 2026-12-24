@@ -19,7 +19,7 @@
 | [09](https://cccyyylll888.github.io/gdsy-campus/#review=9) | 125 | 草坪与一体门廊 |
 | [10](https://cccyyylll888.github.io/gdsy-campus/#review=10) | 132 | SSER 正面 |
 | [11](https://cccyyylll888.github.io/gdsy-campus/#review=11) | 136 | 从草坪望德政楼 |
-| [12](https://cccyyylll888.github.io/gdsy-campus/#review=12) | 112 | 花廊与校道 |
+| [12](https://cccyyylll888.github.io/gdsy-campus/#review=12) | 112 | 德政楼前柏油路与花廊 |
 | [13](https://cccyyylll888.github.io/gdsy-campus/#review=13) | 115 | 德政楼门厅 |
 | [14](https://cccyyylll888.github.io/gdsy-campus/#review=14) | 111 | 万有广场 |
 | [15](https://cccyyylll888.github.io/gdsy-campus/#review=15) | 109 | 承运坛 |
@@ -54,7 +54,7 @@
 | [44](https://cccyyylll888.github.io/gdsy-campus/#review=44) | 02 / 03 / 04 | 教学区上空 |
 | [45](https://cccyyylll888.github.io/gdsy-campus/#review=45) | 145 | 东门内望院士广场 |
 | [46](https://cccyyylll888.github.io/gdsy-campus/#review=46) | 146 | 草地白字和斜面石座 |
-| [47](https://cccyyylll888.github.io/gdsy-campus/#review=47) | 147 | 一体门廊向北 |
+| [47](https://cccyyylll888.github.io/gdsy-campus/#review=47) | 147 | 一体门廊望西直廊 |
 | [48](https://cccyyylll888.github.io/gdsy-campus/#review=48) | 148 | 从白字背后看德政楼 |
 | [49](https://cccyyylll888.github.io/gdsy-campus/#review=49) | 149 | 万有楼正面大台阶 |
 | [50](https://cccyyylll888.github.io/gdsy-campus/#review=50) | 150 | 崇实楼入口 |
@@ -89,7 +89,7 @@
 | [79](https://cccyyylll888.github.io/gdsy-campus/#review=79) | 138 | 林荫道走向登字石 |
 | [80](https://cccyyylll888.github.io/gdsy-campus/#review=80) | 139 | 树池旁的步道 |
 | [81](https://cccyyylll888.github.io/gdsy-campus/#review=81) | 141 | 田径场边的花树 |
-| [82](https://cccyyylll888.github.io/gdsy-campus/#review=82) | 142 | 乐学楼校训墙 |
+| [82](https://cccyyylll888.github.io/gdsy-campus/#review=82) | 142 | 乐学楼校训墙与玻璃梯 |
 | [83](https://cccyyylll888.github.io/gdsy-campus/#review=83) | 143 | 树隙间的石球 |
 | [84](https://cccyyylll888.github.io/gdsy-campus/#review=84) | 167 | 正门全景与右侧进口 |
 | [85](https://cccyyylll888.github.io/gdsy-campus/#review=85) | 06 · 新综合楼 | 综合楼俯视 |
@@ -126,6 +126,16 @@
 | [116](https://cccyyylll888.github.io/gdsy-campus/#review=116) | 09 · 饭堂 | 饭堂二楼平台望操场 |
 | [117](https://cccyyylll888.github.io/gdsy-campus/#review=117) | 02 · 万有楼 | 万有楼报告厅 · 后排望北侧讲台 |
 | [118](https://cccyyylll888.github.io/gdsy-campus/#review=118) | 02 · 万有楼 | 大台阶右侧进入报告厅 |
+| [119](https://cccyyylll888.github.io/gdsy-campus/#review=119) | 03 · 博学楼 | 博学楼西直廊向北 |
+| [120](https://cccyyylll888.github.io/gdsy-campus/#review=120) | 03 · 乐学楼 | 乐学楼东直廊向南 |
+| [121](https://cccyyylll888.github.io/gdsy-campus/#review=121) | 03 · 乐学楼 | 校训墙背后的起步梯段 |
+| [122](https://cccyyylll888.github.io/gdsy-campus/#review=122) | 03 · 乐学楼 | 玻璃梯半层回望 |
+| [123](https://cccyyylll888.github.io/gdsy-campus/#review=123) | 03 · 乐学楼 | 从五楼梯口望乐学楼长廊 |
+| [124](https://cccyyylll888.github.io/gdsy-campus/#review=124) | 03、04 · 教学区 | 三栋楼临路正面与校道 |
+| [125](https://cccyyylll888.github.io/gdsy-campus/#review=125) | 07 · 一体 | 沿二楼花廊望第一体育馆 |
+| [126](https://cccyyylll888.github.io/gdsy-campus/#review=126) | 03 · 乐学楼 | 从校道近看转角玻璃与踏步 |
+
+教学区可先在第 124 帧看博学楼、德政楼和乐学楼的临路正面，再切到第 12 帧看柏油校道。第 47 帧从一体银柱下看向北，第 119、120 帧进入两条首层直廊。第 82、126 帧看校训墙和玻璃转角，第 121 至 123 帧看楼梯内部。用地图定位「乐学楼东侧玻璃楼梯」后，可以从首层一直走到五楼。
 
 站在第 49 帧的位置面对万有楼，报告厅讲台在远端，靠承运坛和崇实楼。第 69 帧从北侧讲台看向南侧后排，第 117 帧反向望讲台。第 118 帧可从大台阶右边的门进入。
 
@@ -169,6 +179,10 @@
 | 114–116 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂外楼梯、平台和圆桌区入口 |
 | 114–116 | [15-trees.blend](parts/15-trees.blend) | 楼梯外侧的绿化带 |
 | 113 | [06-library.blend](parts/06-library.blend) | 弧形遮阳带 |
+| 47、125 | [07-gym.blend](parts/07-gym.blend) | 一体北花廊、圆花台 |
+| 119、120 | [03-teaching.blend](parts/03-teaching.blend) | 西直廊、东直廊 |
+| 82、121–123、126 | [03-teaching.blend](parts/03-teaching.blend) | 东端玻璃梯间 |
+| 12、124 | [12-roads.blend](parts/12-roads.blend) | 德政楼前黑色柏油路 |
 | 21 | [03-teaching.blend](parts/03-teaching.blend) | 博学楼 · 架空门厅 |
 | 13 | [04-clock.blend](parts/04-clock.blend) | 德政楼下 |
 | 40 | [11-gardens.blend](parts/11-gardens.blend) | 敬师亭 · 题名石 |
