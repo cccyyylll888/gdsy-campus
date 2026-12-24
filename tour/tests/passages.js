@@ -365,28 +365,57 @@ pairs145(
   0.112,
   0.112,
 );
+// 149: both original doors remain on the south side of Wanyou. 110: upper rows
+// are behind the audience. The stage looks south from the Chengyuntan side.
 pairs145(
   'WY doors',
   [
     [-12.675, 73.116],
-    [-12.675, 83.73],
-    [12.673, 83.73],
+    [-12.675, 91.114],
+    [12.673, 91.114],
     [12.673, 73.114],
   ],
   0.079,
   0.079,
 );
-pairs145(
-  'WY rows',
-  [
-    [12.68, 74.86],
-    [12.68, 83.828],
-    [3.94, 83.828],
-    [3.94, 93.083],
-  ],
-  0.085,
-  1.04,
-);
+for (const sign of [-1, 1]) {
+  pairs145(
+    'WY rows ' + sign,
+    [
+      [sign * 12.68, 74.86],
+      [sign * 12.68, 91.193],
+      [sign * 3.855, 91.193],
+      [sign * 3.855, 81.524],
+      [0, 81.524],
+    ],
+    0.085,
+    1.181,
+  );
+  pairs145(
+    'WY stage ' + sign,
+    [
+      [sign * 12.68, 74.86],
+      [sign * 12.68, 91.193],
+      [0, 91.193],
+      [0, 93.119],
+    ],
+    0.085,
+    0.584,
+  );
+}
+// Keep this regression test independent of light and of the generated screenshots.
+function wyHeight(x, y) {
+  return w.floor(x, y, 1.39);
+}
+for (const sign of [-1, 1]) {
+  for (let j = 0; j < 9; j++) {
+    const measured = wyHeight(sign * 3.855, 89.958 - 0.924 * j);
+    if (Math.abs(measured - (0.185 + 0.1245 * j)) > 0.033)
+      throw Error('Wanyou tier direction or elevation ' + [sign, j, measured]);
+  }
+}
+if (Math.abs(wyHeight(0, 93.11) - 0.584) > 0.035 || wyHeight(0, 81.41) < 1.12)
+  throw Error('Wanyou stage must be on the north side');
 for (let a of [-1, 1])
   pairs145(
     'Study wing ' + a,
@@ -529,6 +558,18 @@ pairs145(
   ],
   0.286,
   0.286,
+);
+pairs145(
+  'Wanyou stage behind lectern',
+  [
+    [-5.013, 93.006],
+    [-5.013, 93.697],
+    [-6.861, 93.697],
+    [-6.861, 92.735],
+    [-8.607, 92.735],
+  ],
+  0.584,
+  0.584,
 );
 for (let k = 0; k < locations.length; k++) {
   const v = new Visitor(w);

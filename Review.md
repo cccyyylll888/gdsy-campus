@@ -76,7 +76,7 @@
 | [66](https://cccyyylll888.github.io/gdsy-campus/#review=66) | 103 | 冠军林草地 |
 | [67](https://cccyyylll888.github.io/gdsy-campus/#review=67) | 107 | 承运坛侧面的树荫 |
 | [68](https://cccyyylll888.github.io/gdsy-campus/#review=68) | 108 | 林下圆形汀步 |
-| [69](https://cccyyylll888.github.io/gdsy-campus/#review=69) | 110 | 万有楼首层报告厅 |
+| [69](https://cccyyylll888.github.io/gdsy-campus/#review=69) | 110 | 万有楼报告厅 · 北侧讲台望后排 |
 | [70](https://cccyyylll888.github.io/gdsy-campus/#review=70) | 114 | 从登字石看德政楼 |
 | [71](https://cccyyylll888.github.io/gdsy-campus/#review=71) | 119 | 一体看台俯视 |
 | [72](https://cccyyylll888.github.io/gdsy-campus/#review=72) | 120 | 一体奖杯陈列柜 |
@@ -124,6 +124,10 @@
 | [114](https://cccyyylll888.github.io/gdsy-campus/#review=114) | 168 | 田径场南弯道望饭堂外楼梯 |
 | [115](https://cccyyylll888.github.io/gdsy-campus/#review=115) | 09 · 饭堂 | 饭堂外楼梯起步处 |
 | [116](https://cccyyylll888.github.io/gdsy-campus/#review=116) | 09 · 饭堂 | 饭堂二楼平台望操场 |
+| [117](https://cccyyylll888.github.io/gdsy-campus/#review=117) | 02 · 万有楼 | 万有楼报告厅 · 后排望北侧讲台 |
+| [118](https://cccyyylll888.github.io/gdsy-campus/#review=118) | 02 · 万有楼 | 大台阶右侧进入报告厅 |
+
+站在第 49 帧的位置面对万有楼，报告厅讲台在远端，靠承运坛和崇实楼。第 69 帧从北侧讲台看向南侧后排，第 117 帧反向望讲台。第 118 帧可从大台阶右边的门进入。
 
 饭堂校对可以从第 114 帧看梯身，从第 115 帧沿操场南缘向西上楼，再从第 116 帧回看跑道。截图能辨认上行方向、歇台和红砖侧墙。步数、树位、门宽及上层室内布局仍为推定。
 
@@ -161,6 +165,7 @@
 | 110 | [06-library.blend](parts/06-library.blend) | 电梯前厅 |
 | 111 | [06-library.blend](parts/06-library.blend) | 三角中庭 |
 | 112 | [06-library.blend](parts/06-library.blend) | 三层特藏 |
+| 49、69、117、118 | [02-wanyou.blend](parts/02-wanyou.blend) | 首层报告厅、大台阶与侧门 |
 | 114–116 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂外楼梯、平台和圆桌区入口 |
 | 114–116 | [15-trees.blend](parts/15-trees.blend) | 楼梯外侧的绿化带 |
 | 113 | [06-library.blend](parts/06-library.blend) | 弧形遮阳带 |

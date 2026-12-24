@@ -66,22 +66,106 @@ for z in zones:
 for c in cameras:
     assert c["zones"] and all(1 <= i <= 15 for i in c["zones"]) and len(c["pose"]) == 8
 assert db["sourceRanges"] and db["colliders"] > 0
-# Delta-code the 20 bytes of each packed vertex separately. Smaller transfers
-# can be retried and decoded independently on machines with limited memory.
-blocks = []
-chunk_size = 400000
-with gzip.open(data / "vtx.gz", "rb") as f:
-    written = 0
-    while b := f.read(20 * chunk_size):
-        v = np.frombuffer(b, dtype="uint8").reshape(-1, 20)
-        d = np.diff(v, axis=0, prepend=np.zeros((1, 20), dtype="uint8"))
-        blocks.append(asset(gzip_bytes(d.T.tobytes()), "bin") + [written, len(d)])
-        written += len(d)
-assert written == db["vertices"]
-files = {"vtx": blocks}
+
+
+# Keep all route surfaces, instanced vegetation and the architectural envelope in the first
+# transfer. Stable vertex remapping preserves the original triangle order and picking mask.
+def partition():
+    raw = np.frombuffer(
+        gzip.decompress((data / "vtx.gz").read_bytes()), dtype="u1"
+    ).reshape(-1, 20)
+    assert len(raw) == db["vertices"]
+    tri = np.cumsum(
+        np.frombuffer(gzip.decompress((data / "tri.gz").read_bytes()), dtype="<i4"),
+        dtype="i4",
+    ).reshape(-1, 3)
+    assert tri.min() >= 0 and tri.max() < len(raw)
+    count = db["main"]
+    first = np.unpackbits(
+        np.frombuffer(gzip.decompress((data / "mask.gz").read_bytes()), dtype="u1"),
+        bitorder="little",
+    )[:count].astype(bool)
+    assert int(first.sum()) == db["colliders"]
+    # The first three visibility levels include facade edges, window panes, signs and the curved track.
+    for tile in db["tiles"]:
+        start = tile[0] // 3
+        first[start : start + tile[3] // 3] = True
+    active = np.zeros(len(raw), bool)
+    active[tri[:count][first].reshape(-1)] = True
+    active[tri[count:].reshape(-1)] = True
+    ranges = db["sourceRanges"]
+    begin = 0
+    for end, zone in ranges:
+        # Give priority to the entry, auditorium, sports grounds and the dining stair when seen up close.
+        if zone in (1, 8):
+            active[begin:end] = True
+        elif zone == 2:
+            xyz = raw[begin:end, :12].copy().view("<f4")
+            active[begin:end] |= (
+                (np.abs(xyz[:, 0]) < 15)
+                & (xyz[:, 1] > 79)
+                & (xyz[:, 1] < 96)
+                & (xyz[:, 2] < 4.25)
+            )
+        elif zone == 9:
+            xyz = raw[begin:end, :12].copy().view("<f4")
+            active[begin:end] |= (
+                (xyz[:, 0] < -128) & (xyz[:, 1] > -130) & (xyz[:, 1] < -110)
+            )
+        begin = end
+    active[begin:] = True
+    split = int(active.sum())
+    assert 0 < split < len(raw)
+    # Keep the original vertex order within each batch. The remap never leaves the local build cache.
+    order = np.empty(len(raw), dtype="<i4")
+    order[:split] = np.flatnonzero(active)
+    order[split:] = np.flatnonzero(~active)
+    order.tofile(root / ".build/vertex-order.bin")
+    inverse = np.empty_like(order)
+    inverse[order] = np.arange(len(order), dtype="i4")
+    remap = inverse[tri].reshape(-1)
+    assert (remap[count * 3 :] < split).all()
+    for indices, offset in [(order[:split], 0), (order[split:], split)]:
+        assert np.all(indices[1:] > indices[:-1])
+    db["first"] = split
+    db["sourceRanges"] = [
+        [int(np.searchsorted(order[:split], a)), k] for a, k in ranges
+    ]
+    delta = np.empty_like(remap)
+    delta[0] = remap[0]
+    np.subtract(remap[1:], remap[:-1], out=delta[1:])
+    result = {"tri": asset(gzip_bytes(delta.tobytes()), "bin")}
+    del remap, inverse, tri, delta
+    for key, start, stop in [("vtx", 0, split), ("detail", split, len(raw))]:
+        result[key] = []
+        for i in range(start, stop, 400000):
+            v = raw[order[i : min(stop, i + 400000)]]
+            d = np.diff(v, axis=0, prepend=np.zeros((1, 20), dtype="uint8"))
+            result[key].append(asset(gzip_bytes(d.T.tobytes()), "bin") + [i, len(d)])
+    return result
+
+
+files = partition()
+# Primer maps are for the first frame only. The native light volume and material textures below
+# are kept byte-for-byte, with the same shader inputs and color handling.
+from PIL import Image
+
+
+def primer():
+    maps = []
+    for i in range(len(db["names"])):
+        with Image.open(data / ("tex%02d.webp" % i)) as im:
+            small = im.convert("RGB").resize((192, 192), Image.Resampling.BOX)
+            maps.append(np.asarray(small, dtype=np.uint8)[:, :, :2].tobytes())
+    files["surface"] = asset(gzip_bytes(b"".join(maps)), "bin")
+    volume = np.frombuffer(gzip.decompress((data / "ao.gz").read_bytes()), dtype="u1")
+    low = volume.reshape(13, 3, 198, 3, 121, 4).mean(axis=(1, 3, 5), dtype="f4")
+    files["ambient"] = asset(gzip_bytes(np.rint(low).astype("u1").tobytes()), "bin")
+
+
+primer()
 for key, file in [
     ("path", "path.gz"),
-    ("tri", "tri.gz"),
     ("mask", "mask.gz"),
     ("ao", "ao.gz"),
     ("sun", "sun.webp"),
@@ -90,13 +174,26 @@ for key, file in [
     files[key] = asset(
         (data / file).read_bytes(), "webp" if file.endswith("webp") else "bin"
     )
-size = sum(b[1] for b in blocks) + sum(v[1] for k, v in files.items() if k != "vtx")
+
+
+def bytes_of(key):
+    return sum(b[1] for b in files[key]) if key in ("vtx", "detail") else files[key][1]
+
+
+size = sum(bytes_of(k) for k in files)
+initial = sum(
+    bytes_of(k)
+    for k in ("vtx", "tri", "mask", "path", "sun", "pano", "surface", "ambient")
+)
 print(
-    "Lossless vertex chunks",
-    len(blocks),
-    sum(b[1] for b in blocks),
-    "bytes, scene assets",
+    "First frame",
+    initial,
+    "bytes of",
     size,
+    "vertices",
+    db["first"],
+    "of",
+    db["vertices"],
     flush=True,
 )
 map_file = asset((data / "campus.webp").read_bytes(), "webp")[0]
@@ -135,6 +232,7 @@ release = dict(
 manifest = dict(
     files=files,
     bytes=size,
+    initial=initial,
     zones=zones,
     cameras=cameras,
     local=local,

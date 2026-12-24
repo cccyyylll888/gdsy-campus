@@ -639,3 +639,37 @@ body:has(#collab[open]) #view {
 #manualURL {
   font-family: inherit;
 }
+
+#resumeDetail {
+  left: var(--pad);
+  top: calc(var(--pad) + 58px);
+  padding: 7px 13px;
+  font-size: 13px;
+  color: #fff;
+}
+#resumeDetail[hidden] {
+  display: none;
+}
+body[data-detail='loading'] #streamState {
+  display: inline-block;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1070px) {
+  #resumeDetail {
+    top: 138px;
+  }
+}
+@media (max-width: 700px) {
+  #resumeDetail {
+    top: 111px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 526px) {
+  #resumeDetail {
+    top: auto;
+    bottom: 74px;
+  }
+}

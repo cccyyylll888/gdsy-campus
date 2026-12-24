@@ -82,21 +82,79 @@ check(
 )
 size = 0
 for key, item in manifest["files"].items():
-    for chunk in item if key == "vtx" else [item]:
+    for chunk in item if key in ("vtx", "detail") else [item]:
         path = use(chunk[0])
         size += path.stat().st_size
         check(path.stat().st_size == chunk[1], "binary size mismatch")
 check(size == manifest["bytes"], "payload")
-with gzip.open(ROOT / ".build/data/vtx.gz", "rb") as stream:
-    total = 0
-    for name, size, start, n in manifest["files"]["vtx"]:
+source_data = ROOT / ".build/data"
+
+
+def restored(key, directory=source_data):
+    return gzip.decompress((directory / (key + ".gz")).read_bytes())
+
+
+# Prove that each uploaded byte buffer describes the same mesh, with unchanged visibility order.
+src = np.frombuffer(restored("vtx"), "u1").reshape(-1, 20)
+order = np.fromfile(ROOT / ".build/vertex-order.bin", dtype="<i4")
+check(
+    len(order) == len(src)
+    and np.array_equal(np.sort(order), np.arange(len(order), dtype="i4")),
+    "invalid permutation",
+)
+db = json.loads(
+    next(row for row in source.splitlines() if row.startswith("const db="))[
+        len("const db=") : -1
+    ]
+)
+original = json.loads((source_data / "scene.json").read_bytes())
+split = db["first"]
+check(split == sum(chunk[3] for chunk in manifest["files"]["vtx"]), "first frame range")
+check(
+    db["tiles"] == original["tiles"] and db["instance"] == original["instance"],
+    "visibility or plant changes",
+)
+check(
+    db["sourceRanges"]
+    == [
+        [int(np.searchsorted(order[:split], a)), k] for a, k in original["sourceRanges"]
+    ],
+    "picking ranges",
+)
+
+
+def binary(key):
+    return gzip.decompress((SITE / manifest["files"][key][0]).read_bytes())
+
+
+check(len(binary("surface")) == 192 * 192 * 2 * len(db["names"]), "primer maps")
+check(len(binary("ambient")) == 121 * 198 * 13, "primer volume")
+check(binary("mask") == restored("mask"), "picking mask")
+idx = np.cumsum(np.frombuffer(binary("tri"), "<i4"), dtype="i4").reshape(-1, 3)
+old = np.cumsum(np.frombuffer(restored("tri"), "<i4"), dtype="i4").reshape(-1, 3)
+check(
+    idx.min() >= 0 and idx.max() < len(order) and np.array_equal(order[idx], old),
+    "triangle order changed",
+)
+mask = np.unpackbits(np.frombuffer(binary("mask"), "u1"), bitorder="little")[
+    : db["main"]
+].astype(bool)
+check(
+    (idx[: db["main"]][mask] < split).all() and (idx[db["main"] :] < split).all(),
+    "incomplete collision or plant vertices",
+)
+total = 0
+for key in ("vtx", "detail"):
+    for name, size, start, n in manifest["files"][key]:
         check(total == start, "noncontiguous vertices")
         raw = gzip.decompress((SITE / name).read_bytes())
         a = np.frombuffer(raw, dtype="uint8").reshape(20, n)
-        decoded = np.cumsum(a, axis=1, dtype="uint8").T.tobytes()
-        check(stream.read(20 * n) == decoded, "vertex round trip")
+        decoded = np.cumsum(a, axis=1, dtype="uint8").T
+        check(
+            np.array_equal(src[order[total : total + n]], decoded), "vertex round trip"
+        )
         total += n
-    check(not stream.read(1), "missing vertices")
+check(total == len(order) == db["vertices"], "missing vertices")
 actual = {p.relative_to(SITE).as_posix() for p in SITE.rglob("*") if p.is_file()}
 check(expected <= actual, "missing files")
 if os.environ.get("GITHUB_ACTIONS") == "true":

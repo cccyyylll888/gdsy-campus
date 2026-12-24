@@ -441,6 +441,25 @@ function fail(msg) {
   statusLoad(msg, 0);
   $('retry').hidden = false;
 }
+async function finishScene() {
+  if (D.body.dataset.detail === 'loading' || D.body.dataset.detail === 'ready') return;
+  D.body.dataset.detail = 'loading';
+  $('resumeDetail').hidden = true;
+  received = web.initial;
+  counted.previous = -1;
+  counted(0);
+  try {
+    await renderer.refine();
+    D.body.dataset.detail = 'ready';
+    $('streamState').textContent = '广东实验中学 · 荔湾';
+    performance.mark('campus-complete');
+  } catch (error) {
+    console.warn('附加细节未载入', error.message);
+    D.body.dataset.detail = 'retry';
+    $('streamState').textContent = '基础画面';
+    $('resumeDetail').hidden = false;
+  }
+}
 async function begin() {
   try {
     statusLoad('读取校园网格', 4);
@@ -449,6 +468,7 @@ async function begin() {
       throw new Error('当前浏览器不支持网格解压。请换用近期版本的 Edge、Chrome 或 Safari。');
     renderer = new CampusRenderer(el);
     const extras = preloadSurfaces();
+    renderer.startPrograms();
     let [vtx, tri, mask] = await Promise.all([unpack('vtx'), unpack('tri'), unpack('mask')]);
     let idx = new Uint32Array(tri);
     for (let i = 1; i < idx.length; i++) idx[i] += idx[i - 1];
@@ -488,6 +508,12 @@ async function begin() {
     idleSince = fpTime;
     anim = requestAnimationFrame(frame);
     D.body.dataset.ready = 'true';
+    performance.mark('campus-ready');
+    $('resumeDetail').onclick = finishScene;
+    addEventListener('online', () => {
+      if (D.body.dataset.detail === 'retry') finishScene();
+    });
+    requestAnimationFrame(() => requestAnimationFrame(finishScene));
     if (visitor.fromStudy)
       toast(
         visitor.mode === 'walk' ? '已到校对视角 · 可以自由步行' : '已到校对视角 · 可以自由飞行',

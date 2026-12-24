@@ -16,9 +16,11 @@ const inLibrary = (p) => p[0] > -21.34 && p[0] < 43.32 && p[1] > 150.351 && p[1]
 const onOtherLevel = (p) => inLibrary(p) && (p[2] < -0.014 || p[2] > 0.753);
 const aboveDining = ([x, y, z]) =>
   z > 0.551 && z < 8.0 && x > -176 && x < -142.9 && y > -137 && y < -117.7;
-const upperFloor = (p) => onOtherLevel(p) || aboveDining(p);
+// The terrace and the auditorium share X/Y. Retain the terrace on the outdoor grid
+// and use a separate walk network below it, including both south entrances.
+const upperFloor = (p) => onOtherLevel(p) || aboveDining(p) || inAuditorium(p);
 class IndoorWalk {
-  constructor(nav, dining = false) {
+  constructor(nav, room = 'library') {
     this.nav = nav;
     this.points = [];
     this.links = [];
@@ -61,9 +63,7 @@ class IndoorWalk {
         for (let j = 1; j <= n * m; j++) {
           const t = j / (n * m);
           if (!w.tryStep(p, a[0] + dx * t, a[1] + dy * t, 0.254))
-            throw new Error(
-              (dining ? 'Dining clearance ' : 'Library clearance ') + [z, k, p[0], p[1]].join('/'),
-            );
+            throw new Error(room + ' clearance ' + [z, k, p[0], p[1]].join('/'));
           if (j % m === 0) {
             const u = locate(p);
             join(last, u);
@@ -71,12 +71,58 @@ class IndoorWalk {
           }
         }
       }
-      if (Math.abs(p[2] - endZ) > 0.22)
-        throw new Error(
-          (dining ? 'Dining level mismatch ' : 'Library level mismatch ') + [p, endZ].join('/'),
-        );
+      if (Math.abs(p[2] - endZ) > 0.22) throw new Error(room + ' level mismatch ' + [p, endZ].join('/'));
     };
-    if (dining) {
+    if (room === 'auditorium') {
+      // The center aisle and side aisles meet north of the first row.
+      for (const sign of [-1, 1]) {
+        const x = 12.675 * sign,
+          mid = 3.855 * sign;
+        span(
+          0.184,
+          [
+            [x, 83.51],
+            [x, 91.114],
+            [mid, 91.114],
+            [0, 91.114],
+          ],
+          0.184,
+          true,
+        );
+        span(
+          0.184,
+          [
+            [mid, 91.114],
+            [mid, 81.524],
+            [0, 81.524],
+          ],
+          1.181,
+        );
+      }
+      span(
+        0.184,
+        [
+          [0, 91.114],
+          [0, 93.006],
+        ],
+        0.584,
+      );
+      span(0.584, [
+        [-5.013, 93.006],
+        [0, 93.006],
+        [6.745, 93.006],
+      ]);
+      // Leave a continuous route around the lectern to the west end of the stage.
+      span(0.584, [
+        [-5.013, 93.006],
+        [-5.013, 93.697],
+        [-6.861, 93.697],
+        [-6.861, 92.735],
+        [-8.607, 92.735],
+      ]);
+      return;
+    }
+    if (room === 'dining') {
       const rad = 0.075;
       const f = (x, y) => [
         -165.1 + Math.cos(rad) * x - Math.sin(rad) * y,
@@ -432,13 +478,22 @@ class AcrossCampus {
     return this.inside;
   }
   dining() {
-    if (!this.food) this.food = new IndoorWalk(this, true);
+    if (!this.food) this.food = new IndoorWalk(this, 'dining');
     return this.food;
   }
+  indoor(point) {
+    if (inAuditorium(point)) {
+      if (!this.hall) this.hall = new IndoorWalk(this, 'auditorium');
+      return this.hall;
+    }
+    if (aboveDining(point)) return this.dining();
+    if (onOtherLevel(point)) return this.tower();
+    return null;
+  }
   reachable(point) {
-    if (aboveDining(point)) return this.dining().connectors(point).length > 0;
-    return onOtherLevel(point)
-      ? this.tower().connectors(point).length > 0
+    const graph = this.indoor(point);
+    return graph
+      ? graph.connectors(point).length > 0
       : this.near(point[0], point[1], 1.51, point[2]) >= 0;
   }
   route(origin, goal) {
@@ -448,21 +503,24 @@ class AcrossCampus {
       if (Math.abs(z - end[2]) > 0.48 || z < -7.48) return null;
       end[2] = z;
     }
-    // The two elevated networks are joined by the outdoor pedestrian grid.
-    if ((aboveDining(origin) && onOtherLevel(end)) || (onOtherLevel(origin) && aboveDining(end))) {
-      const fromFood = aboveDining(origin);
-      const dining = this.dining();
-      const forward = dining.path(fromFood ? origin : end, dining.points[dining.gates[0]]);
-      if (!forward?.length) return null;
-      const outdoors = this.tower().path(fromFood ? end : origin, forward.at(-1));
-      if (!outdoors?.length) return null;
-      const both = forward.concat(outdoors.reverse().slice(1));
-      return fromFood ? both : both.reverse();
+    const startRoom = this.indoor(origin),
+      endRoom = this.indoor(end);
+    if (startRoom && endRoom && startRoom !== endRoom) {
+      // Join the two active levels via the normal terrain graph. Choose the exit
+      // nearest to the destination that is reachable from both sides.
+      const distance = (i) =>
+        Math.hypot(startRoom.points[i][0] - end[0], startRoom.points[i][1] - end[1]);
+      for (const i of [...startRoom.gates].sort((a, b) => distance(a) - distance(b))) {
+        const a = startRoom.path(origin, startRoom.points[i]);
+        if (!a?.length) continue;
+        const b = endRoom.path(end, a.at(-1));
+        if (!b?.length) continue;
+        return a.concat(b.reverse().slice(1));
+      }
+      return null;
     }
-    if (aboveDining(origin)) return this.dining().path(origin, end);
-    if (aboveDining(end)) return this.dining().path(end, origin)?.reverse();
-    if (onOtherLevel(origin)) return this.tower().path(origin, end);
-    if (onOtherLevel(end)) return this.tower().path(end, origin)?.reverse();
+    if (startRoom) return startRoom.path(origin, end);
+    if (endRoom) return endRoom.path(end, origin)?.reverse();
     return this.surface(origin, goal);
   }
   surface(origin, goal) {

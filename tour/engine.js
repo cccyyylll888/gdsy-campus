@@ -25,20 +25,30 @@ const viewDir = (yaw, pitch) => [
   Math.sin(pitch),
 ];
 const toFrame = () => new Promise((r) => requestAnimationFrame(r));
-// Fetch only published binary chunks. The vertices are stored in 20 lossless
-// delta planes, so neighboring positions and normals compress independently.
+// Mesh blocks and images have content-addressed URLs. Reuse them across releases;
+// only fetch a new copy if a connection failed or a cached object was incomplete.
 let received = 0;
 function counted(size) {
-  received += size;
-  if (typeof web !== 'undefined' && !ready) {
-    const fraction = Math.min(1, received / web.bytes);
-    const pct = Math.max(1, Math.floor(100 * fraction));
-    if (!counted.done && counted.pct !== pct) {
-      counted.pct = pct;
+  received = Math.max(0, received + size);
+  if (!ready) {
+    const f = Math.min(1, received / web.initial),
+      percent = Math.floor(100 * f);
+    if (!counted.done && counted.pct !== percent) {
+      counted.pct = percent;
       statusLoad(
-        '正在载入校园  ' + (received / 1e6).toFixed(1) + ' / ' + (web.bytes / 1e6).toFixed(1) + ' MB',
-        5 + fraction * 50,
+        '载入校园  ' + (received / 1e6).toFixed(1) + ' / ' + (web.initial / 1e6).toFixed(1) + ' MB',
+        5 + f * 50,
       );
+    }
+  } else if (D.body.dataset.detail === 'loading') {
+    const percent = clamp(
+      Math.floor((100 * (received - web.initial)) / (web.bytes - web.initial)),
+      0,
+      99,
+    );
+    if (percent !== counted.previous) {
+      $('streamState').textContent = '载入细节 ' + percent + '%';
+      counted.previous = percent;
     }
   }
 }
@@ -50,20 +60,20 @@ async function resource(chunk) {
       timeout;
     const touch = () => {
       clearTimeout(timeout);
-      timeout = setTimeout(() => controller.abort(), 50000);
+      timeout = setTimeout(() => controller.abort(), 45000);
     };
     try {
       touch();
       const r = await fetch(file, {
         signal: controller.signal,
-        cache: attempt ? 'reload' : 'default',
+        cache: attempt ? 'reload' : 'force-cache',
         credentials: 'same-origin',
       });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = new Uint8Array(size),
         stream = r.body.getReader();
       for (;;) {
-        let { value, done } = await stream.read();
+        const { value, done } = await stream.read();
         if (done) break;
         touch();
         data.set(value, got);
@@ -73,7 +83,8 @@ async function resource(chunk) {
       if (got !== size) throw new Error('资源不完整');
       return data;
     } catch (e) {
-      received -= got;
+      counted(-got);
+      controller.abort();
       if (attempt === 2) throw Error('模型资源未能完整载入，请检查网络后重试。' + e.message);
       await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
     } finally {
@@ -81,58 +92,28 @@ async function resource(chunk) {
     }
   }
 }
+const prefetched = new Map();
+function preloadSurfaces() {
+  const tasks = ['surface', 'ambient', 'pano', 'sun', 'path'];
+  for (let k of tasks) {
+    const p = resource(web.files[k]);
+    prefetched.set(k, p);
+    p.catch(() => {
+      if (prefetched.get(k) === p) prefetched.delete(k);
+    });
+  }
+  return Promise.allSettled([...prefetched.values()]);
+}
+async function popResource(key) {
+  const p = prefetched.get(key) || resource(web.files[key]);
+  prefetched.delete(key);
+  return p;
+}
 async function inflate(chunk, key) {
   const r = new Blob([await (key ? popResource(key) : resource(chunk))])
     .stream()
     .pipeThrough(new DecompressionStream('gzip'));
   return new Response(r).arrayBuffer();
-}
-async function unpack(key) {
-  if (key !== 'vtx') return inflate(web.files[key], key);
-  const parts = web.files.vtx;
-  const buffer = new Uint8Array(db.vertices * 20);
-  let queue = 0;
-  async function nextPart() {
-    while (queue < parts.length) {
-      const part = parts[queue++],
-        offset = part[2] * 20,
-        n = part[3];
-      const data = new Uint8Array(await inflate(part));
-      if (data.byteLength !== 20 * n) throw new Error('当前网格与模型版本不匹配');
-      for (let attr = 0, j = 0; attr < 20; attr++) {
-        let previous = 0;
-        const stop = offset + 20 * n;
-        for (let p = offset + attr; p < stop; p += 20) buffer[p] = previous += data[j++];
-      }
-      await toFrame();
-    }
-  }
-  await Promise.all(Array.from({ length: 4 }, nextPart));
-  return buffer.buffer;
-}
-const prefetched = new Map();
-function preloadSurfaces() {
-  const pending = Object.keys(web.files).filter((k) => /^t\d+$|^(pano|sun|ao|path)$/.test(k));
-  let i = 0;
-  async function grab() {
-    while (i < pending.length) {
-      let k = pending[i++];
-      if (prefetched.has(k)) continue;
-      const p = resource(web.files[k]);
-      prefetched.set(k, p);
-      try {
-        await p;
-      } catch (e) {
-        if (prefetched.get(k) === p) prefetched.delete(k);
-      }
-    }
-  }
-  return Promise.all(Array.from({ length: 3 }, grab));
-}
-async function popResource(key) {
-  const p = prefetched.get(key) || resource(web.files[key]);
-  prefetched.delete(key);
-  return await p;
 }
 async function bitmap(key) {
   const bytes = await popResource(key);
@@ -140,6 +121,43 @@ async function bitmap(key) {
     colorSpaceConversion: 'none',
     premultiplyAlpha: 'none',
   });
+}
+async function batches(items, limit, work) {
+  let next = 0,
+    error;
+  async function one() {
+    while (!error && next < items.length) {
+      try {
+        await work(items[next++]);
+      } catch (e) {
+        error = e;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, one));
+  if (error) throw error;
+}
+async function decodeBlock(part, whole) {
+  const n = part[3],
+    bytes = new Uint8Array(await inflate(part));
+  if (bytes.length !== n * 20) throw Error('当前网格与模型版本不匹配');
+  const offset = whole ? part[2] * 20 : 0,
+    stop = offset + bytes.length;
+  const buf = whole || new Uint8Array(bytes.length);
+  for (let attr = 0, j = 0; attr < 20; attr++) {
+    let previous = 0;
+    for (let p = offset + attr; p < stop; p += 20) buf[p] = previous += bytes[j++];
+  }
+  return buf;
+}
+async function unpack(key) {
+  if (key !== 'vtx') return inflate(web.files[key], key);
+  const buffer = new Uint8Array(db.first * 20);
+  await batches(web.files.vtx, 4, async (part) => {
+    await decodeBlock(part, buffer);
+    await toFrame();
+  });
+  return buffer.buffer;
 }
 function rows(a, b, c, d) {
   return new Float32Array([
@@ -356,22 +374,11 @@ class CampusRenderer {
       new Float32Array(db.table),
     );
     this.texture(1, A, L, true);
-    const side = 768;
+    const side = 192;
+    const primer = new Uint8Array(await unpack('surface'));
+    if (primer.length !== side * side * 2 * db.names.length) throw Error('预览贴图尺寸不匹配');
     g.texStorage3D(A, 1 + Math.floor(Math.log2(side)), g.RG8, side, side, db.names.length);
-    if (this.aniso)
-      g.texParameterf(
-        A,
-        this.aniso.TEXTURE_MAX_ANISOTROPY_EXT,
-        Math.min(4, g.getParameter(this.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)),
-      );
-    for (let k = 0; k < db.names.length; k += 6) {
-      let arr = await Promise.all(db.names.slice(k, k + 6).map((s, i) => bitmap('t' + (i + k))));
-      this.bind(1, A);
-      arr.forEach((i, j) => {
-        g.texSubImage3D(A, 0, 0, 0, k + j, side, side, 1, g.RG, g.UNSIGNED_BYTE, i);
-        i.close();
-      });
-    }
+    g.texSubImage3D(A, 0, 0, 0, 0, side, side, db.names.length, g.RG, g.UNSIGNED_BYTE, primer);
     g.generateMipmap(A);
     let sky = await bitmap('sun');
     this.texture(2, T, L, true);
@@ -379,9 +386,9 @@ class CampusRenderer {
     g.texImage2D(T, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, sky);
     sky.close();
     g.generateMipmap(T);
-    const ao = new Uint8Array(await unpack('ao'));
+    const ao = new Uint8Array(await unpack('ambient'));
     this.texture(8, g.TEXTURE_3D, g.LINEAR, false);
-    g.texImage3D(g.TEXTURE_3D, 0, g.R8, 484, 594, 39, 0, g.RED, g.UNSIGNED_BYTE, ao);
+    g.texImage3D(g.TEXTURE_3D, 0, g.R8, 121, 198, 13, 0, g.RED, g.UNSIGNED_BYTE, ao);
     const atlas = await bitmap('pano'),
       dim = 192,
       can = D.createElement('canvas');
@@ -437,8 +444,17 @@ class CampusRenderer {
     this.base = g.createVertexArray();
     this.trees = g.createVertexArray();
     g.bindVertexArray(this.base);
-    let v = this.buffer(g.ARRAY_BUFFER, vData),
-      ix = this.buffer(g.ELEMENT_ARRAY_BUFFER, index);
+    let v = (this.vertexBuffer = this.buffer(g.ARRAY_BUFFER, db.vertices * 20));
+    g.bufferSubData(g.ARRAY_BUFFER, 0, new Uint8Array(vData));
+    this.completeIndex = index;
+    const shown = index.slice();
+    // Suppress whole triangles, including any that share a vertex with a later block.
+    // This keeps all original tile offsets, LOD counts, tree ranges and collision masks intact.
+    for (let i = 0, end = db.main * 3; i < end; i += 3) {
+      if (index[i] >= db.first || index[i + 1] >= db.first || index[i + 2] >= db.first)
+        shown[i] = shown[i + 1] = shown[i + 2] = 0;
+    }
+    let ix = (this.indexBuffer = this.buffer(g.ELEMENT_ARRAY_BUFFER, shown));
     let attr = (i, size, type, norm, str, off, inst = 0) => {
       g.enableVertexAttribArray(i);
       g.vertexAttribPointer(i, size, type, norm, str, off);
@@ -916,11 +932,87 @@ class CampusRenderer {
     }
     if (this.frame++ < 3) this.check('三维绘制');
   }
-  async init(data, index) {
+  async refine() {
+    const g = this.gl,
+      A = g.TEXTURE_2D_ARRAY,
+      side = 768;
+    // Retain the primer while uploading high-resolution layers. Every draw still uses
+    // the same vertex numbering, walking mesh and camera as the completed scene.
+    const original = this.tex[1],
+      full = this.texture(1, A, g.LINEAR_MIPMAP_LINEAR, true);
+    g.texStorage3D(A, 1 + Math.floor(Math.log2(side)), g.RG8, side, side, db.names.length);
+    if (this.aniso)
+      g.texParameterf(
+        A,
+        this.aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(4, g.getParameter(this.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)),
+      );
+    this.tex[1] = original;
+    this.bind(1, A);
+    let ambient = null;
+    const jobs = [
+      ...web.files.detail.map((b) => ['mesh', b]),
+      ['light', 0],
+      ...db.names.map((_, i) => ['texture', i]),
+    ];
+    try {
+      await batches(jobs, this.isMobile ? 2 : 4, async ([kind, k]) => {
+        if (kind === 'mesh') {
+          const raw = await decodeBlock(k);
+          g.bindBuffer(g.ARRAY_BUFFER, this.vertexBuffer);
+          g.bufferSubData(g.ARRAY_BUFFER, k[2] * 20, raw);
+          g.bindBuffer(g.ARRAY_BUFFER, null);
+        } else if (kind === 'light') {
+          ambient = new Uint8Array(await unpack('ao'));
+          if (ambient.length !== 484 * 594 * 39) throw Error('光照尺寸不匹配');
+        } else {
+          const bmp = await bitmap('t' + k);
+          try {
+            g.activeTexture(g.TEXTURE1);
+            g.bindTexture(A, full);
+            g.texSubImage3D(A, 0, 0, 0, k, side, side, 1, g.RG, g.UNSIGNED_BYTE, bmp);
+          } finally {
+            bmp.close();
+            this.bind(1, A);
+          }
+        }
+        await toFrame();
+      });
+      this.check('细节资源');
+      g.activeTexture(g.TEXTURE1);
+      g.bindTexture(A, full);
+      g.generateMipmap(A);
+      this.check('细节贴图');
+      this.bind(8, g.TEXTURE_3D);
+      g.texImage3D(g.TEXTURE_3D, 0, g.R8, 484, 594, 39, 0, g.RED, g.UNSIGNED_BYTE, ambient);
+      g.bindVertexArray(this.base);
+      g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, this.indexBuffer);
+      g.bufferSubData(g.ELEMENT_ARRAY_BUFFER, 0, this.completeIndex);
+      g.bindVertexArray(null);
+      this.check('完整网格');
+    } catch (e) {
+      g.deleteTexture(full);
+      this.bind(1, A);
+      throw e;
+    }
+    this.completeIndex = null;
+    this.tex[1] = full;
+    this.bind(1, A);
+    g.deleteTexture(original);
+    this.nearCenter = null;
+    this.lightState = -1;
+    this.lastMirror = null;
+    changedView();
+  }
+  startPrograms() {
+    this.gl.getExtension('KHR_parallel_shader_compile');
     this.main = this.make('scene', 'light');
     this.caster = this.make('scene', 'shadow');
     this.post = this.make('full', 'grade');
     this.aa = this.make('full', 'aa');
+    this.gl.flush();
+  }
+  async init(data, index) {
     this.geometry(data, index);
     await this.textures();
     this.finishPrograms();

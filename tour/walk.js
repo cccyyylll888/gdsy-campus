@@ -140,6 +140,10 @@ function inCarPark(x, y) {
     v = b * 0.977189 - a * 0.21237;
   return u > -3.79 && u < 52.43 && v > -0.165 && v < 31.27;
 }
+// Ground floor underneath the Wanyou platform. Do not snap to the terrace
+// simply because the two positions have the same horizontal coordinates.
+const inAuditorium = ([x, y, z]) =>
+  Math.abs(x) < 11.54 && y > 80.31 && y < 95.025 && z > -0.02 && z < 1.64;
 class WalkSpace {
   constructor(buffer, index, mask) {
     let vs = new Float32Array(buffer),
@@ -364,7 +368,14 @@ class WalkSpace {
       if (!allowedGround(u, v)) return null;
       let f = space.floor(u, v, z);
       if ((f < -0.28 && !inCarPark(u, v)) || space.blocked(u, v, f, 0.259)) return null;
-      if (space.access && f >= 0 && f < 0.56 && space.access.near(u, v, 0.86, f) < 0) return null;
+      if (
+        space.access &&
+        f >= 0 &&
+        f < 0.56 &&
+        !inAuditorium([u, v, f]) &&
+        space.access.near(u, v, 0.86, f) < 0
+      )
+        return null;
       // When landing from flight, avoid balancing on a narrow railing.
       if (f > 1.6) {
         let support = 0;
