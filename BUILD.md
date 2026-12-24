@@ -36,6 +36,8 @@ python3.11 -m venv .venv
 
 ## 渲染和通行检查
 
+本机通过 Blender 4.5 程序导出。Linux 构建在单独的 Python 3.11 环境中使用 Blender 官方 bpy 4.5.18，隔离它所需的 NumPy 版本。两种方式都执行同一份导出脚本。
+
 | 文件 | 负责的内容 |
 | --- | --- |
 | [导出](tools/export_scene.py) | 由 Blender 直接加载 Campus.blend 与 15 个分区，读取求值后的网格、变换、材质与植物实例。 |

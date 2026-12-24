@@ -74,25 +74,29 @@ def stage(args):
     node = shutil.which("node")
     if not node:
         sys.exit("请先安装 Node.js 22 或更新版本。")
-    blender = blender_path(args.blender)
+    bpy_python = os.environ.get("BLENDER_PYTHON") if not args.blender else None
+    blender = None if bpy_python else blender_path(args.blender)
     before = stamp()
     files = [p for p in sources() if p.suffix == ".blend"]
     if len(files) != 18 or any(p.stat().st_size <= 1024 for p in files):
         raise ValueError("请检查 18 个 Blender 文件是否齐全。先运行 git lfs pull。")
     if not args.preview:
         run(PYTHON, TOOLS / "hygiene.py", *files)
-    run(
-        blender,
-        "--background",
-        "--factory-startup",
-        "--disable-autoexec",
-        "-t",
-        "6",
-        "--python-exit-code",
-        "1",
-        "-P",
-        TOOLS / "export_scene.py",
-    )
+    if bpy_python:
+        run(bpy_python, TOOLS / "export_scene.py")
+    else:
+        run(
+            blender,
+            "--background",
+            "--factory-startup",
+            "--disable-autoexec",
+            "-t",
+            "6",
+            "--python-exit-code",
+            "1",
+            "-P",
+            TOOLS / "export_scene.py",
+        )
     run(PYTHON, TOOLS / "pack.py")
     run(node, ROOT / "tour/tests/run.js", "grid")
     if not args.preview:

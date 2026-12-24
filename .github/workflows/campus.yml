@@ -42,22 +42,21 @@ jobs:
           git lfs fsck
           test "$(git lfs ls-files -n | wc -l)" -eq 18
           python -m pip install --only-binary=:all: -r tools/requirements.txt
-      - name: Install Blender 4.5 LTS under the runner's temporary directory
+      - name: Install the Blender 4.5.18 Python module in an isolated environment
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          file="blender-4.5.18-linux-x64.tar.xz"
-          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "https://download.blender.org/release/Blender4.5/$file" -o "$file"
-          echo "1109ac2261edee8d1074283ddefc6f150a7590e1d6c73ac00144ce64cc81ffad  $file" | sha256sum --check -
-          mkdir blender
-          tar -xf "$file" --strip-components=1 -C blender
-          if ldd blender/blender | grep -F "not found" || ! [ -f /usr/lib/x86_64-linux-gnu/dri/swrast_dri.so ]; then
+          python -m venv "$RUNNER_TEMP/bpy"
+          bp="$RUNNER_TEMP/bpy/bin/python"
+          "$bp" -m pip install --only-binary=:all: "numpy==1.26.4" "zstandard==0.25.0" requests cython
+          echo "bpy==4.5.18 --hash=sha256:95d55c36076fe376080cfb8f1adfd611a3c45505f4cd120d79ca5cf6573dc3fa" > "$RUNNER_TEMP/bpy-lock.txt"
+          "$bp" -m pip install --only-binary=:all: --require-hashes --no-deps -r "$RUNNER_TEMP/bpy-lock.txt"
+          if ! "$bp" -c 'import bpy; print(bpy.app.version_string)' || ! [ -f /usr/lib/x86_64-linux-gnu/dri/swrast_dri.so ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libxxf86vm1 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libsm6 libxrandr2 libxinerama1 libxcursor1
           fi
-          ./blender/blender --version
-          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+          "$bp" -c 'import bpy; assert bpy.app.version == (4, 5, 18)'
+          echo "BLENDER_PYTHON=$bp" >> "$GITHUB_ENV"
       - name: Export linked meshes, materials, lighting and routes
         run: python tools/build.py
       - name: Package the viewer only
