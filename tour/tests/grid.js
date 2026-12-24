@@ -1,0 +1,62 @@
+const w = new WalkSpace(open('vtx'), idx, new Uint8Array(open('mask')));
+// 0.45m grid, second pass removes sealed volumes and unreachable pockets.
+const unitCell = 0.45,
+  mx = 1064,
+  my = 1300,
+  minX = -334,
+  minY = -304,
+  tot = mx * my,
+  grid = new Int16Array(tot);
+grid.fill(-1);
+const at = (x, y) => Math.round((y - minY) / unitCell) * mx + Math.round((x - minX) / unitCell);
+const xyz = (i) => [minX + (i % mx) * unitCell, minY + ((i / mx) | 0) * unitCell, grid[i] * 0.01];
+const say = (...args) => console.log(((Date.now() - start) / 1000).toFixed(2), ...args);
+say('Faces', w.count);
+let n = 0;
+for (let i = 0; i < tot; i++) {
+  let x = minX + (i % mx) * unitCell,
+    y = minY + ((i / mx) | 0) * unitCell;
+  if (!allowedGround(x, y)) continue;
+  let top = 0.53;
+  if (y > 68 && y < 104 && Math.abs(x) < 10.8) {
+    let d = Math.hypot(x, y - 101.98);
+    if (d < 33.44) top = Math.min(4.56, 0.55 + Math.max(0, 32.99 - d) * 0.497);
+  }
+  if (y > 27.45 && y < 45.9 && Math.abs(x) < 15.97) top = 1.083;
+  let z = w.floor(x, y, top);
+  if (z < -0.012 || w.blocked(x, y, z, 0.322)) continue;
+  grid[i] = Math.round(100 * z);
+  n++;
+}
+say('Floor raster', n);
+const dirs = [1, mx, -1, -mx],
+  pass = new Uint8Array(tot),
+  queue = new Int32Array(tot);
+let first = at(99, 0),
+  a = 0,
+  b = 1;
+if (grid[first] < 0) throw Error('gate');
+queue[0] = first;
+pass[first] = 1;
+while (a < b) {
+  let i = queue[a++];
+  for (let d of dirs) {
+    let j = i + d;
+    if (j <= 0 || j >= tot || pass[j] || grid[j] === -1 || Math.abs(grid[i] - grid[j]) > 35) continue;
+    pass[j] = 1;
+    queue[b++] = j;
+  }
+}
+say('Accessible area', b, 'cells', Math.floor(b * unitCell ** 2), 'm²');
+for (let i = 0; i < tot; i++) if (!pass[i]) grid[i] = -1;
+for (let l of locations) {
+  let [x, y, z] = l.p,
+    i = at(x, y);
+  console.log(l.name, grid[i]);
+}
+fs.writeFileSync('../.build/data/path.gz', zlib.gzipSync(new Uint8Array(grid.buffer), { level: 6 }));
+fs.writeFileSync(
+  '../.build/data/path.json',
+  JSON.stringify({ cell: unitCell, mx, my, minX, minY, cells: b }),
+);
+if (b < 10000) throw new Error('Accessible campus is too small. Check the gate and roads.');

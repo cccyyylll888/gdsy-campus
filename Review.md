@@ -6,121 +6,121 @@
 
 反馈时写清所用年代、帧号、参照物和需要调整的方向。只改自己负责的 parts 文件。相机是从画面估计的，具体距离仍需实测。
 
-| 帧 | 参考编号 | 视角 |
+| 点击帧号进入漫游 | 参考编号 | 视角 |
 | --- | --- | --- |
-| 01 | 130 | 校园导览图 |
-| 02 | 123 | 石球喷泉 |
-| 03 | 126 | 院士广场 |
-| 04 | 127 | 院士广场俯视 |
-| 05 | 124 | 从绿篱看钟楼 |
-| 06 | 116 | 一体西墙 |
-| 07 | 117 | 一体银柱门廊 |
-| 08 | 118 | 第一体育馆正面 |
-| 09 | 125 | 草坪与一体门廊 |
-| 10 | 132 | SSER 正面 |
-| 11 | 136 | 从草坪望德政楼 |
-| 12 | 112 | 花廊与校道 |
-| 13 | 115 | 德政楼门厅 |
-| 14 | 111 | 万有广场 |
-| 15 | 109 | 承运坛 |
-| 16 | 135 | 新综合楼入口 |
-| 17 | 134 | 敬师亭湖边木栏 |
-| 18 | 104 | 世界冠军林 |
-| 19 | 128 | 林下小径 |
-| 20 | 140 | 尔雅楼前的树荫 |
-| 21 | 144 | 博学楼南面 |
-| 22 | 00:36 | 一体屋盖与教学区 |
-| 23 | 00:46 | 二体、跑道与饭堂 |
-| 24 | 00:51 | 跑道东校道 |
-| 25 | 00:56 | 一体和露天球场 |
-| 26 | 01:00 | 宿舍连廊 |
-| 27 | 完工照 | 翻新后的田径场 |
-| 28 | 完工照 | 看台前的助跑道 |
-| 29 | 照片 116 | 跑道对面的一体西墙 |
-| 30 | 航拍照片 | 三色看台 |
-| 31 | 导览图 130 | 二体南端圆楼 |
-| 32 | 航拍照片 | 西南弯外的飞机展品 |
-| 33 | 03 · 教学楼 | 博学楼架空层 |
-| 34 | 03 · 教学楼 | 博学楼楼梯 |
-| 35 | 03 · 教学楼 | 乐学楼首层 |
-| 36 | 03 · 教学楼 | 恒学楼首层 |
-| 37 | 11 · 园林 | 敬师亭与网球场 |
-| 38 | 11 · 园林 | 折桥与亭台 |
-| 39 | 11 · 园林 | 从湖岸看敬师亭 |
-| 40 | 11 · 园林 | 敬师亭题名石 |
-| 41 | 03 · 教学楼 | 首层连廊 |
-| 42 | 03 · 教学楼 | 二层转角连廊 |
-| 43 | 03 · 教学楼 | 乐学楼与恒学楼之间 |
-| 44 | 02 / 03 / 04 | 教学区上空 |
-| 45 | 145 | 东门内望院士广场 |
-| 46 | 146 | 草地白字和斜面石座 |
-| 47 | 147 | 一体门廊向北 |
-| 48 | 148 | 从白字背后看德政楼 |
-| 49 | 149 | 万有楼正面大台阶 |
-| 50 | 150 | 崇实楼入口 |
-| 51 | 151 | 新综合楼红色横带 |
-| 52 | 152 | 图书馆阅览区 |
-| 53 | 153 | 书架之间的过道 |
-| 54 | 155 | 篮球场边树池 |
-| 55 | 156 | 从田径场看二体 |
-| 56 | 157 | 一体西墙金字 |
-| 57 | 158 | 宿舍床位与过道 |
-| 58 | 159 | 饭堂圆厅外侧 |
-| 59 | 160 | 饭堂长桌区 |
-| 60 | 161 | 饭堂伞形木柱 |
-| 61 | 162 | 饭堂圆桌区 |
-| 62 | 163 | 从内弧俯看树冠 |
-| 63 | 164 | 万有楼背墙和连桥 |
-| 64 | 165 | 教学区东侧林荫道 |
-| 65 | 166 | 从草坪斜望一体 |
-| 66 | 103 | 冠军林草地 |
-| 67 | 107 | 承运坛侧面的树荫 |
-| 68 | 108 | 林下圆形汀步 |
-| 69 | 110 | 万有楼首层报告厅 |
-| 70 | 114 | 从登字石看德政楼 |
-| 71 | 119 | 一体看台俯视 |
-| 72 | 120 | 一体奖杯陈列柜 |
-| 73 | 121 | 从内场正对舞台 |
-| 74 | 122 | 前池伞形喷头 |
-| 75 | 129 | 树荫下的纪念像 |
-| 76 | 131 | 从花廊看钟楼 |
-| 77 | 133 | 白砖树池和粉花 |
-| 78 | 137 | 从内弧看万有楼字墙 |
-| 79 | 138 | 林荫道走向登字石 |
-| 80 | 139 | 树池旁的步道 |
-| 81 | 141 | 田径场边的花树 |
-| 82 | 142 | 乐学楼校训墙 |
-| 83 | 143 | 树隙间的石球 |
-| 84 | 167 | 正门全景与右侧进口 |
-| 85 | 06 · 新综合楼 | 综合楼俯视 |
-| 86 | 06 · 新综合楼 | 龙溪大道一侧 |
-| 87 | 06 · 新综合楼 | 图书馆入口与外梯 |
-| 88 | 06 · 新综合楼 | 综合楼下的通道 |
-| 89 | 06 · 新综合楼 / 12 · 路面 | 地库下行坡道 |
-| 90 | 06 · 新综合楼 | 地下一层 |
-| 91 | 06 · 新综合楼 | 地下二层 |
-| 92 | 06 · 新综合楼 | 阅览区内楼梯 |
-| 93 | 06 · 新综合楼 | 二层阅览长桌 |
-| 94 | 06 · 新综合楼 | 三角中庭 |
-| 95 | 06 · 新综合楼 | 三层特藏展示空间 |
-| 96 | 01 · 东门 | 正门右侧入口 |
-| 97 | 01 · 东门 / 12 · 路面 | 从岗亭走进学校 |
-| 98 | 01 · 东门 | 正门校名墙 |
-| 99 | 08 · 运动区 | 篮球场靠宿舍一侧 |
-| 100 | 08 · 运动区 | 篮球场靠跑道一侧 |
-| 101 | 08 · 运动区 | 田径场东侧栏杆 |
-| 102 | 08 · 运动区 | 足球场与跑道 |
-| 103 | 11 · 花园 / 15 · 绿化 | 院士园北侧步道 |
-| 104 | 11 · 花园 / 15 · 绿化 | 院士园南侧步道 |
-| 105 | 11 · 花园 / 01 · 东门 | 叠水与前池 |
-| 106 | 设计图 0 | 西侧林荫道 |
-| 107 | 设计图 1 | 龙溪大道一侧 |
-| 108 | 设计图 2 | 屋顶与院落 |
-| 109 | 设计图 3 | 图书馆入口与外梯 |
-| 110 | 设计图 4 | 三层电梯厅 |
-| 111 | 设计图 5 | 三层中庭 |
-| 112 | 设计图 6 | 三层特藏展示空间 |
-| 113 | 设计图 7 | 正北总平面 |
+| [01](https://cccyyylll888.github.io/gdsy-campus/#review=1) | 130 | 校园导览图 |
+| [02](https://cccyyylll888.github.io/gdsy-campus/#review=2) | 123 | 石球喷泉 |
+| [03](https://cccyyylll888.github.io/gdsy-campus/#review=3) | 126 | 院士广场 |
+| [04](https://cccyyylll888.github.io/gdsy-campus/#review=4) | 127 | 院士广场俯视 |
+| [05](https://cccyyylll888.github.io/gdsy-campus/#review=5) | 124 | 从绿篱看钟楼 |
+| [06](https://cccyyylll888.github.io/gdsy-campus/#review=6) | 116 | 一体西墙 |
+| [07](https://cccyyylll888.github.io/gdsy-campus/#review=7) | 117 | 一体银柱门廊 |
+| [08](https://cccyyylll888.github.io/gdsy-campus/#review=8) | 118 | 第一体育馆正面 |
+| [09](https://cccyyylll888.github.io/gdsy-campus/#review=9) | 125 | 草坪与一体门廊 |
+| [10](https://cccyyylll888.github.io/gdsy-campus/#review=10) | 132 | SSER 正面 |
+| [11](https://cccyyylll888.github.io/gdsy-campus/#review=11) | 136 | 从草坪望德政楼 |
+| [12](https://cccyyylll888.github.io/gdsy-campus/#review=12) | 112 | 花廊与校道 |
+| [13](https://cccyyylll888.github.io/gdsy-campus/#review=13) | 115 | 德政楼门厅 |
+| [14](https://cccyyylll888.github.io/gdsy-campus/#review=14) | 111 | 万有广场 |
+| [15](https://cccyyylll888.github.io/gdsy-campus/#review=15) | 109 | 承运坛 |
+| [16](https://cccyyylll888.github.io/gdsy-campus/#review=16) | 135 | 新综合楼入口 |
+| [17](https://cccyyylll888.github.io/gdsy-campus/#review=17) | 134 | 敬师亭湖边木栏 |
+| [18](https://cccyyylll888.github.io/gdsy-campus/#review=18) | 104 | 世界冠军林 |
+| [19](https://cccyyylll888.github.io/gdsy-campus/#review=19) | 128 | 林下小径 |
+| [20](https://cccyyylll888.github.io/gdsy-campus/#review=20) | 140 | 尔雅楼前的树荫 |
+| [21](https://cccyyylll888.github.io/gdsy-campus/#review=21) | 144 | 博学楼南面 |
+| [22](https://cccyyylll888.github.io/gdsy-campus/#review=22) | 00:36 | 一体屋盖与教学区 |
+| [23](https://cccyyylll888.github.io/gdsy-campus/#review=23) | 00:46 | 二体、跑道与饭堂 |
+| [24](https://cccyyylll888.github.io/gdsy-campus/#review=24) | 00:51 | 跑道东校道 |
+| [25](https://cccyyylll888.github.io/gdsy-campus/#review=25) | 00:56 | 一体和露天球场 |
+| [26](https://cccyyylll888.github.io/gdsy-campus/#review=26) | 01:00 | 宿舍连廊 |
+| [27](https://cccyyylll888.github.io/gdsy-campus/#review=27) | 完工照 | 翻新后的田径场 |
+| [28](https://cccyyylll888.github.io/gdsy-campus/#review=28) | 完工照 | 看台前的助跑道 |
+| [29](https://cccyyylll888.github.io/gdsy-campus/#review=29) | 照片 116 | 跑道对面的一体西墙 |
+| [30](https://cccyyylll888.github.io/gdsy-campus/#review=30) | 航拍照片 | 三色看台 |
+| [31](https://cccyyylll888.github.io/gdsy-campus/#review=31) | 导览图 130 | 二体南端圆楼 |
+| [32](https://cccyyylll888.github.io/gdsy-campus/#review=32) | 航拍照片 | 西南弯外的飞机展品 |
+| [33](https://cccyyylll888.github.io/gdsy-campus/#review=33) | 03 · 教学楼 | 博学楼架空层 |
+| [34](https://cccyyylll888.github.io/gdsy-campus/#review=34) | 03 · 教学楼 | 博学楼楼梯 |
+| [35](https://cccyyylll888.github.io/gdsy-campus/#review=35) | 03 · 教学楼 | 乐学楼首层 |
+| [36](https://cccyyylll888.github.io/gdsy-campus/#review=36) | 03 · 教学楼 | 恒学楼首层 |
+| [37](https://cccyyylll888.github.io/gdsy-campus/#review=37) | 11 · 园林 | 敬师亭与网球场 |
+| [38](https://cccyyylll888.github.io/gdsy-campus/#review=38) | 11 · 园林 | 折桥与亭台 |
+| [39](https://cccyyylll888.github.io/gdsy-campus/#review=39) | 11 · 园林 | 从湖岸看敬师亭 |
+| [40](https://cccyyylll888.github.io/gdsy-campus/#review=40) | 11 · 园林 | 敬师亭题名石 |
+| [41](https://cccyyylll888.github.io/gdsy-campus/#review=41) | 03 · 教学楼 | 首层连廊 |
+| [42](https://cccyyylll888.github.io/gdsy-campus/#review=42) | 03 · 教学楼 | 二层转角连廊 |
+| [43](https://cccyyylll888.github.io/gdsy-campus/#review=43) | 03 · 教学楼 | 乐学楼与恒学楼之间 |
+| [44](https://cccyyylll888.github.io/gdsy-campus/#review=44) | 02 / 03 / 04 | 教学区上空 |
+| [45](https://cccyyylll888.github.io/gdsy-campus/#review=45) | 145 | 东门内望院士广场 |
+| [46](https://cccyyylll888.github.io/gdsy-campus/#review=46) | 146 | 草地白字和斜面石座 |
+| [47](https://cccyyylll888.github.io/gdsy-campus/#review=47) | 147 | 一体门廊向北 |
+| [48](https://cccyyylll888.github.io/gdsy-campus/#review=48) | 148 | 从白字背后看德政楼 |
+| [49](https://cccyyylll888.github.io/gdsy-campus/#review=49) | 149 | 万有楼正面大台阶 |
+| [50](https://cccyyylll888.github.io/gdsy-campus/#review=50) | 150 | 崇实楼入口 |
+| [51](https://cccyyylll888.github.io/gdsy-campus/#review=51) | 151 | 新综合楼红色横带 |
+| [52](https://cccyyylll888.github.io/gdsy-campus/#review=52) | 152 | 图书馆阅览区 |
+| [53](https://cccyyylll888.github.io/gdsy-campus/#review=53) | 153 | 书架之间的过道 |
+| [54](https://cccyyylll888.github.io/gdsy-campus/#review=54) | 155 | 篮球场边树池 |
+| [55](https://cccyyylll888.github.io/gdsy-campus/#review=55) | 156 | 从田径场看二体 |
+| [56](https://cccyyylll888.github.io/gdsy-campus/#review=56) | 157 | 一体西墙金字 |
+| [57](https://cccyyylll888.github.io/gdsy-campus/#review=57) | 158 | 宿舍床位与过道 |
+| [58](https://cccyyylll888.github.io/gdsy-campus/#review=58) | 159 | 饭堂圆厅外侧 |
+| [59](https://cccyyylll888.github.io/gdsy-campus/#review=59) | 160 | 饭堂长桌区 |
+| [60](https://cccyyylll888.github.io/gdsy-campus/#review=60) | 161 | 饭堂伞形木柱 |
+| [61](https://cccyyylll888.github.io/gdsy-campus/#review=61) | 162 | 饭堂圆桌区 |
+| [62](https://cccyyylll888.github.io/gdsy-campus/#review=62) | 163 | 从内弧俯看树冠 |
+| [63](https://cccyyylll888.github.io/gdsy-campus/#review=63) | 164 | 万有楼背墙和连桥 |
+| [64](https://cccyyylll888.github.io/gdsy-campus/#review=64) | 165 | 教学区东侧林荫道 |
+| [65](https://cccyyylll888.github.io/gdsy-campus/#review=65) | 166 | 从草坪斜望一体 |
+| [66](https://cccyyylll888.github.io/gdsy-campus/#review=66) | 103 | 冠军林草地 |
+| [67](https://cccyyylll888.github.io/gdsy-campus/#review=67) | 107 | 承运坛侧面的树荫 |
+| [68](https://cccyyylll888.github.io/gdsy-campus/#review=68) | 108 | 林下圆形汀步 |
+| [69](https://cccyyylll888.github.io/gdsy-campus/#review=69) | 110 | 万有楼首层报告厅 |
+| [70](https://cccyyylll888.github.io/gdsy-campus/#review=70) | 114 | 从登字石看德政楼 |
+| [71](https://cccyyylll888.github.io/gdsy-campus/#review=71) | 119 | 一体看台俯视 |
+| [72](https://cccyyylll888.github.io/gdsy-campus/#review=72) | 120 | 一体奖杯陈列柜 |
+| [73](https://cccyyylll888.github.io/gdsy-campus/#review=73) | 121 | 从内场正对舞台 |
+| [74](https://cccyyylll888.github.io/gdsy-campus/#review=74) | 122 | 前池伞形喷头 |
+| [75](https://cccyyylll888.github.io/gdsy-campus/#review=75) | 129 | 树荫下的纪念像 |
+| [76](https://cccyyylll888.github.io/gdsy-campus/#review=76) | 131 | 从花廊看钟楼 |
+| [77](https://cccyyylll888.github.io/gdsy-campus/#review=77) | 133 | 白砖树池和粉花 |
+| [78](https://cccyyylll888.github.io/gdsy-campus/#review=78) | 137 | 从内弧看万有楼字墙 |
+| [79](https://cccyyylll888.github.io/gdsy-campus/#review=79) | 138 | 林荫道走向登字石 |
+| [80](https://cccyyylll888.github.io/gdsy-campus/#review=80) | 139 | 树池旁的步道 |
+| [81](https://cccyyylll888.github.io/gdsy-campus/#review=81) | 141 | 田径场边的花树 |
+| [82](https://cccyyylll888.github.io/gdsy-campus/#review=82) | 142 | 乐学楼校训墙 |
+| [83](https://cccyyylll888.github.io/gdsy-campus/#review=83) | 143 | 树隙间的石球 |
+| [84](https://cccyyylll888.github.io/gdsy-campus/#review=84) | 167 | 正门全景与右侧进口 |
+| [85](https://cccyyylll888.github.io/gdsy-campus/#review=85) | 06 · 新综合楼 | 综合楼俯视 |
+| [86](https://cccyyylll888.github.io/gdsy-campus/#review=86) | 06 · 新综合楼 | 龙溪大道一侧 |
+| [87](https://cccyyylll888.github.io/gdsy-campus/#review=87) | 06 · 新综合楼 | 图书馆入口与外梯 |
+| [88](https://cccyyylll888.github.io/gdsy-campus/#review=88) | 06 · 新综合楼 | 综合楼下的通道 |
+| [89](https://cccyyylll888.github.io/gdsy-campus/#review=89) | 06 · 新综合楼 / 12 · 路面 | 地库下行坡道 |
+| [90](https://cccyyylll888.github.io/gdsy-campus/#review=90) | 06 · 新综合楼 | 地下一层 |
+| [91](https://cccyyylll888.github.io/gdsy-campus/#review=91) | 06 · 新综合楼 | 地下二层 |
+| [92](https://cccyyylll888.github.io/gdsy-campus/#review=92) | 06 · 新综合楼 | 阅览区内楼梯 |
+| [93](https://cccyyylll888.github.io/gdsy-campus/#review=93) | 06 · 新综合楼 | 二层阅览长桌 |
+| [94](https://cccyyylll888.github.io/gdsy-campus/#review=94) | 06 · 新综合楼 | 三角中庭 |
+| [95](https://cccyyylll888.github.io/gdsy-campus/#review=95) | 06 · 新综合楼 | 三层特藏展示空间 |
+| [96](https://cccyyylll888.github.io/gdsy-campus/#review=96) | 01 · 东门 | 正门右侧入口 |
+| [97](https://cccyyylll888.github.io/gdsy-campus/#review=97) | 01 · 东门 / 12 · 路面 | 从岗亭走进学校 |
+| [98](https://cccyyylll888.github.io/gdsy-campus/#review=98) | 01 · 东门 | 正门校名墙 |
+| [99](https://cccyyylll888.github.io/gdsy-campus/#review=99) | 08 · 运动区 | 篮球场靠宿舍一侧 |
+| [100](https://cccyyylll888.github.io/gdsy-campus/#review=100) | 08 · 运动区 | 篮球场靠跑道一侧 |
+| [101](https://cccyyylll888.github.io/gdsy-campus/#review=101) | 08 · 运动区 | 田径场东侧栏杆 |
+| [102](https://cccyyylll888.github.io/gdsy-campus/#review=102) | 08 · 运动区 | 足球场与跑道 |
+| [103](https://cccyyylll888.github.io/gdsy-campus/#review=103) | 11 · 花园 / 15 · 绿化 | 院士园北侧步道 |
+| [104](https://cccyyylll888.github.io/gdsy-campus/#review=104) | 11 · 花园 / 15 · 绿化 | 院士园南侧步道 |
+| [105](https://cccyyylll888.github.io/gdsy-campus/#review=105) | 11 · 花园 / 01 · 东门 | 叠水与前池 |
+| [106](https://cccyyylll888.github.io/gdsy-campus/#review=106) | 设计图 0 | 西侧林荫道 |
+| [107](https://cccyyylll888.github.io/gdsy-campus/#review=107) | 设计图 1 | 龙溪大道一侧 |
+| [108](https://cccyyylll888.github.io/gdsy-campus/#review=108) | 设计图 2 | 屋顶与院落 |
+| [109](https://cccyyylll888.github.io/gdsy-campus/#review=109) | 设计图 3 | 图书馆入口与外梯 |
+| [110](https://cccyyylll888.github.io/gdsy-campus/#review=110) | 设计图 4 | 三层电梯厅 |
+| [111](https://cccyyylll888.github.io/gdsy-campus/#review=111) | 设计图 5 | 三层中庭 |
+| [112](https://cccyyylll888.github.io/gdsy-campus/#review=112) | 设计图 6 | 三层特藏展示空间 |
+| [113](https://cccyyylll888.github.io/gdsy-campus/#review=113) | 设计图 7 | 正北总平面 |
 
 近期校对可先看第 21 帧博学楼、第 13 帧德政楼、第 37 帧敬师亭与湖岸、第 40 帧题名石，以及第 41 至 44 帧的连廊和天井。新增 145 至 166 号照片可对照第 45 至 65 帧，其中 152 与 154 相同。另有第 66 至 83 帧，含报告厅、一体内场、前池和纪念像步道。第 84 帧对应 167 号正门全景。第 85 至 105 帧包括图书馆、地库、正门、球场、院士园与喷泉。第 106 至 113 帧按设计单位的图号 0 至 7 排列。选择 112 看三层特藏区，113 看正北投影。此处编号用于交流，参考原图由拍摄者自行保管。说明和推定范围见 [地图依据](地图依据.md)。
 

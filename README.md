@@ -4,7 +4,19 @@
 
 [分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[113 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
-## 三个入口
+## 在浏览器走一圈
+
+**[进入漫游](https://cccyyylll888.github.io/gdsy-campus/)**　·　[俯瞰全校](https://cccyyylll888.github.io/gdsy-campus/#spot=21)　·　[院士广场](https://cccyyylll888.github.io/gdsy-campus/#review=3)　·　[敬师亭](https://cccyyylll888.github.io/gdsy-campus/#review=39)　·　[图书馆](https://cccyyylll888.github.io/gdsy-campus/#review=87)　·　[田径场](https://cccyyylll888.github.io/gdsy-campus/#review=102)
+
+[![院士广场与第一体育馆的模型视角](tour/cover.webp)](https://cccyyylll888.github.io/gdsy-campus/)
+
+用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
+
+- **G 选分区**。在 15 个文件和 113 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
+- **合并后刷新**。主分支通过构建后更新整校，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
+
+## 在 Blender 打开
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
@@ -30,23 +42,23 @@ git lfs fsck
 
 先在 [Issues](https://github.com/cccyyylll888/gdsy-campus/issues) 搜索形如 **[分区 06]** 的标题。没有进行中的同区修改时，说明想改的地点、参考年份、核对角度与分支名。仓库公开，参与者可以通过 Fork 和 Pull Request 贡献，无需共享账号。同一文件请约好顺序，尤其是 08 的两个球场和 11 的花园与湖岸。
 
-| parts 下的文件 | 负责范围 |
-| --- | --- |
-| 01-gate.blend | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
-| 02-wanyou.blend | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
-| 03-teaching.blend | 教学区主体，含乐学楼、恒学楼、博学楼及德政楼部分结构 |
-| 04-clock.blend | 德政楼门厅、玻璃幕墙与钟楼 |
-| 05-chongshi.blend | 格致楼、崇实楼、弧形空中花园和天象馆 |
-| 06-library.blend | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
-| 07-gym.blend | 第一体育馆、看台与舞台、奖杯柜、北侧花廊 |
-| 08-track.blend | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
-| 09-dorms.blend | 宿舍与床位样间、饭堂入口与两个就餐区、连廊、宣传栏和校道减速带 |
-| 10-south.blend | 模型南侧的扩建校舍与宿舍，分区名用于定位 |
-| 11-gardens.blend | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
-| 12-roads.blend | 道路、后门、冠军林、树池、活动栏杆和周边地形 |
-| 13-canal.blend | 河涌、列车段、龙溪大道 |
-| 14-skyline.blend | 远景楼群 |
-| 15-trees.blend | 校内外植物和共用树种网格 |
+| 漫游定位 | parts 下的文件 | 负责范围 |
+| --- | --- | --- |
+| [01 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=01) | [01-gate.blend](parts/01-gate.blend) | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
+| [02 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=02) | [02-wanyou.blend](parts/02-wanyou.blend) | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
+| [03 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=03) | [03-teaching.blend](parts/03-teaching.blend) | 教学区主体，含乐学楼、恒学楼、博学楼及德政楼部分结构 |
+| [04 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=04) | [04-clock.blend](parts/04-clock.blend) | 德政楼门厅、玻璃幕墙与钟楼 |
+| [05 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=05) | [05-chongshi.blend](parts/05-chongshi.blend) | 格致楼、崇实楼、弧形空中花园和天象馆 |
+| [06 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=06) | [06-library.blend](parts/06-library.blend) | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
+| [07 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=07) | [07-gym.blend](parts/07-gym.blend) | 第一体育馆、看台与舞台、奖杯柜、北侧花廊 |
+| [08 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=08) | [08-track.blend](parts/08-track.blend) | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
+| [09 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=09) | [09-dorms.blend](parts/09-dorms.blend) | 宿舍与床位样间、饭堂入口与两个就餐区、连廊、宣传栏和校道减速带 |
+| [10 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=10) | [10-south.blend](parts/10-south.blend) | 模型南侧的扩建校舍与宿舍，分区名用于定位 |
+| [11 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=11) | [11-gardens.blend](parts/11-gardens.blend) | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
+| [12 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=12) | [12-roads.blend](parts/12-roads.blend) | 道路、后门、冠军林、树池、活动栏杆和周边地形 |
+| [13 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=13) | [13-canal.blend](parts/13-canal.blend) | 河涌、列车段、龙溪大道 |
+| [14 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=14) | [14-skyline.blend](parts/14-skyline.blend) | 远景楼群 |
+| [15 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=15) | [15-trees.blend](parts/15-trees.blend) | 校内外植物和共用树种网格 |
 
 ## 试改一处
 
@@ -60,7 +72,7 @@ git switch -c detail/east-gate
 python -m pip install zstandard
 ~~~
 
-例如在 parts/01-gate.blend 里改门廊，使用相对路径，保存并关闭分区。重开 Campus.blend 核对校道接缝，用 Review.blend 第 84 和 96 帧检查正面及右侧。以下命令会把保存前的文件副本留在本机 .local/backups，清理 Blender 记录的文件选择目录，并只暂存指定分区。仍需自行检查物体名、备注和贴图里是否有个人信息。
+例如在 parts/01-gate.blend 里改门廊，使用相对路径，保存并关闭分区。重开 Campus.blend 核对校道接缝，用 Review.blend 第 84 和 96 帧检查正面及右侧。以下命令会把清理前的分区副本留在本机 .local/backups，清理 Blender 记录的文件选择目录，并只暂存指定分区。仍需自行检查物体名、备注和贴图里是否有个人信息。
 
 ~~~shell
 python tools/share.py 01
@@ -70,13 +82,13 @@ git commit -m "校正东门门廊比例"
 git push -u origin detail/east-gate
 ~~~
 
-在 GitHub 发起 Pull Request，目标选择 cccyyylll888/gdsy-campus 的 main。附上同角度的模型截图、依据、待核事项和对应 Issue 编号。合并后，其他人拉取 main，再次打开 Campus.blend 即可看到整校更新。
+在 GitHub 发起 Pull Request，目标选择 cccyyylll888/gdsy-campus 的 main。附上同角度的模型截图、依据、待核事项和对应 Issue 编号。合并后，其他人拉取 main，再次打开 Campus.blend 即可看到整校更新。网页进度见 [Campus 构建](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml)。
 
 ## 共同约定
 
 - 分区中的主集合由总场景按名字引用。保留它的名称、文件名、相对路径和世界坐标。新增物体放进该集合或其下的子集合，放在场景根部的散件不会出现在总场景。场景用米为单位，正 X 向东，正 Y 向北，正 Z 向上。
 - 总场景只负责装配和两盏固定灯。几何体在各分区编辑。部分构件合并在同一网格，编辑模式下可把光标放到一块独立结构上，按 L 选择相连面。植物复用网格，改动一种树的网格前先确认是否想改该类型的所有实例。
-- 材质和天空来自 shared/Surfaces.blend。这个文件内的 206 个色卡只用于选材。共用材质由一位同学统筹，改一处会影响多栋楼。仅改变单个构件时，可在分区里复制出独立材质再改名。贴图位于 textures，保留相对路径。
+- 材质和天空来自 shared/Surfaces.blend。这个文件内的 206 个色卡只用于选材。建议由一位同学统筹共用材质，改一处会影响多栋楼。仅改变单个构件时，可在分区里复制出独立材质再改名。贴图位于 textures，保留相对路径。
 - 多人若误改同一文件，各自先把版本另存到仓库外，选一个版本作底，再用 Blender 的“追加”功能移入另一版的必要物体，检查重复网格。Git LFS 不会自动合并两套几何修改。
 - 原始照片、视频、人员信息、本地备份和安装程序请留在本机。只提交有权分享的内容。公开可浏览，模型整体的再使用许可尚未选定。
 

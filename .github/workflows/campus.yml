@@ -1,0 +1,85 @@
+name: Campus
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Rebuild 15 partitions and check walks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check Blender sources
+        run: |
+          git lfs fsck
+          test "$(git lfs ls-files -n | wc -l)" -eq 18
+          python -m pip install --only-binary=:all: -r tools/requirements.txt
+      - name: Install Blender 4.5 LTS under the runner's temporary directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          file="blender-4.5.18-linux-x64.tar.xz"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "https://download.blender.org/release/Blender4.5/$file" -o "$file"
+          echo "1109ac2261edee8d1074283ddefc6f150a7590e1d6c73ac00144ce64cc81ffad  $file" | sha256sum --check -
+          mkdir blender
+          tar -xf "$file" --strip-components=1 -C blender
+          if ldd blender/blender | grep -F "not found" || ! [ -f /usr/lib/x86_64-linux-gnu/dri/swrast_dri.so ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libxxf86vm1 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libsm6 libxrandr2 libxinerama1 libxcursor1
+          fi
+          ./blender/blender --version
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Export linked meshes, materials, lighting and routes
+        run: python tools/build.py
+      - name: Package the viewer only
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: .build/site
+          retention-days: 1
+
+  deploy:
+    name: Publish the campus
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'cccyyylll888/gdsy-campus'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Deploy the checked site
+        id: publication
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

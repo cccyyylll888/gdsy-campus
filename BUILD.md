@@ -1,0 +1,52 @@
+# 用自己的修改预览校园
+
+网页用 WebGL 2 实时绘制模型。公开站显示已通过校验的主分支。未提交的 Blender 编辑只在自己电脑上可见。每次保存分区后，本机预览会重新导出网格、计算通行范围和光照，完成后点「原位更新」就能从相同角度看差异。
+
+## 第一次运行
+
+先按 [项目说明](README.md) 用 Git LFS 取得 18 个 Blender 文件。需要 Blender 4.5 LTS、Python 3.11 和 Node.js 22 或更新版本。光照处理需要 OpenGL 3.3，Linux 无显示器环境可用 Mesa EGL。网页端需要支持 WebGL 2 与 DecompressionStream 的浏览器。
+
+在 Windows 的项目根目录打开 PowerShell。把 Blender 路径换成本机的程序路径，PowerShell 的环境变量只对这个窗口生效。
+
+~~~powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r tools\requirements.txt
+$env:BLENDER_BIN = Join-Path $env:ProgramFiles 'Blender Foundation\Blender 4.5\blender.exe'
+.\.venv\Scripts\python.exe tools\build.py --preview --watch --open
+~~~
+
+如果已经配置了 BLENDER_BIN 或可从命令行运行 blender，可以双击 [本机预览.cmd](本机预览.cmd)。预览只绑定本机回环地址 [127.0.0.1:8186](http://127.0.0.1:8186/)，关闭启动窗口或按 Ctrl+C 即可结束。端口占用时加 `--port 8187`。如果在另一台设备打开视角链接，看到的会是公开站的同一角度。
+
+在 macOS 或 Linux 的项目根目录运行以下命令。Blender 可执行文件也可通过 `--blender` 指定。macOS 常见路径为 `/Applications/Blender.app/Contents/MacOS/Blender`。
+
+~~~sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r tools/requirements.txt
+.venv/bin/python tools/build.py --preview --watch --open
+~~~
+
+## 从保存到合并
+
+1. 在漫游页按 G，查找文件，先检查是否有同区认领记录。进度依据 GitHub 最近 100 个未关闭条目中的匹配标题，网络不可用时请点「查看进度」到 GitHub 复核。多人改同一 .blend 时请协商先后。
+2. 从最新主分支开分支。编辑 parts 中对应的 .blend，保存后重开 Campus.blend 确认连接。一个物体放进主集合或它的子集合才会被链接。不要移动分区原点。Blender 文件里的集合名和相对路径要保留。
+3. 预览进程在源文件稳定后开始构建。保存时如已在构建，完成本轮检查后会重新读取。新版本只在生成完毕后提示。构建过程中可继续浏览现有页面。
+4. 结束编辑，关闭分区，在自己的 Python 环境里执行 `python tools/share.py 06`，把 06 换成实际分区号。这个工具仅暂存一个文件，不会推送。清理前会在 .local/backups 保存本地副本。临时编辑目录、.blend1 及 .build 输出都不参与提交。路径清理不能识别照片或个人信息，请自行检查内容。
+5. 用 `python tools/build.py` 执行完整验证。建议在反馈里写下机位号、年份和不确定之处。将改动推到个人分支，向主仓库发起 Pull Request。其他同学审核后再合并。
+6. [GitHub Actions](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml) 在 Pull Request 上构建并检查。在主仓库 main 上通过后，GitHub Pages 只接收 .build/site。构建失败时上次成功的公开版本仍可使用。网站链接保留视角，内容以当前部署版本为准。
+
+## 渲染和通行检查
+
+| 文件 | 负责的内容 |
+| --- | --- |
+| [导出](tools/export_scene.py) | 由 Blender 直接加载 Campus.blend 与 15 个分区，读取求值后的网格、变换、材质与植物实例。 |
+| [网格打包](tools/pack.py) | 整理空间分块、可见距离、碰撞三角面和贴图。 |
+| [照明](tools/bake.py) | 计算正北俯视图、局部反射与环境遮挡。太阳光、近远阴影和视角由浏览器计算。 |
+| [漫游](tour/viewer.js) · [分区](tour/collab.js) | 第一人称、飞行、环绕、触屏、分享、分工及校对。 |
+| [步行检查](tour/tests) | 在与网页相同的碰撞和寻路代码里重建步行网格，核对穿楼、台阶、湖岸和 2,438 组路线。 |
+| [网页组装](tools/assemble.py) · [核验](tools/verify.py) | 压缩分块，逐字节检查解压结果，核对页面资源和版本。 |
+
+**美术范围**　共享材质保留项目的网页配色、纹理和着色方式。新增的普通 Principled BSDF 材质可读取底色、粗糙度和金属度，网页最多容纳 256 个材质。任意节点树、几何节点产生的特殊属性、动画和外部新贴图不保证自动转换。图书馆玻璃与喷泉石材使用预调色。请先对比浏览器与 Blender 的画面。
+
+**通行范围**　常规地面、台阶、墙体和树干由几何重算。湖岸、部分花池、地库边界和具名路径含手工约束。修改这些区域时也要复核 [reference.json](reference.json)、[walk.js](tour/walk.js)、[nav.js](tour/nav.js) 及 [path.js](tour/path.js)。改动 JSON 不会反写 Blender。机位保存在 [cameras.json](tour/cameras.json)，修改固定机位时同步修改 Review.blend。
+
+**定位和隐私**　网页分区以碰撞面反查，点到玻璃或小构件时可能选中后方的墙。必要时直接按文件名查找。收藏保存在浏览器本地。认领和反馈会打开公开的 GitHub 编辑页，提交前请检查链接和文字。分享视角仅包含虚拟校园坐标及视角信息。公开网页中的渲染数据和仓库中的三维源文件均可被下载。

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>省实路一号 · 自由漫游</title>
+<meta name="description" content="走进广东实验中学荔湾校区的校友三维复原。可步行、飞行、打开地图，参与 15 个 Blender 分区的校对。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="@@FAVICON@@">
+<link rel="preload" as="image" href="@@COVER@@">
+<link rel="stylesheet" href="@@STYLE@@">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true"><defs>
+<symbol id="layerIcon" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5-9-5zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M8.8 14.9l6.4-6.2M13.4 15.4l-3 3A4.5 4.5 0 1 1 4 12l3-3m3.6-.4 3-3A4.5 4.5 0 0 1 20 12l-3 3"/></symbol>
+<symbol id="pickIcon" viewBox="0 0 24 24"><path d="M3.5 9V4h5m7 0h5v5m0 7v4h-5m-7 0h-5v-4m6.1-6.4 9.3 3.9-4.3 1-1.3 4.3z"/></symbol>
+<symbol id="walkIcon" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.9"/><path d="M5 13l2-4 5-1 3 4 4 1m-7-5-2 6 4 3 1 5M10 14l-2 5-4 2"/></symbol>
+<symbol id="flyIcon" viewBox="0 0 24 24"><path d="M21.7 2.4L3 10.6l7.5 3.1 3.2 7.4L21.7 2.4ZM10.5 13.7 21.7 2.4"/></symbol>
+<symbol id="orbitIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M7 7C2.1 10 1.1 14 3 16c2 3 8 2 13-.4C21 13 23 9 21 7c-1-1-2-1.5-4-1.5M2.5 7 7 7l-.4 4.2"/></symbol>
+<symbol id="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="mapIcon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="camIcon" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3.18 3.18 0 0 1 6.2.7c0 2.5-3.2 2.2-3.2 4.2M12 17h.01" stroke-width="2"/></symbol>
+<symbol id="setIcon" viewBox="0 0 24 24"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></symbol>
+<symbol id="fullIcon" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+<symbol id="lockIcon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7m-7 1h14"/></symbol>
+<symbol id="markIcon" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4z"/></symbol>
+<symbol id="xIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="chevIcon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="loadIcon" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="upIcon" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 5v14"/></symbol>
+</defs></svg><main id="main">
+ <canvas id="view" tabindex="0" aria-label="省实路一号，可自由移动的三维校园。按问号查看操作。"></canvas>
+ <section id="hud" aria-label="漫游控制">
+  <button id="brand" class="float" title="返回东门  R"><span class="plate">省实路<b>1</b></span><span class="who"><span id="here">省实路一号</span><span class="kicker">广东实验中学 · 荔湾</span></span></button>
+  <nav id="modes" class="glass float" aria-label="视角模式">
+    <button data-mode="walk" aria-pressed="true" title="步行 · 在当前地点落地"><svg><use href="#walkIcon"/></svg>步行</button>
+    <button data-mode="fly" aria-pressed="false" title="自由飞行  F"><svg><use href="#flyIcon"/></svg>飞行</button>
+    <button data-mode="orbit" aria-pressed="false" title="环绕校园  O"><svg><use href="#orbitIcon"/></svg>环绕</button>
+  </nav>
+  <div class="glass float" id="tools">
+   <button id="openTeam" title="分区协作 · G" aria-label="分区协作"><svg><use href="#layerIcon"/></svg><span>分区</span></button>
+   <button id="linkHere" class="icon" aria-label="复制视角链接 · P"><svg><use href="#shareIcon"/></svg></button>
+   <i></i>
+   <button id="sun" class="icon" aria-label="切换光线 · T"><svg><use href="#sunIcon"/></svg></button>
+   <button id="capture" class="icon" aria-label="拍一张照片 · C"><svg><use href="#camIcon"/></svg></button>
+   <button id="saveView" class="icon desktopOnly" aria-label="收藏当前视角 · B"><svg><use href="#markIcon"/></svg></button><i></i>
+   <button id="adjust" class="icon" aria-label="漫游设置"><svg><use href="#setIcon"/></svg></button>
+   <button id="full" class="icon full" aria-label="切换全屏"><svg><use href="#fullIcon"/></svg></button>
+   <button id="assist" class="icon" aria-label="操作说明 · ?"><svg><use href="#helpIcon"/></svg></button>
+  </div>
+  <button class="float" id="mini" aria-label="打开校园地图与收藏视角" title="校园地图  M">
+   <span id="miniFrame"><canvas id="miniMap" width="326" height="326"></canvas><b id="north">N</b></span>
+   <span id="miniText"><svg><use href="#mapIcon"/></svg>校园地图 <kbd>M</kbd></span>
+  </button>
+  <div class="glass float" id="guide">
+   <span><span class="cluster"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>移动</span>
+   <span><svg><use href="#lockIcon"/></svg>拖动环顾</span>
+   <span class="optional"><kbd>Shift</kbd>加速</span>
+   <span id="modeHint"><kbd>F</kbd>飞行</span>
+  </div>
+  <div class="float" id="geoInfo">
+   <span id="meter"></span>
+   <button class="glass desktopOnly" id="lock"><svg><use href="#lockIcon"/></svg><span id="lockText">鼠标跟随</span><kbd id="lockKey">L</kbd></button>
+   <div class="touchOnly" id="lift" hidden><button class="glass" id="ascend" aria-label="上升"><svg><use href="#upIcon"/></svg></button><button class="glass" id="descend" aria-label="下降"><svg style="transform:rotate(180deg)"><use href="#upIcon"/></svg></button></div>
+  </div>
+  <div id="pad" data-pointer class="touchOnly" aria-label="移动摇杆"><b id="padBtn"></b><i class="pArrow" style="--rot:0deg"></i><i class="pArrow" style="--rot:90deg"></i><i class="pArrow" style="--rot:180deg"></i><i class="pArrow" style="--rot:270deg"></i></div>
+  <div id="touchHint" class="touchOnly glass">左手摇杆移动，右手拖动环顾</div>
+  <div class="glass" id="tripBar" hidden><svg><use href="#walkIcon"/></svg><span id="tripDest"></span><span id="metres"></span><button id="tripStop">停止 <svg><use href="#xIcon"/></svg></button><i id="tripProgress"></i></div>
+  <div id="reticle" class="float"></div>
+ </section>
+ <button class="glass icon" id="bring" hidden aria-label="恢复界面"><svg><use href="#setIcon"/></svg></button>
+ <output id="toast" class="glass" role="status" aria-live="polite"></output>
+</main>
+<dialog id="atlas" aria-label="校园地图">
+ <header><div><span class="eyebrow">01 / LIWAN</span><h2>校园地图</h2></div><p id="mapHint" class="hint">可搜索地点或编号，也能直接点地图。<br>橙色箭头表示当前位置和朝向。</p><div class="spacer"></div><div class="selection" id="travel"><button id="direct" aria-pressed="true"><svg><use href="#flyIcon"/></svg>直达</button><button id="via" aria-pressed="false"><svg><use href="#walkIcon"/></svg>沿路走</button></div><button aria-label="关闭地图" data-close class="icon"><svg><use href="#xIcon"/></svg></button></header>
+ <div class="mapLayout">
+  <section class="mapWall" id="mapWall">
+   <div id="plan"><img id="mapImg" src="@@MAP@@" alt="广东实验中学荔湾校区三维模型俯视图，北向上，东门在右侧" draggable="false"><canvas id="linework" aria-hidden="true"></canvas><div id="markers"></div><div id="you"><svg viewBox="0 0 24 24"><path d="M12 1 21 22 12 18 3 22Z"/></svg></div></div>
+   <div id="layerBar" aria-label="地图图层">
+    <button id="showRoads" aria-pressed="true"><i></i>校道</button>
+    <button id="showPins" aria-pressed="true"><i></i>地标</button>
+    <div id="scaleBar"><span></span>50 m</div>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright" title="部分路网数据来自 OpenStreetMap，按开放数据库许可协议使用">© OpenStreetMap contributors</a>
+   </div>
+  </section>
+  <aside id="placePanel"><div class="tabs">
+   <button id="allTab" aria-pressed="true">出发点 <span id="pointCount">55</span></button>
+   <button id="savedTab" aria-pressed="false">我的视角 <span id="saveCount">0</span></button>
+  </div>
+  <div id="placeFilter"><label for="finder"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="5.7"/><path d="M12.1 12.1L17.8 17.8"/></svg>
+   <input type="search" id="finder" aria-label="搜索地点或编号" placeholder="搜索地点或编号" spellcheck="false" autocomplete="off" enterkeyhint="search"></label>
+   <p id="noPlaces" hidden role="status">没有找到地点，试试“地库”或“47”。</p>
+  </div>
+  <div id="list"></div>
+  <section id="savedList" hidden><button id="saveCurrent"><svg><use href="#markIcon"/></svg>收藏此刻的视角</button><p id="saveTip">视角保存在此浏览器，最多保留 32 个。</p><div id="saveItems"></div></section>
+  </aside>
+ </div>
+</dialog>
+<dialog id="collab" aria-labelledby="teamHeading">
+ <header>
+  <div class="teamTitle"><span class="eyebrow">CAMPUS / 15</span><h2 id="teamHeading">分区协作</h2></div>
+  <button class="identify" id="identify" title="点选建筑或路面，查找分区"><svg><use href="#pickIcon"/></svg>点选模型</button>
+  <button data-close class="icon" aria-label="关闭分区并留在当前视角"><svg><use href="#xIcon"/></svg></button>
+ </header>
+ <div class="teamTabs" role="group" aria-label="选择浏览方式">
+  <button id="zonesTab" aria-pressed="true">分区 <span>15</span></button>
+  <button id="framesTab" aria-pressed="false">校对机位 <span>113</span></button>
+  <button id="returnPose" title="回到打开面板前的位置">回到原位</button>
+ </div>
+ <div class="teamSearch"><input id="zoneSearch" placeholder="查找地点、文件名或编号" type="search" aria-label="查找分区或机位" spellcheck="false" autocomplete="off"></div>
+ <div id="zoneList" aria-label="分区与校对机位"></div>
+ <section id="selectedZone">
+   <div class="zoneName"><strong id="zoneTitle"></strong><a id="zoneFile" target="_blank" rel="noreferrer" title="在 GitHub 打开分区文件"></a></div>
+   <p id="zoneDescription"></p>
+   <p id="hitLocation" hidden></p>
+   <div id="spotChips" class="zoneChips" aria-label="换一个位置"></div>
+   <div class="collabLinks">
+    <a target="_blank" rel="noreferrer" id="issueList">查看进度 ↗</a>
+    <a target="_blank" rel="noreferrer" id="newTask">认领分区 ↗</a>
+    <a target="_blank" rel="noreferrer" id="newNote">标出问题 ↗</a>
+   </div>
+   <div class="zoneActions">
+    <button class="zoneMain" id="enterZone"><svg><use href="#flyIcon"/></svg>在这里漫游</button>
+    <button id="teamShare"><svg><use href="#shareIcon"/></svg>复制视角</button>
+   </div>
+   <div class="teamFooter"><a target="_blank" href="https://github.com/cccyyylll888/gdsy-campus" rel="noreferrer">GitHub 仓库 ↗</a><span id="teamMessage" role="status"></span><a id="versionLink" target="_blank" rel="noreferrer"></a></div>
+ </section>
+</dialog>
+<dialog id="copyManually" aria-labelledby="copyTitle"><header><h2 id="copyTitle">分享当前视角</h2><button data-close class="icon" aria-label="关闭"><svg><use href="#xIcon"/></svg></button></header><div class="scrollBody"><p>选中下方链接，复制给同学即可。</p><input readonly id="manualURL" aria-label="漫游链接"></div></dialog>
+<div id="pickBanner" hidden role="status" class="glass"><svg><use href="#pickIcon"/></svg><span>点选建筑或地面来查找分区</span><button id="endIdentify">取消</button></div>
+<div id="updateZone" hidden class="glass" role="status"><span id="updateLabel">校园有新版本</span><button id="seeUpdate">原位更新</button><button id="later" class="icon" aria-label="稍后再看"><svg><use href="#xIcon"/></svg></button></div>
+<dialog id="options">
+ <header><div><span class="eyebrow">VIEW</span><h2>漫游设置</h2></div><button data-close class="icon" aria-label="关闭设置"><svg><use href="#xIcon"/></svg></button></header>
+ <div class="scrollBody">
+  <div class="setrow"><span>日照</span><div class="selection" id="lighting"><button>清晨</button><button>黄昏</button><button>午后</button></div></div>
+  <div class="setrow"><span>画质</span><div class="selection" id="quality"><button>自动</button><button>流畅</button><button>精细</button></div></div>
+  <label class="setrow"><span>移动速度</span><input id="speed" type="range" min=".4" max="3" value="1" step=".1"><output id="vSpeed">1.0×</output></label>
+  <label class="setrow"><span>转向灵敏度</span><input id="sens" type="range" min=".25" max="2" value="1" step=".05"><output id="vSens">1.0×</output></label>
+  <label class="setrow"><span>垂直视角</span><input id="zoom" type="range" min="21" max="101" value="53" step="1"><output id="vZoom">53°</output></label>
+  <div class="wideRow"><button id="home">回到校门</button><button id="overview">俯瞰全校</button><button id="clean">隐藏界面</button></div>
+  <p class="footnote" id="perf"></p>
+  <p class="footnote"><a target="_blank" rel="noreferrer" href="https://github.com/cccyyylll888/gdsy-campus">省实路一号 · 校友协作模型 ↗</a><br>这是广东实验中学荔湾校区的校友复原，非校方网站。浏览器从 Blender 模型实时绘制。可探索室外校园、连廊与部分平台，封闭楼体没有逐间建模。背面、植被、校外楼群及部分楼高按公开影像估算。地图由模型俯视渲染，仅供本次漫游。</p>
+ </div>
+</dialog>
+<dialog id="help">
+ <header><div><span class="eyebrow">CONTROLS</span><h2>怎样逛校园</h2></div><button class="icon" aria-label="关闭帮助" data-close><svg><use href="#xIcon"/></svg></button></header>
+ <div class="scrollBody">
+ <div class="helpRow"><span>前后左右移动</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+ <div class="helpRow"><span>加速 ／ 慢行</span><span><kbd>Shift</kbd> ／ <kbd>Alt</kbd></span></div>
+ <div class="helpRow"><span>转头 ／ 拉近拉远</span><span>鼠标拖动 ／ 滚轮</span></div>
+ <div class="helpRow"><span>鼠标跟随 ／ 解除</span><span><kbd>L</kbd> ／ <kbd>Esc</kbd></span></div>
+ <div class="helpRow"><span>飞行与落地</span><span><kbd>F</kbd></span></div>
+ <div class="helpRow"><span>飞行时升高 ／ 降低</span><span><kbd>E</kbd> 或 <kbd>空格</kbd> ／ <kbd>Q</kbd></span></div>
+ <div class="helpRow"><span>环绕全校 ／ 环绕一点</span><span><kbd>O</kbd> ／ 双击景物</span></div>
+ <div class="helpRow"><span>地图 ／ 回到校门</span><span><kbd>M</kbd> ／ <kbd>R</kbd></span></div>
+ <div class="helpRow"><span>分区协作 ／ 复制视角</span><span><kbd>G</kbd> ／ <kbd>P</kbd></span></div>
+ <div class="helpRow"><span>查找建筑所属分区</span><span><kbd>Shift</kbd> ＋ 单击</span></div>
+ <div class="helpRow"><span>收藏视角 ／ 拍照</span><span><kbd>B</kbd> ／ <kbd>C</kbd></span></div>
+ <div class="helpRow"><span>切换光线 ／ 隐藏界面</span><span><kbd>T</kbd> ／ <kbd>H</kbd></span></div>
+ <p class="footnote"><b>一起校对</b> 打开「分区」可浏览 15 个文件和 113 个固定机位。点「点选模型」再点一处建筑，系统按碰撞面推荐分区。树冠、玻璃、细栏杆可能被穿过，请在列表里复核。认领与反馈在公开的 GitHub 页面提交。共享链接包含视角和时间光线，收藏只保存在当前浏览器。<br><b>校道图层</b> 地图下方可切换校道与地标。金色线表示主路，浅色虚线表示步道。线位来自公开地图、航拍与校友照片，部分位置按模型通行空间推定，仅供虚拟漫游。<br><b>沿路走</b> 在地面打开地图，选「沿路走」后点地标，也可以直接右键单击路面。按 WASD 或 Esc 随时停止，按住 Shift 加快。图书馆地下两层与三层可沿坡道或楼梯抵达。空中机位会走到附近校道。<br><b>步行</b> 会沿地面和台阶移动。遇到水池或墙壁时可以绕开。<b>飞行</b> 能穿越模型，自由改变高度。<b>环绕</b> 时拖动旋转，滚轮改变距离，按 F 原地改用自由飞行。按方向键也可以移动与转向。</p>
+ <p class="footnote"><b>触屏</b> 左手用摇杆，右手拖动转头。双指缩放，飞行时可用右下方的升降键。点小地图换地点。</p>
+ <div class="wideRow"><button id="tryMap">打开地图</button><button data-close>继续漫游</button></div>
+ </div>
+</dialog>
+<dialog id="album"><img id="photo" alt="刚才从当前视角拍摄的校园照片"><footer><span id="photoTitle">省实路一号</span><a target="_blank" rel="noopener" id="savePhoto"><svg><use href="#loadIcon"/></svg>保存照片</a><button data-close class="icon" aria-label="关闭照片"><svg><use href="#xIcon"/></svg></button></footer></dialog>
+<div id="curtain"><div class="intro"><div class="plate">省实路<b>1</b></div><h1>省实路一号</h1><p>广东实验中学 · 荔湾校区</p><div class="loader"><i id="progress"></i></div><div id="msg" role="status">正在打开三维校园</div><button hidden id="retry" onclick="location.reload()">重新打开</button><div class="introBy">校友复原计划　·　<a href="https://github.com/cccyyylll888/gdsy-campus" target="_blank" rel="noreferrer">参与建模 ↗</a></div></div></div>
+<noscript>请启用 JavaScript 和 WebGL 2，在浏览器里打开校园。</noscript>
+<script src="@@CODE@@" defer></script>
+</body>
+</html>

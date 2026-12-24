@@ -1,0 +1,238 @@
+[
+  {
+    "id": 1,
+    "file": "01-gate.blend",
+    "title": "大门与校名墙",
+    "spot": 1,
+    "spots": [
+      1,
+      53,
+      2
+    ],
+    "summary": "中间伸缩门、右侧进口与前池喷头",
+    "review": 84
+  },
+  {
+    "id": 2,
+    "file": "02-wanyou.blend",
+    "title": "万有楼与广场",
+    "spot": 8,
+    "spots": [
+      8,
+      9,
+      27,
+      43,
+      44
+    ],
+    "summary": "台阶、承运坛、报告厅与自习室",
+    "review": 14
+  },
+  {
+    "id": 3,
+    "file": "03-teaching.blend",
+    "title": "教学楼与连廊",
+    "spot": 33,
+    "spots": [
+      33,
+      34,
+      35,
+      7
+    ],
+    "summary": "博学楼、乐学楼、恒学楼与首层通廊",
+    "review": 33
+  },
+  {
+    "id": 4,
+    "file": "04-clock.blend",
+    "title": "德政楼与钟楼",
+    "spot": 6,
+    "spots": [
+      6,
+      36
+    ],
+    "summary": "门厅、幕墙与钟楼，主体结构也涉及 03",
+    "review": 13
+  },
+  {
+    "id": 5,
+    "file": "05-chongshi.blend",
+    "title": "崇实楼与天象馆",
+    "spot": 10,
+    "spots": [
+      10,
+      11,
+      28,
+      37
+    ],
+    "summary": "格致楼、空中花园与天象馆",
+    "review": 50
+  },
+  {
+    "id": 6,
+    "file": "06-library.blend",
+    "title": "图书馆与新综合楼",
+    "spot": 12,
+    "spots": [
+      12,
+      38,
+      47,
+      48,
+      49,
+      50,
+      51,
+      13,
+      29
+    ],
+    "summary": "阅览区、三角中庭、特藏区与下行坡道",
+    "review": 87
+  },
+  {
+    "id": 7,
+    "file": "07-gym.blend",
+    "title": "第一体育馆",
+    "spot": 14,
+    "spots": [
+      14,
+      25,
+      45
+    ],
+    "summary": "门廊、看台、内场、奖杯柜与花廊",
+    "review": 8
+  },
+  {
+    "id": 8,
+    "file": "08-track.blend",
+    "title": "运动场与二体",
+    "spot": 16,
+    "spots": [
+      16,
+      15,
+      55,
+      17,
+      54,
+      30
+    ],
+    "summary": "篮球场两侧低栏、田径场、足球场与看台",
+    "review": 102
+  },
+  {
+    "id": 9,
+    "file": "09-dorms.blend",
+    "title": "宿舍与饭堂",
+    "spot": 18,
+    "spots": [
+      18,
+      19,
+      39,
+      40,
+      41,
+      26
+    ],
+    "summary": "生活区、样板间、圆厅与就餐区",
+    "review": 58
+  },
+  {
+    "id": 10,
+    "file": "10-south.blend",
+    "title": "南侧扩建区",
+    "spot": 20,
+    "spots": [
+      20,
+      31
+    ],
+    "summary": "校舍与宿舍的位置按影像估计，区域名仅用于建模",
+    "review": null
+  },
+  {
+    "id": 11,
+    "file": "11-gardens.blend",
+    "title": "院士园与敬师亭",
+    "spot": 4,
+    "spots": [
+      4,
+      3,
+      46,
+      52,
+      23,
+      32,
+      5
+    ],
+    "summary": "广场、对称树阵、喷泉、折桥与小湖",
+    "review": 3
+  },
+  {
+    "id": 12,
+    "file": "12-roads.blend",
+    "title": "校道与地面",
+    "spot": 42,
+    "spots": [
+      42,
+      22,
+      24,
+      26,
+      29
+    ],
+    "summary": "校道铺装、后门、冠军林与交界路面",
+    "review": 64
+  },
+  {
+    "id": 13,
+    "file": "13-canal.blend",
+    "title": "河涌与龙溪大道",
+    "spot": 22,
+    "spots": [
+      22,
+      13,
+      21
+    ],
+    "summary": "校园外围河道、道路与列车段",
+    "review": null,
+    "pose": [
+      -174,
+      134,
+      87,
+      5,
+      222,
+      4,
+      22,
+      0
+    ]
+  },
+  {
+    "id": 14,
+    "file": "14-skyline.blend",
+    "title": "周边楼群",
+    "spot": 21,
+    "spots": [
+      21,
+      20
+    ],
+    "summary": "估计的远景轮廓，用于衬托校园尺度",
+    "review": 1,
+    "pose": [
+      -115,
+      -203,
+      128,
+      206,
+      97,
+      31,
+      27,
+      0
+    ]
+  },
+  {
+    "id": 15,
+    "file": "15-trees.blend",
+    "title": "校园树木",
+    "spot": 24,
+    "spots": [
+      24,
+      26,
+      5,
+      42,
+      13
+    ],
+    "summary": "校内外植被和共享树种，花坛另见 11",
+    "review": 66
+  }
+]
