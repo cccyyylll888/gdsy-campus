@@ -1,0 +1,20 @@
+* text=auto
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.png binary
+*.jpg binary
+*.hdr binary
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.vert text eol=lf
+*.frag text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.cmd text eol=crlf
+*.webp binary
+*.gz binary

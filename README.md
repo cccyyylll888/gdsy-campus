@@ -1,0 +1,83 @@
+# 省实路一号
+
+广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
+
+[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[113 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+
+## 三个入口
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 从任意角度看全校 | 用 Blender 4.5 LTS 打开 **Campus.blend**。中键环绕，滚轮缩放，Shift 加中键平移。 |
+| 对比同一个角度 | 打开 **Review.blend**，鼠标放在时间轴，按左右箭头换机位。例如 03 广场、37 湖岸、84 大门、87 图书馆、99 篮球场、105 喷泉。 |
+| 修改建筑与环境 | 单独打开 **parts/** 下认领的文件。保存后重开 Campus.blend，或在大纲视图里重新加载该链接库。 |
+
+## 取得模型
+
+安装 [Git](https://git-scm.com/) 和 [Git LFS](https://git-lfs.com/)。在准备存放模型的目录打开终端。仅用 GitHub 的普通 ZIP 可能拿到很小的 LFS 指针。克隆完成后请保留目录结构。
+
+~~~shell
+git lfs install
+git clone https://github.com/cccyyylll888/gdsy-campus.git
+cd gdsy-campus
+git lfs pull
+git lfs fsck
+~~~
+
+如果 .blend 只有一百多字节，先在仓库目录运行 `git lfs pull`。出现粉色材质时，请检查 shared 和 textures 是否与 parts 同级，再用 Blender 的「文件 → 外部数据 → 报告缺失文件」检查路径。
+
+## 按文件分工
+
+先在 [Issues](https://github.com/cccyyylll888/gdsy-campus/issues) 搜索形如 **[分区 06]** 的标题。没有进行中的同区修改时，说明想改的地点、参考年份、核对角度与分支名。仓库公开，参与者可以通过 Fork 和 Pull Request 贡献，无需共享账号。同一文件请约好顺序，尤其是 08 的两个球场和 11 的花园与湖岸。
+
+| parts 下的文件 | 负责范围 |
+| --- | --- |
+| 01-gate.blend | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
+| 02-wanyou.blend | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
+| 03-teaching.blend | 教学区主体，含乐学楼、恒学楼、博学楼及德政楼部分结构 |
+| 04-clock.blend | 德政楼门厅、玻璃幕墙与钟楼 |
+| 05-chongshi.blend | 格致楼、崇实楼、弧形空中花园和天象馆 |
+| 06-library.blend | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
+| 07-gym.blend | 第一体育馆、看台与舞台、奖杯柜、北侧花廊 |
+| 08-track.blend | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
+| 09-dorms.blend | 宿舍与床位样间、饭堂入口与两个就餐区、连廊、宣传栏和校道减速带 |
+| 10-south.blend | 模型南侧的扩建校舍与宿舍，分区名用于定位 |
+| 11-gardens.blend | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
+| 12-roads.blend | 道路、后门、冠军林、树池、活动栏杆和周边地形 |
+| 13-canal.blend | 河涌、列车段、龙溪大道 |
+| 14-skyline.blend | 远景楼群 |
+| 15-trees.blend | 校内外植物和共用树种网格 |
+
+## 试改一处
+
+有写权限时在本项目开分支。没有写权限时先在 GitHub 上 Fork，把上面的克隆地址换成自己 Fork 的地址，并先同步主分支。开始前确认没有未保存的工作。
+
+~~~shell
+git status
+git switch main
+git pull --ff-only
+git switch -c detail/east-gate
+python -m pip install zstandard
+~~~
+
+例如在 parts/01-gate.blend 里改门廊，使用相对路径，保存并关闭分区。重开 Campus.blend 核对校道接缝，用 Review.blend 第 84 和 96 帧检查正面及右侧。以下命令会把保存前的文件副本留在本机 .local/backups，清理 Blender 记录的文件选择目录，并只暂存指定分区。仍需自行检查物体名、备注和贴图里是否有个人信息。
+
+~~~shell
+python tools/share.py 01
+git diff --cached --stat
+git lfs status
+git commit -m "校正东门门廊比例"
+git push -u origin detail/east-gate
+~~~
+
+在 GitHub 发起 Pull Request，目标选择 cccyyylll888/gdsy-campus 的 main。附上同角度的模型截图、依据、待核事项和对应 Issue 编号。合并后，其他人拉取 main，再次打开 Campus.blend 即可看到整校更新。
+
+## 共同约定
+
+- 分区中的主集合由总场景按名字引用。保留它的名称、文件名、相对路径和世界坐标。新增物体放进该集合或其下的子集合，放在场景根部的散件不会出现在总场景。场景用米为单位，正 X 向东，正 Y 向北，正 Z 向上。
+- 总场景只负责装配和两盏固定灯。几何体在各分区编辑。部分构件合并在同一网格，编辑模式下可把光标放到一块独立结构上，按 L 选择相连面。植物复用网格，改动一种树的网格前先确认是否想改该类型的所有实例。
+- 材质和天空来自 shared/Surfaces.blend。这个文件内的 206 个色卡只用于选材。共用材质由一位同学统筹，改一处会影响多栋楼。仅改变单个构件时，可在分区里复制出独立材质再改名。贴图位于 textures，保留相对路径。
+- 多人若误改同一文件，各自先把版本另存到仓库外，选一个版本作底，再用 Blender 的“追加”功能移入另一版的必要物体，检查重复网格。Git LFS 不会自动合并两套几何修改。
+- 原始照片、视频、人员信息、本地备份和安装程序请留在本机。只提交有权分享的内容。公开可浏览，模型整体的再使用许可尚未选定。
+
+[Blender 的链接与追加](https://docs.blender.org/manual/en/4.5/files/linked_libraries/link_append.html) · [安装 Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage)
