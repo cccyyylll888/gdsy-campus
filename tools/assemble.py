@@ -59,7 +59,7 @@ cameras = load(src / "cameras.json")
 assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] == list(
     range(1, 16)
 )
-assert [c["frame"] for c in cameras] == list(range(1, 114))
+assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
 for z in zones:
     z.update(parts[z["file"]])
     assert 1 <= z["spot"] <= 55 and all(1 <= n <= 55 for n in z["spots"])
@@ -147,6 +147,7 @@ bundle = (
 program = asset(bundle, "js")[0]
 page = textfile("index.html")
 for key, value in {
+    "CAMERAS": str(len(cameras)),
     "MAP": map_file,
     "COVER": cover,
     "FAVICON": icon,

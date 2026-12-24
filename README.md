@@ -2,7 +2,7 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[113 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[116 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
 ## 在浏览器走一圈
 
@@ -12,7 +12,7 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 113 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 116 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
 - **合并后刷新**。主分支通过构建后更新整校，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 
@@ -21,7 +21,7 @@
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 从任意角度看全校 | 用 Blender 4.5 LTS 打开 **Campus.blend**。中键环绕，滚轮缩放，Shift 加中键平移。 |
-| 对比同一个角度 | 打开 **Review.blend**，鼠标放在时间轴，按左右箭头换机位。例如 03 广场、37 湖岸、84 大门、87 图书馆、99 篮球场、105 喷泉。 |
+| 对比同一个角度 | 打开 **Review.blend**，鼠标放在时间轴，按左右箭头换机位。例如 03 广场、37 湖岸、84 大门、87 图书馆、99 篮球场、105 喷泉、[114 饭堂外楼梯](https://cccyyylll888.github.io/gdsy-campus/#review=114)。 |
 | 修改建筑与环境 | 单独打开 **parts/** 下认领的文件。保存后重开 Campus.blend，或在大纲视图里重新加载该链接库。 |
 
 ## 取得模型
@@ -52,7 +52,7 @@ git lfs fsck
 | [06 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=06) | [06-library.blend](parts/06-library.blend) | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
 | [07 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=07) | [07-gym.blend](parts/07-gym.blend) | 第一体育馆、看台与舞台、奖杯柜、北侧花廊 |
 | [08 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=08) | [08-track.blend](parts/08-track.blend) | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
-| [09 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=09) | [09-dorms.blend](parts/09-dorms.blend) | 宿舍与床位样间、饭堂入口与两个就餐区、连廊、宣传栏和校道减速带 |
+| [09 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=09) | [09-dorms.blend](parts/09-dorms.blend) | 宿舍与床位样间、饭堂入口、操场侧外楼梯与两个就餐区、连廊、宣传栏和校道减速带 |
 | [10 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=10) | [10-south.blend](parts/10-south.blend) | 模型南侧的扩建校舍与宿舍，分区名用于定位 |
 | [11 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=11) | [11-gardens.blend](parts/11-gardens.blend) | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
 | [12 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=12) | [12-roads.blend](parts/12-roads.blend) | 道路、后门、冠军林、树池、活动栏杆和周边地形 |

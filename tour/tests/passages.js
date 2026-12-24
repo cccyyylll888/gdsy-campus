@@ -321,20 +321,28 @@ pairs145(
   0.128,
 );
 
+// The dining stair runs west, parallel to the southern edge of the track.
+// Check a normal walk, two offset walks, a return through the door and the previous footprint.
+for (const y of [-119.62, -118.85, -120.39]) {
+  pairs145(
+    'Dining track stair ' + y,
+    [
+      [-141.22, -114.52],
+      [-141.22, y],
+      [-156.843, y],
+      d145([9.322, 13.954]),
+      d145([9.322, 10.218]),
+      d145([5.194, 10.218]),
+    ],
+    0.115,
+    5.009,
+  );
+}
 pairs145(
-  'Ref stair',
-  [
-    [27.51, 5.124],
-    [27.51, 15.174],
-    [24.017, 15.174],
-    [24.017, 11.907],
-    [22.441, 11.907],
-    [22.11, 12.067],
-    [21.859, 10.218],
-    [5.194, 10.218],
-  ].map(d145),
+  'Round hall to stair forecourt',
+  [d145([27.51, 4.784]), d145([27.51, 12.54]), [-140.62, -121.76], [-140.62, -119.62]],
   0.447,
-  5.009,
+  0.447,
 );
 pairs145(
   'Bunk sample',

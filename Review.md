@@ -121,6 +121,11 @@
 | [111](https://cccyyylll888.github.io/gdsy-campus/#review=111) | 设计图 5 | 三层中庭 |
 | [112](https://cccyyylll888.github.io/gdsy-campus/#review=112) | 设计图 6 | 三层特藏展示空间 |
 | [113](https://cccyyylll888.github.io/gdsy-campus/#review=113) | 设计图 7 | 正北总平面 |
+| [114](https://cccyyylll888.github.io/gdsy-campus/#review=114) | 168 | 田径场南弯道望饭堂外楼梯 |
+| [115](https://cccyyylll888.github.io/gdsy-campus/#review=115) | 09 · 饭堂 | 饭堂外楼梯起步处 |
+| [116](https://cccyyylll888.github.io/gdsy-campus/#review=116) | 09 · 饭堂 | 饭堂二楼平台望操场 |
+
+饭堂校对可以从第 114 帧看梯身，从第 115 帧沿操场南缘向西上楼，再从第 116 帧回看跑道。截图能辨认上行方向、歇台和红砖侧墙。步数、树位、门宽及上层室内布局仍为推定。
 
 近期校对可先看第 21 帧博学楼、第 13 帧德政楼、第 37 帧敬师亭与湖岸、第 40 帧题名石，以及第 41 至 44 帧的连廊和天井。新增 145 至 166 号照片可对照第 45 至 65 帧，其中 152 与 154 相同。另有第 66 至 83 帧，含报告厅、一体内场、前池和纪念像步道。第 84 帧对应 167 号正门全景。第 85 至 105 帧包括图书馆、地库、正门、球场、院士园与喷泉。第 106 至 113 帧按设计单位的图号 0 至 7 排列。选择 112 看三层特藏区，113 看正北投影。此处编号用于交流，参考原图由拍摄者自行保管。说明和推定范围见 [地图依据](地图依据.md)。
 
@@ -156,6 +161,8 @@
 | 110 | [06-library.blend](parts/06-library.blend) | 电梯前厅 |
 | 111 | [06-library.blend](parts/06-library.blend) | 三角中庭 |
 | 112 | [06-library.blend](parts/06-library.blend) | 三层特藏 |
+| 114–116 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂外楼梯、平台和圆桌区入口 |
+| 114–116 | [15-trees.blend](parts/15-trees.blend) | 楼梯外侧的绿化带 |
 | 113 | [06-library.blend](parts/06-library.blend) | 弧形遮阳带 |
 | 21 | [03-teaching.blend](parts/03-teaching.blend) | 博学楼 · 架空门厅 |
 | 13 | [04-clock.blend](parts/04-clock.blend) | 德政楼下 |

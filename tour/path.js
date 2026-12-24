@@ -7,7 +7,6 @@ const walkGoals = {
   19: [-74, -159.34, 0.27],
   20: [104.43, -1.67, 0.32],
   39: [3.688, -49.492, 0.24],
-  40: [-137.97, -130.65, 0.245],
 };
 // Local campus footpath search. Every simplified segment is swept against the
 // full collision scene before the visitor can start moving. No pre-recorded tours.
@@ -15,8 +14,11 @@ const walkGoals = {
 // has only one height per cell, so never flatten an overlying floor onto a garage.
 const inLibrary = (p) => p[0] > -21.34 && p[0] < 43.32 && p[1] > 150.351 && p[1] < 209.13;
 const onOtherLevel = (p) => inLibrary(p) && (p[2] < -0.014 || p[2] > 0.753);
-class LibraryWalk {
-  constructor(nav) {
+const aboveDining = ([x, y, z]) =>
+  z > 0.551 && z < 8.0 && x > -176 && x < -142.9 && y > -137 && y < -117.7;
+const upperFloor = (p) => onOtherLevel(p) || aboveDining(p);
+class IndoorWalk {
+  constructor(nav, dining = false) {
     this.nav = nav;
     this.points = [];
     this.links = [];
@@ -59,7 +61,9 @@ class LibraryWalk {
         for (let j = 1; j <= n * m; j++) {
           const t = j / (n * m);
           if (!w.tryStep(p, a[0] + dx * t, a[1] + dy * t, 0.254))
-            throw new Error('Library clearance ' + [z, k, p[0], p[1]].join('/'));
+            throw new Error(
+              (dining ? 'Dining clearance ' : 'Library clearance ') + [z, k, p[0], p[1]].join('/'),
+            );
           if (j % m === 0) {
             const u = locate(p);
             join(last, u);
@@ -67,8 +71,24 @@ class LibraryWalk {
           }
         }
       }
-      if (Math.abs(p[2] - endZ) > 0.22) throw new Error('Library level mismatch ' + [p, endZ].join('/'));
+      if (Math.abs(p[2] - endZ) > 0.22)
+        throw new Error(
+          (dining ? 'Dining level mismatch ' : 'Library level mismatch ') + [p, endZ].join('/'),
+        );
     };
+    if (dining) {
+      const rad = 0.075;
+      const f = (x, y) => [
+        -165.1 + Math.cos(rad) * x - Math.sin(rad) * y,
+        -137.6 + Math.sin(rad) * x + Math.cos(rad) * y,
+      ];
+      // Follow the westbound staircase then turn into the upstairs dining aisle.
+      const corner = f(9.322, 10.218);
+      span(0.447, [[-141.22, -119.62], [-156.843, -119.62], f(9.322, 13.95), corner], 5.009, true);
+      span(5.009, [corner, f(19.08, 10.218), f(19.08, 6.72), f(20.2, 6.72)]);
+      span(5.009, [corner, f(-7.39, 10.218), f(-7.39, 6.72)]);
+      return;
+    }
     span(
       0.217,
       [
@@ -238,7 +258,7 @@ class LibraryWalk {
     return out;
   }
   path(a, b) {
-    const two = onOtherLevel(b);
+    const two = upperFloor(b);
     if (two && this.nav.direct(a, b)) return [a.slice(), b.slice()];
     let from = this.connectors(a),
       to = two ? this.connectors(b) : this.gates.map((g) => [g, 0]);
@@ -408,21 +428,39 @@ class AcrossCampus {
     return Math.abs(a[2] - end[2]) < 0.39;
   }
   tower() {
-    if (!this.inside) this.inside = new LibraryWalk(this);
+    if (!this.inside) this.inside = new IndoorWalk(this);
     return this.inside;
   }
+  dining() {
+    if (!this.food) this.food = new IndoorWalk(this, true);
+    return this.food;
+  }
   reachable(point) {
+    if (aboveDining(point)) return this.dining().connectors(point).length > 0;
     return onOtherLevel(point)
       ? this.tower().connectors(point).length > 0
       : this.near(point[0], point[1], 1.51, point[2]) >= 0;
   }
   route(origin, goal) {
     const end = goal.slice();
-    if (onOtherLevel(end)) {
+    if (upperFloor(end)) {
       let z = this.world.floor(end[0], end[1], end[2] + 0.112);
       if (Math.abs(z - end[2]) > 0.48 || z < -7.48) return null;
       end[2] = z;
     }
+    // The two elevated networks are joined by the outdoor pedestrian grid.
+    if ((aboveDining(origin) && onOtherLevel(end)) || (onOtherLevel(origin) && aboveDining(end))) {
+      const fromFood = aboveDining(origin);
+      const dining = this.dining();
+      const forward = dining.path(fromFood ? origin : end, dining.points[dining.gates[0]]);
+      if (!forward?.length) return null;
+      const outdoors = this.tower().path(fromFood ? end : origin, forward.at(-1));
+      if (!outdoors?.length) return null;
+      const both = forward.concat(outdoors.reverse().slice(1));
+      return fromFood ? both : both.reverse();
+    }
+    if (aboveDining(origin)) return this.dining().path(origin, end);
+    if (aboveDining(end)) return this.dining().path(end, origin)?.reverse();
     if (onOtherLevel(origin)) return this.tower().path(origin, end);
     if (onOtherLevel(end)) return this.tower().path(end, origin)?.reverse();
     return this.surface(origin, goal);

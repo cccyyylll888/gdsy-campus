@@ -31,10 +31,10 @@ function roadSwitch(to) {
           ? '步行到乐学楼一层'
           : j === 39
             ? '步行到尔雅楼前，直达可进样板间'
-            : j === 40
-              ? '步行到饭堂侧阶，直达可进圆桌区'
-              : '步行到楼前校道'
-      : m.hint;
+            : '步行到楼前校道'
+      : via && j === 40
+        ? '沿操场侧外楼梯上二楼，进圆桌区'
+        : m.hint;
     b.querySelector('.placeName').firstChild.nodeValue =
       via && j === overlook
         ? '返回东门'
@@ -42,9 +42,7 @@ function roadSwitch(to) {
           ? '乐学楼一层'
           : via && j === 39
             ? '尔雅楼前'
-            : via && j === 40
-              ? '饭堂侧阶'
-              : m.name;
+            : m.name;
   }
   $('mapHint').innerHTML = via
     ? '沿校道、地库坡道和楼梯前往所选位置。<br>按 WASD 或 Esc 随时接手。'
@@ -86,11 +84,7 @@ function chooseLocation(i) {
   closeModal();
   let m = locations[i];
   if (i === overlook) m = locations[0];
-  beginWalk(
-    walkGoals[i] || m.p,
-    i === 6 ? '乐学楼一层' : i === 39 ? '尔雅楼前' : i === 40 ? '饭堂侧阶' : m.name,
-    m.at,
-  );
+  beginWalk(walkGoals[i] || m.p, i === 6 ? '乐学楼一层' : i === 39 ? '尔雅楼前' : m.name, m.at);
 }
 function setupRoutes() {
   $('direct').onclick = () => roadSwitch(false);

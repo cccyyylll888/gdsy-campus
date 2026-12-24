@@ -1,8 +1,6 @@
 // Coordinates refer to the shared Blender world (metres, Z up).
 let boardMode = 'zones',
   picking = false,
-  cachedIssues = null,
-  issueTime = 0,
   statusTimer;
 function hitAt(cx, cy) {
   const [forward, right, up] = renderer.frustum;
@@ -99,12 +97,11 @@ function drawSelected() {
     };
     $('spotChips').append(btn);
   }
-  const issues = cachedIssues?.filter((i) => i.title.startsWith('[分区 ' + zoneCode(z.id) + ']'));
-  const active = issues?.[0];
-  $('issueList').textContent = active ? '进行中 #' + active.number + ' ↗' : '查看进度 ↗';
-  $('issueList').href = active ? repoURL + '/issues/' + active.number : zoneIssues(z);
-  $('newTask').textContent = active ? '参与讨论 ↗' : '认领分区 ↗';
-  $('newTask').href = active ? zoneIssues(z) : issueURL(z, 'claim');
+  $('issueList').textContent = '查看进度 ↗';
+  $('issueList').href = zoneIssues(z);
+  $('issueList').title = '到 GitHub 核对分区 ' + zoneCode(z.id) + ' 的认领情况';
+  $('newTask').textContent = '认领分区 ↗';
+  $('newTask').href = issueURL(z, 'claim');
   $('newTask').title = '请先查看进度，避免重复认领。在 GitHub 确认后才会公开提交。';
   $('newNote').href = issueURL(z, 'note');
   $('newNote').title = '把这里的视角和分区编号带入一个公开的 GitHub 反馈草稿';
@@ -155,12 +152,7 @@ function listTeam(focus = false) {
     num.textContent = zoneCode(id);
     label.className = 'zlabel';
     label.textContent = item.title;
-    const active = cachedIssues?.find((i) => i.title.startsWith('[分区 ' + zoneCode(z.id) + ']'));
-    hint.textContent = all
-      ? active
-        ? '#' + active.number
-        : z.file.slice(3, -6)
-      : '分区 ' + item.zones.map(zoneCode).join('/');
+    hint.textContent = all ? z.file.slice(3, -6) : '分区 ' + item.zones.map(zoneCode).join('/');
     b.title = (all ? z.file : 'Review.blend 第 ' + id + ' 帧') + ' · ' + z.summary;
     b.append(num, label, hint);
     b.onclick = () => selectRow(item);
@@ -216,40 +208,6 @@ function showTeam(hit = null) {
   $('versionLink').href = web.local ? repoURL : repoURL + '/commit/' + web.version;
   $('versionLink').textContent = web.local ? 'LOCAL' : web.version.slice(0, 7) + ' ↗';
   $('versionLink').title = '查看生成这个校园的版本';
-  refreshIssues();
-}
-async function refreshIssues() {
-  if (Date.now() - issueTime < 180000) return;
-  issueTime = Date.now();
-  let abort = new AbortController(),
-    t = setTimeout(() => abort.abort(), 5000);
-  try {
-    const source =
-      'https://api.github.com/repos/cccyyylll888/gdsy-campus/issues?state=open&per_page=100';
-    const r = await fetch(source, {
-      signal: abort.signal,
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-    });
-    if (!r.ok) return;
-    const items = await r.json();
-    if (!Array.isArray(items)) return;
-    cachedIssues = items.filter(
-      (it) => !it.pull_request && Number.isSafeInteger(it.number) && typeof it.title === 'string',
-    );
-    if (dialog === $('collab')) {
-      const last = $('zoneList').scrollTop;
-      const active = D.activeElement;
-      if (!active || !$('zoneList').contains(active)) {
-        listTeam();
-        $('zoneList').scrollTop = last;
-      }
-      drawSelected();
-    }
-  } catch {
-  } finally {
-    clearTimeout(t);
-  }
 }
 function setupTeam() {
   $('openTeam').onclick = () => showTeam();

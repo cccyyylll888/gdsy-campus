@@ -75,7 +75,11 @@ manifest = json.loads(
 release = json.loads(read("version.json"))
 check(release["version"] == manifest["version"], "version")
 check(len(release["parts"]) == len(manifest["zones"]) == 15, "zones")
-check(len(manifest["cameras"]) == 113, "camera index")
+check(
+    len(manifest["cameras"]) >= 116
+    and manifest["cameras"] == json.loads((ROOT / "tour/cameras.json").read_bytes()),
+    "camera index",
+)
 size = 0
 for key, item in manifest["files"].items():
     for chunk in item if key == "vtx" else [item]:
