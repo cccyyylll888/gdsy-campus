@@ -36,7 +36,7 @@ const svg = (id) => '<svg aria-hidden="true"><use href="#' + id + 'Icon"/></svg>
 const title = () => {
   const [x, y, z] = visitor.pos;
   const focus = visitor.fromStudy;
-  if (typeof focus === 'string' && focus.startsWith('rev22-')) {
+  if (typeof focus === 'string') {
     const cam = web.cameras.find((entry) => entry.key === focus);
     if (cam && Math.hypot(x - cam.pose[0], y - cam.pose[1], z - cam.pose[2]) < 1.95)
       return cam.title;
@@ -45,13 +45,13 @@ const title = () => {
     return y < 95.57 ? '万有楼 · 西直廊' : '承运坛 · 西侧通廊';
   if (x > -30.78 && x < -23.38 && y > 112.47 && y < 131.15 && z < 7.09)
     return '格致楼 · 过厅';
-  if (x > -38.65 && x < -22.44 && y > 126.4 && y < 134.74 && z > 4.14 && z < 7.19)
+  if (x > -40.86 && x < -22.44 && y > 126.4 && y < 134.74 && z > 4.14 && z < 7.19)
     return '格致楼 · 二层外廊';
   if (x > -117.17 && x < -111.1 && y > 30.86 && y < 37.24 && z < 4.69)
     return '冠军林 · 升旗台';
-  if (x > -232.8 && x < -222.9 && y > -77.13 && y < -60.67 && z < 7.88)
+  if (x > -232.8 && x < -222.9 && y > -79.61 && y < -66.15 && z < 7.88)
     return '二体 · 南端台阶';
-  if (x > -232.8 && x < -222.9 && y > 23.3 && y < 39.8 && z < 7.88)
+  if (x > -232.8 && x < -222.9 && y > 21.27 && y < 35.13 && z < 7.88)
     return '二体 · 北端台阶';
   if (x > 8.09 && x < 32.25 && y > 164.5 && y < 180.9 && z > 4.43 && z < 8.08)
     return '图书馆 · 二层阅览区';
