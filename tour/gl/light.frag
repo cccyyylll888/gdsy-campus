@@ -156,6 +156,13 @@ vec3 windowBand14(vec3 shade,vec3 cam,vec3 to,float z0,float z1,vec2 a,vec2 b){
  return shade*vec3(.483,.541,.568)*film*(1.-f)+env*f*.583+vec3(.008,.015,.018)*(.82+.35*dust)+vec3(.021,.027,.031)*edge;
 }
 vec3 glaze14(vec3 base){
+ // New south-facing classroom, and the two facing office window bands.
+ if(min(eye.z,P.z)<7.39&&max(eye.z,P.z)>5.12&&min(eye.x,P.x)<62.65&&max(eye.x,P.x)>50.6)
+  base=windowBand14(base,eye,P,5.12,7.39,vec2(50.6,37.11),vec2(62.65,37.11));
+ if(min(eye.z,P.z)<3.26&&max(eye.z,P.z)>1.13&&min(eye.x,P.x)< -70.62&&max(eye.x,P.x)> -80.88){
+  base=windowBand14(base,eye,P,1.13,3.26,vec2(-80.88,37.52),vec2(-70.62,37.52));
+  base=windowBand14(base,eye,P,1.13,3.26,vec2(-70.62,47.31),vec2(-80.88,47.31));
+ }
  // The two exterior faces of the east stair share a glass corner. Apply
  // transmission only between the eye and the visible tread or facade.
  if(max(eye.x,P.x)>=83.60 && min(eye.x,P.x)<=86.44 &&
@@ -551,6 +558,87 @@ void main(){
   if(mid==156.){c*=vec3(1.113,1.096,1.089);spec*=1.136;}
   if(mid==158.||mid==157.) c*=vec3(.602,.568,.578);
   if(kind==8) c*=vec3(1.072,1.137,1.118);
+ }
+ // Court skylights run along the ridge. Limit the reflected light to the inside of the arena.
+ if(P.x> -99.21&&P.x< -52.1&&abs(P.y+4.95)<25.89&&P.z>.191&&P.z<23.4){
+   vec2 court=P.xy-vec2(-73.16,-4.95);
+   float bank=exp(-court.y*court.y*.00486)*exp(-court.x*court.x*.0023);
+   float fade=smoothstep(-99.21,-98.38,P.x)*(1.-smoothstep(-53.07,-52.1,P.x));
+   float fill=fade*(.78+.395*bank);
+   access=mix(access,.346+.654*access,fade);
+   indirect+=vec3(.283,.326,.408)*fill;
+   if(P.z<.28&&n.z>.8){
+     c*=vec3(1.04,1.186,1.32);
+     spec+=vec3(.174,.188,.19)*(.23+.77*pow(1.-nv,2.))*fill;
+   }
+   if(P.z>16.3&&court.x> -14.34&&court.x<12.957&&abs(court.y)<5.954&&n.z< -.82){
+     float strip=abs(mod(court.y+2.5235,5.047)-2.5235);
+     spec+=vec3(.675,.771,.839)*(1.-smoothstep(.73,.887,strip));
+   }
+ }
+ // Warm pendants in the first floor dining room. Table spacing and timber coffers are in the Blender mesh.
+ if(P.x< -141. && P.x> -181. && P.y< -124. && P.y> -152. && P.z>.409 && P.z<4.28){
+  vec2 local=P.xy-vec2(-165.1,-137.6);
+  vec2 uv19=vec2(dot(local,vec2(.9971888,.0749297)),dot(local,vec2(-.0749297,.9971888)))+vec2(13.76,12.394);
+  float area=smoothstep(-.06,.48,uv19.x)*(1.-smoothstep(35.79,36.4,uv19.x))*smoothstep(-.1,.27,uv19.y)*(1.-smoothstep(22.81,23.34,uv19.y));
+  vec2 p19=mod(uv19-vec2(22.85,2.37)+vec2(1.613,1.57),vec2(3.226,3.14))-vec2(1.613,1.57);
+  float lights=.83+.32*exp(-dot(p19,p19)*.62);
+  float glow=lights*area;
+  indirect+=vec3(.384,.286,.202)*glow*(.86+.14*abs(n.z));
+  access=mix(access,.53+.47*access,area);
+  if(P.z<.469 && n.z>.94){
+   c*=vec3(1.034,1.019,1.);
+   spec+=vec3(.15,.126,.09)*area*(.43+.57*pow(1.-nv,2.));
+  }
+  if(uv19.x>20.94&&P.z>3.51&&P.z<4.163&&kind!=5){
+    c*=vec3(.769,.81,.832)*(.943+.077*value2(uv19*vec2(2.,47.)));
+  }
+  if(P.z<.478&&n.z>.93)c*=vec3(.881,.87,.844);
+  if(kind==5)c*=vec3(1.128,.89,.733);
+ }
+ // Diffuse illumination in the reading area and softer reflection at low angles on stoneware.
+ if(P.x>6.9 && P.x<31.91 && P.y>166. && P.y<181. && P.z>4.221 && P.z<7.961){
+  vec2 cell=mod(P.xy+vec2(.38,.246),vec2(3.315,2.12))-vec2(1.658,1.06);
+  float fill=.83+.24*exp(-dot(cell,cell)*.709);
+  indirect+=vec3(.163,.173,.174)*fill;
+  access=.277+.723*access;
+  if(P.z<4.27 && n.z>.79){
+   vec2 edge=abs(fract(P.xy/.89)-.5);
+   c*=vec3(.44,.457,.445)*(.952+.09*value2(P.xy*20.))*(1.-.143*smoothstep(.492,.499,max(edge.x,edge.y)));
+   spec+=vec3(.11,.107,.102)*(.29+.71*pow(1.-nv,3.));
+  }
+  if(mid==26.)c*=vec3(.975,1.19,1.73);
+ }
+ // Recessed fittings and soft daylight in the teaching rooms.
+ if(P.y>36.9&&P.y<47.35&&((P.x>50.2&&P.x<63.&&P.z>4.1&&P.z<8.18)||(P.x> -81.4&&P.x< -70.&&P.z<4.11))){
+   float daylight=1.-smoothstep(37.,45.,P.y);
+   indirect+=vec3(.283,.351,.375)*(.764+daylight*.48);
+   access=.395+.605*access;
+   if(mid==24.) c*=vec3(.214,.248,.25);
+   if(kind==5)c*=vec3(.907,1.06,1.356);
+ }
+ // Cove strips in the trophy wall, with a vertical fall-off at each shelf.
+ if(P.x> -51.48&&P.x< -49.47&&P.y> -12.82&&P.y<12.66&&P.z<3.78){
+   float along=smoothstep(-12.82,-10.6,P.y)*(1.-smoothstep(10.7,12.66,P.y));
+   float glow=(.64+.42*smoothstep(.12,.81,fract((P.z-.119)*1.33)))*along;
+   indirect+=glow*vec3(.461,.318,.154);
+   access=mix(access,.432+.568*access,glow);
+ }
+ // Brass faces on the raised bilingual inscription shaded by the street trees.
+ if(P.x>81.34&&P.x<81.69&&P.y>16.48&&P.y<28.09&&P.z>1.653&&P.z<3.857 && abs(n.x)>.13){
+   if(mid==110.||mid==109.||mid==21.||mid==22.||mid==14.){
+    float polish=pow(max(dot(n,normalize(V+vec3(.882,.361,.329))),0.),11.);
+    c=mix(c,vec3(.939,.675,.236),.737);
+    spec+=vec3(.428,.294,.094)*(.4+.6*polish)*abs(n.x);
+    access=.64+.36*access;
+   }
+ }
+ if(P.x > -60. && P.x < -15. && P.y>113. && P.y<138. && P.z>3.73 && P.z<7.25){
+  float radius=length(P.xy-vec2(26.38,-15.5));
+  if(radius>154.93 && radius<158.52){
+    indirect+=vec3(.391,.282,.178);
+    access=.411+.589*access;
+  }
  }
  vec3 bounce=mix(vec3(1.18,.905,.734),vec3(1.),openness);
  direct*=mix(vec3(1.),vec3(1.384,1.038,.675),mood);

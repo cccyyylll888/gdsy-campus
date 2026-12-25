@@ -136,7 +136,7 @@ function listTeam(focus = false) {
       id = all ? z.id : item.frame;
     const search = all
       ? [z.file, z.title, z.summary, ...z.spots.map((j) => locations[j - 1].name)].join(' ')
-      : [item.title, z.title, item.key].join(' ');
+      : [item.title, z.title, item.key, item.frame >= 151 ? '四处修订 新增' : item.frame >= 127 ? '新增' : ''].join(' ');
     if (
       key &&
       !(zoneCode(id).startsWith(key) || String(id).startsWith(key) || search.toLowerCase().includes(key))

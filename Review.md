@@ -134,6 +134,47 @@
 | [124](https://cccyyylll888.github.io/gdsy-campus/#review=124) | 03、04 · 教学区 | 三栋楼临路正面与校道 |
 | [125](https://cccyyylll888.github.io/gdsy-campus/#review=125) | 07 · 一体 | 沿二楼花廊望第一体育馆 |
 | [126](https://cccyyylll888.github.io/gdsy-campus/#review=126) | 03 · 乐学楼 | 从校道近看转角玻璃与踏步 |
+| [127](https://cccyyylll888.github.io/gdsy-campus/#review=127) | 03、12、15 · 新增 | 乐学楼牌匾与架空入口 |
+| [128](https://cccyyylll888.github.io/gdsy-campus/#review=128) | 03、12、15 · 新增 | 乐学楼正面与室外折返梯 |
+| [129](https://cccyyylll888.github.io/gdsy-campus/#review=129) | 03 · 新增 | 乐学楼玻璃楼梯上行 |
+| [130](https://cccyyylll888.github.io/gdsy-campus/#review=130) | 03、15、01 · 新增 | 校训墙前的粉花树和单车 |
+| [131](https://cccyyylll888.github.io/gdsy-campus/#review=131) | 07 · 新增 | 第一体育馆内场、舞台与天窗 |
+| [132](https://cccyyylll888.github.io/gdsy-campus/#review=132) | 07 · 新增 | 从二层看第一体育馆门廊 |
+| [133](https://cccyyylll888.github.io/gdsy-campus/#review=133) | 07 · 新增 | 看台下的奖杯墙 |
+| [134](https://cccyyylll888.github.io/gdsy-campus/#review=134) | 06 · 新增 | 图书馆二楼阅览台与环灯 |
+| [135](https://cccyyylll888.github.io/gdsy-campus/#review=135) | 11、04、15 · 新增 | 从广场看登字石和德政楼 |
+| [136](https://cccyyylll888.github.io/gdsy-campus/#review=136) | 02、11 · 新增 | 万有楼背面题字墙与弧形平台 |
+| [137](https://cccyyylll888.github.io/gdsy-campus/#review=137) | 04、03 · 新增 | 德政楼广场与咨询桌 |
+| [138](https://cccyyylll888.github.io/gdsy-campus/#review=138) | 08 · 新增 | 田径场弯道、球门与飞机模型 |
+| [139](https://cccyyylll888.github.io/gdsy-campus/#review=139) | 07、03、12 · 新增 | 教学楼通往一体的花廊 |
+| [140](https://cccyyylll888.github.io/gdsy-campus/#review=140) | 03、12、15 · 新增 | 从柏油路看博学楼玻璃转角 |
+| [141](https://cccyyylll888.github.io/gdsy-campus/#review=141) | 03 · 新增 | 乐学楼外廊洗手池与饮水处 |
+| [142](https://cccyyylll888.github.io/gdsy-campus/#review=142) | 03 · 新增 | 乐学楼课室内侧望黑板 |
+| [143](https://cccyyylll888.github.io/gdsy-campus/#review=143) | 03 · 新增 | 博学楼教师办公室 |
+| [144](https://cccyyylll888.github.io/gdsy-campus/#review=144) | 01、15 · 新增 | 省实路边看校名墙 |
+| [145](https://cccyyylll888.github.io/gdsy-campus/#review=145) | 05 · 新增 | 格致楼竖匾与弧形走廊 |
+| [146](https://cccyyylll888.github.io/gdsy-campus/#review=146) | 08、07 · 新增 | 隔着足球场望二体看台 |
+| [147](https://cccyyylll888.github.io/gdsy-campus/#review=147) | 07、08、15 · 新增 | 林荫单车区通往田径场 |
+| [148](https://cccyyylll888.github.io/gdsy-campus/#review=148) | 03、12 · 新增 | 博学楼办公室外的首层通道 |
+| [149](https://cccyyylll888.github.io/gdsy-campus/#review=149) | 09 · 新增 | 食堂一楼卡座与绿植隔架 |
+| [150](https://cccyyylll888.github.io/gdsy-campus/#review=150) | 09 · 新增 | 食堂一楼吊灯、长桌与取餐窗 |
+| [151](https://cccyyylll888.github.io/gdsy-campus/#review=151) | 12、15 · 分区 | 冠军林左侧 · 升旗台 |
+| [152](https://cccyyylll888.github.io/gdsy-campus/#review=152) | 12 · 分区 | 旗座与垂链 |
+| [153](https://cccyyylll888.github.io/gdsy-campus/#review=153) | 12、15 · 分区 | 旗杆与林缘 |
+| [154](https://cccyyylll888.github.io/gdsy-campus/#review=154) | 02、03、05 · 分区 | 博学楼直通万有楼 |
+| [155](https://cccyyylll888.github.io/gdsy-campus/#review=155) | 12、02、05 · 分区 | 承运坛西侧通廊 |
+| [156](https://cccyyylll888.github.io/gdsy-campus/#review=156) | 05、12 · 分区 | 格致楼首层入口 |
+| [157](https://cccyyylll888.github.io/gdsy-campus/#review=157) | 05 · 分区 | 格致楼二层外廊 |
+| [158](https://cccyyylll888.github.io/gdsy-campus/#review=158) | 08 · 分区 | 第二体育馆南端台阶 |
+| [159](https://cccyyylll888.github.io/gdsy-campus/#review=159) | 08 · 分区 | 第二体育馆北端台阶 |
+| [160](https://cccyyylll888.github.io/gdsy-campus/#review=160) | 08 · 分区 | 主席台两侧 |
+| [161](https://cccyyylll888.github.io/gdsy-campus/#review=161) | 08 · 分区 | 南翼外挑梯 |
+| [162](https://cccyyylll888.github.io/gdsy-campus/#review=162) | 06 · 分区 | 图书馆三楼特藏区 |
+| [163](https://cccyyylll888.github.io/gdsy-campus/#review=163) | 06 · 分区 | 二层阅览台与灯带 |
+| [164](https://cccyyylll888.github.io/gdsy-campus/#review=164) | 06 · 分区 | 一层弧形书架 |
+| [165](https://cccyyylll888.github.io/gdsy-campus/#review=165) | 06 · 分区 | 中庭窗带与栏板 |
+| [166](https://cccyyylll888.github.io/gdsy-campus/#review=166) | 06 · 分区 | 图书馆下方车库 |
+| [167](https://cccyyylll888.github.io/gdsy-campus/#review=167) | 06 · 分区 | 综合楼南立面 |
 
 教学区可先在第 124 帧看博学楼、德政楼和乐学楼的临路正面，再切到第 12 帧看柏油校道。第 47 帧从一体银柱下看向北，第 119、120 帧进入两条首层直廊。第 82、126 帧看校训墙和玻璃转角，第 121 至 123 帧看楼梯内部。用地图定位「乐学楼东侧玻璃楼梯」后，可以从首层一直走到五楼。
 

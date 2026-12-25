@@ -2,7 +2,7 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[126 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[167 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
 ## 在浏览器走一圈
 
@@ -10,13 +10,17 @@
 
 [![院士广场与第一体育馆的模型视角](tour/cover.webp)](https://cccyyylll888.github.io/gdsy-campus/)
 
+**四处修订**　[冠军林升旗台](https://cccyyylll888.github.io/gdsy-campus/#review=151)　·　[博学楼西直廊](https://cccyyylll888.github.io/gdsy-campus/#review=154)　·　[格致楼过厅](https://cccyyylll888.github.io/gdsy-campus/#review=156)　·　[二体南梯](https://cccyyylll888.github.io/gdsy-campus/#review=158)　·　[二体北梯](https://cccyyylll888.github.io/gdsy-campus/#review=159)　·　[图书馆特藏台](https://cccyyylll888.github.io/gdsy-campus/#review=162)　·　[车库坡道](https://cccyyylll888.github.io/gdsy-campus/#review=166)
+
+从一体北侧沿博学楼西直廊走，穿过万有楼首层，在承运坛西侧继续向北，可以进入格致楼。格致楼过厅内梯、二体端梯的入口和升旗台背侧按照片与既有结构估建。若实地印象有出入，可带机位号反馈。
+
 **教学区校对**　[三栋楼与校道](https://cccyyylll888.github.io/gdsy-campus/#review=124)　·　[德政楼前](https://cccyyylll888.github.io/gdsy-campus/#review=12)　·　[一体望向西直廊](https://cccyyylll888.github.io/gdsy-campus/#review=47)　·　[东直廊](https://cccyyylll888.github.io/gdsy-campus/#review=120)　·　[乐学楼校训墙](https://cccyyylll888.github.io/gdsy-campus/#review=82)
 
 [从乐学楼玻璃梯起步](https://cccyyylll888.github.io/gdsy-campus/#spot=56)，可以手动登楼。用地图的「沿路走」选择「乐学楼五层东端」，也能沿台阶上楼。选择「乐学楼长廊」可到三楼。
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 126 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 167 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
 - **合并后刷新**。主分支通过构建后更新整校，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 

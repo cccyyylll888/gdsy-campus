@@ -583,17 +583,37 @@ for (const [tag, x, start] of [
       tag + ' gallery ' + dx,
       [
         [x + dx, a],
-        [x + dx, 79.32],
+        [x + dx, tag === 'BX' ? 115.09 : 79.32],
       ],
       0.15,
       0.165,
     );
   }
 }
+// The west gallery now passes through Wanyou to the recessed Gezhi doorway.
+// Use the same collision data and eye clearance as free walking in the browser.
+for (const dx of [-.84, 0, .84]) {
+  pairs145('BX to Gezhi upper gallery ' + dx, [
+    [-28.92 + dx, -3.1], [-28.92 + dx, 114.819], [-27.62 + dx, 116.32],
+    [-27.62 + dx, 126.52], [-27.837 + dx, 128.32], [-27.87 + dx, 130.88],
+  ], .15, 3.823);
+}
+pairs145('BX full gallery to Gezhi return', [[-28.92,-3.1],[-28.92,114.82],[-27.62,116.32],[-27.62,126.53],[-27.83,128.32],[-27.87,131.02],[-30.49,130.46],[-33.32,129.819],[-34.84,129.179],[-36.74,128.24],[-37.71,127.18],[-40.03,126.05]], .165, 3.82);
+pairs145('Gezhi side passage', [[-28.92, 98.75], [-28.92, 114.57],
+  [-25.605, 114.957], [-25.29, 115.48], [-25.29, 127.01], [-27.826,127.45], [-27.834,130.87]], 4.195,3.823);
+pairs145('West study doorway', [[-28.92,79.78], [-22.63,79.78], [-22.63,88.28]], .165,.184);
+pairs145('Grove platform', [[-113.66,27],[-113.66,36.15], [-115.56,36.15], [-115.56,34.86]],.102,.497);
+pairs145('South stadium South', [[-223.95, -76.71], [-225.3, -76.71], [-225.3, -75.625], [-225.3, -70.015], [-225.3, -62.38], [-226.16, -62.38], [-232.24, -62.38], [-233.2, -62.38]], 0.105, 5.952);
+pairs145('South stadium North', [[-223.95, 38.91], [-225.3, 38.91], [-225.3, 37.945], [-225.3, 32.335], [-225.3, 24.7], [-226.16, 24.7], [-232.24, 24.7], [-233.2, 24.7]], 0.104, 5.952);
+pairs145('South stadium Center_S', [[-223.79, -38.56], [-225.18, -38.56], [-225.18, -37.65], [-225.18, -32.12], [-225.18, -25.06], [-226.16, -25.06], [-232.24, -25.06], [-233.2, -25.06]], 0.175, 5.952);
+pairs145('South stadium Center_N', [[-223.79, -4.04], [-225.18, -4.04], [-225.18, -4.95], [-225.18, -10.5], [-225.18, -12.62], [-226.16, -12.62], [-232.24, -12.62], [-233.2, -12.62]], 0.175, 5.952);
+pairs145('South stadium Center', [[-225.18, -32.12], [-225.18, -10.5]], 3.072, 3.072);
+pairs145('South stadium rear', [[-232.655, -74.69], [-232.655, 36.9]], 5.952, 5.952);
+pairs145('South stadium Upper', [[-233.35, -52.17], [-235.008, -52.17], [-235.008, -51.15], [-235.008, -47.63], [-235.008, -46.06], [-235.008, -42.54], [-235.008, -41.615], [-240.35, -41.615]], 5.952, 9.631);
 // East stair at the Lexue motto wall. Walk each tread, including the switchbacks.
 for (const d of [-0.35, 0, 0.35]) {
-  const a = 82.59 + d,
-    b = 85.06 + d;
+  const a = 85.06 + d,
+    b = 82.59 + d;
   const flights = [[a, 35.461]];
   for (let f = 1; f <= 4; f++) {
     flights.push([a, 40.031], [b, 40.031], [b, 35.461]);
@@ -620,6 +640,41 @@ pairs145(
   ],
   16.346,
   16.346,
+);
+// The outer flight is independent of the five-floor glazed stair.
+const facadeStair = [[49.375, 35.92]];
+for (let level = 0; level < 4; level++) {
+  facadeStair.push(
+    [49.375, 33.633],
+    [44.794, 33.633],
+    [44.794, 32.147],
+    [49.375, 32.147],
+    [49.375, 35.92],
+  );
+}
+pairs145('Lexue outside stair 1–5', facadeStair, 0.166, 16.346);
+pairs145(
+  'Lexue from upper gallery through classroom door',
+  [
+    [52.12, 35.92],
+    [52.12, 38.5],
+    [52.12, 42.48],
+  ],
+  4.196,
+  4.196,
+);
+pairs145(
+  'Boxue through office door to rear aisle',
+  [
+    [-72.03, 35.92],
+    [-72.03, 38.76],
+    [-71.39, 38.76],
+    [-71.39, 42.3],
+    [-75.45, 42.3],
+    [-75.45, 46.58],
+  ],
+  0.166,
+  0.166,
 );
 // Walk the two risers next to the silver pier, then cross the flower bridge
 // and enter the upper arcade at Boxue. The same wall used to close both floors.

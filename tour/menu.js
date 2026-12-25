@@ -34,6 +34,29 @@ let tick = 5,
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg = (id) => '<svg aria-hidden="true"><use href="#' + id + 'Icon"/></svg>';
 const title = () => {
+  const [x, y, z] = visitor.pos;
+  const focus = visitor.fromStudy;
+  if (typeof focus === 'string' && focus.startsWith('rev22-')) {
+    const cam = web.cameras.find((entry) => entry.key === focus);
+    if (cam && Math.hypot(x - cam.pose[0], y - cam.pose[1], z - cam.pose[2]) < 1.95)
+      return cam.title;
+  }
+  if (x > -31.6 && x < -26.32 && y > 78.86 && y < 112.44 && z < 3.7)
+    return y < 95.57 ? '万有楼 · 西直廊' : '承运坛 · 西侧通廊';
+  if (x > -30.78 && x < -23.38 && y > 112.47 && y < 131.15 && z < 7.09)
+    return '格致楼 · 过厅';
+  if (x > -38.65 && x < -22.44 && y > 126.4 && y < 134.74 && z > 4.14 && z < 7.19)
+    return '格致楼 · 二层外廊';
+  if (x > -117.17 && x < -111.1 && y > 30.86 && y < 37.24 && z < 4.69)
+    return '冠军林 · 升旗台';
+  if (x > -232.8 && x < -222.9 && y > -77.13 && y < -60.67 && z < 7.88)
+    return '二体 · 南端台阶';
+  if (x > -232.8 && x < -222.9 && y > 23.3 && y < 39.8 && z < 7.88)
+    return '二体 · 北端台阶';
+  if (x > 8.09 && x < 32.25 && y > 164.5 && y < 180.9 && z > 4.43 && z < 8.08)
+    return '图书馆 · 二层阅览区';
+  if (x > 11.74 && x < 26.46 && y > 169.25 && y < 179.91 && z > 8.25 && z < 11.94)
+    return '图书馆 · 三层特藏区';
   let nearest = '',
     limit = 4.9;
   for (const l of locations) {

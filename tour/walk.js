@@ -145,6 +145,7 @@ const lexueLevel = ([x, y, z]) =>
   z > -0.02 &&
   z < 19.813 &&
   ((x > 81.375 && x < 86.496 && y > 34.132 && y < 40.829) ||
+    (x > 44.15 && x < 50.21 && y > 31.36 && y < 34.49 && z > 0.59) ||
     (x > 30.377 && x < 86.496 && y > 33.72 && y < 49.31 && z > 0.617));
 // Ground floor under the terrace at Wanyou.
 const inAuditorium = ([x, y, z]) =>

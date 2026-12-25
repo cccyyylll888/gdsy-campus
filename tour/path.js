@@ -73,7 +73,7 @@ class IndoorWalk {
       if (Math.abs(p[2] - endZ) > 0.22) throw new Error(room + ' level mismatch ' + [p, endZ].join('/'));
     };
     if (room === 'lexue') {
-      // Survey 142. Each pair of flights has its own landing pinned to the mesh.
+      // The ascending flight beside the east window leads to the north landing.
       const z = [0.166, 4.196, 8.246, 12.296, 16.346];
       span(
         z[0],
@@ -90,10 +90,10 @@ class IndoorWalk {
         span(
           z[j - 1],
           [
-            [82.59, 35.461],
-            [82.59, 40.031],
-            [85.06, 40.031],
             [85.06, 35.461],
+            [85.06, 40.031],
+            [82.59, 40.031],
+            [82.59, 35.461],
           ],
           z[j],
         );
@@ -102,10 +102,30 @@ class IndoorWalk {
           [82.59, 35.461],
           [80, 35.92],
           [76, 35.92],
+          [52.12, 35.92],
+          [49.375, 35.92],
           [36.6, 35.92],
           [33.8, 35.92],
         ]);
+        span(
+          z[j - 1],
+          [
+            [49.375, 35.92],
+            [49.375, 33.633],
+            [44.794, 33.633],
+            [44.794, 32.147],
+            [49.375, 32.147],
+            [49.375, 35.92],
+          ],
+          z[j],
+          j === 1,
+        );
       }
+      span(z[1], [
+        [52.12, 35.92],
+        [52.12, 38.5],
+        [52.12, 42.48],
+      ]);
       return;
     }
     if (room === 'auditorium') {
@@ -166,8 +186,11 @@ class IndoorWalk {
       // Follow the westbound staircase then turn into the upstairs dining aisle.
       const corner = f(9.322, 10.218);
       span(0.447, [[-141.22, -119.62], [-156.843, -119.62], f(9.322, 13.95), corner], 5.009, true);
-      span(5.009, [corner, f(19.08, 10.218), f(19.08, 6.72), f(20.2, 6.72)]);
-      span(5.009, [corner, f(-7.39, 10.218), f(-7.39, 6.72)]);
+      // Stay on the aisle side of the service counter in the calibrated model.
+      span(5.009, [
+        corner, f(5.598, 8.755), f(4.8, 7.957), f(4.401, 6.893),
+        f(3.736, 6.228), f(-2.648, 6.228), f(-7.17, 6.893), f(-7.39, 6.72),
+      ]);
       return;
     }
     span(

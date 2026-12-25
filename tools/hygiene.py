@@ -152,10 +152,28 @@ def audit(b):
         )
     ):
         raise ValueError("Local metadata or embedded media path")
-    if re.search(
+    for match in re.finditer(
         rb"(?i)(?<![A-Za-z0-9])[a-z]:[\\/](?!/)[A-Z0-9_. -]{2,98}[\\/][^\\/\x00-\x1f]{2,120}",
         b,
     ):
+        # Three consecutive float coordinates can contain the byte pattern
+        # of a drive letter and separators. Blender stores paths as UTF-8.
+        # Reject every text match. Ignore invalid UTF-8 only inside an
+        # entirely numeric vec3f array identified by this file's own DNA.
+        try:
+            match.group().decode("utf-8")
+        except UnicodeDecodeError:
+            types = dna(b)
+            if any(
+                tag == b"DATA"
+                and 0 < sdi < len(types)
+                and types[sdi][0] == "vec3f"
+                and types[sdi][2] == types[sdi][3] == 12
+                and length == count * 12
+                and start <= match.start() < match.end() <= start + length
+                for tag, start, length, sdi, count in blocks(b)
+            ):
+                continue
         raise ValueError("Drive path in the Blender file")
 
 
