@@ -105,6 +105,13 @@ function pairs145(name, pts, a, b) {
   check(name, pts, a, b);
   check(name + ' rev', pts.slice().reverse(), b, a);
 }
+// Supplementary photographs. Both directions, including the upper dining entrance.
+pairs145('Boxue to track via Gezhi', [[-52.72,63.43],[-57.57,59.70],[-60.11,57.82],[-64.17,56.85],[-70.67,57.62],[-76.17,56.76],[-83.66,56.08],[-87.94,56.17],[-93.44,56.13],[-97.8,55.98]], .14,.14);
+pairs145('Gym exhibition passage', [[-35.83,8.49],[-35.83,-21.1]],.164,.164);
+pairs145('Gym entrance under lanterns', [[-34.15,-5.0],[-41.14,-5.0]],.164,.164);
+const food24 = turn145(-138.825,-139.356, Math.PI * .5 + .075);
+pairs145('Dining rotunda', [[0,-12],[0,5.38]].map(food24),.116,.451);
+pairs145('Dining east stair and inner entry', [[6.99,-4.27],[7.186,-4.065],[12.415,1.396],[13.372,2.74],[13.372,7.04]].map(food24),.449,5.011);
 function turn145(x, y, a) {
   return ([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)];
 }
@@ -340,7 +347,11 @@ for (const y of [-119.62, -118.85, -120.39]) {
 }
 pairs145(
   'Round hall to stair forecourt',
-  [d145([27.51, 4.784]), d145([27.51, 12.54]), [-140.62, -121.76], [-140.62, -119.62]],
+  // Follow the apron around the foot of the east stair and the freestanding display.
+  [
+    ...[[0,-4.46],[0,-12.05],[14.75,-12.05],[15.095,-1.444]].map(food24),
+    d145([27.51,12.54]), [-140.62,-121.76], [-140.62,-119.62],
+  ],
   0.447,
   0.447,
 );
@@ -699,6 +710,8 @@ for (const y of [17.516, 17.636, 17.703]) {
 // The combined model includes the gate wall, hedges, benches and trees.
 // Check each street and connector in the same collision scene as the browser.
 const outsideRoutes = new Set([
+  'westgarden',
+  'westgarden2',
   'yardN',
   'ne',
   'eastcourtlink',
