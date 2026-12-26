@@ -2,7 +2,15 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区认领与反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[167 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[174 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+
+## 两人协作
+
+**两人都直接在 `main` 上改，本地检查通过后提交，执行 `git push origin main` 就行。** 不用另开分支、建 Issue、提 PR 或等审核。
+
+两人各用自己的 GitHub 账号，都需要仓库写入权限。首次使用先[取得模型](#取得模型)，日常操作见[提交示例](#提交示例)。
+
+开工前互相说一声要改哪个文件，各自在本机拉取最新的 `main`。不同分区可以同时改，**同一个 `.blend` 一次只由一个人编辑**。前一个人推送后，另一个人拉取并重新打开文件再接手。
 
 ## 在浏览器走一圈
 
@@ -20,9 +28,9 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 167 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 174 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
-- **合并后刷新**。主分支通过构建后更新整校，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
+- **推送后刷新**。`main` 通过构建并发布后，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 
 ## 在 Blender 打开
 
@@ -30,7 +38,7 @@
 | --- | --- |
 | 从任意角度看全校 | 用 Blender 4.5 LTS 打开 **Campus.blend**。中键环绕，滚轮缩放，Shift 加中键平移。 |
 | 对比同一个角度 | 打开 **Review.blend**，鼠标放在时间轴，按左右箭头换机位。例如 03 广场、37 湖岸、84 大门、87 图书馆、99 篮球场、105 喷泉、[114 饭堂外楼梯](https://cccyyylll888.github.io/gdsy-campus/#review=114)、[117 万有楼北侧讲台](https://cccyyylll888.github.io/gdsy-campus/#review=117)。 |
-| 修改建筑与环境 | 单独打开 **parts/** 下认领的文件。保存后重开 Campus.blend，或在大纲视图里重新加载该链接库。 |
+| 修改建筑与环境 | 单独打开 **parts/** 下自己负责的文件。保存后重开 Campus.blend，或在大纲视图里重新加载该链接库。 |
 
 ## 取得模型
 
@@ -48,7 +56,7 @@ git lfs fsck
 
 ## 按文件分工
 
-先在 [Issues](https://github.com/cccyyylll888/gdsy-campus/issues) 搜索形如 **[分区 06]** 的标题。没有进行中的同区修改时，说明想改的地点、参考年份、核对角度与分支名。仓库公开，参与者可以通过 Fork 和 Pull Request 贡献，无需共享账号。同一文件请约好顺序，尤其是 08 的两个球场和 11 的花园与湖岸。
+按文件分工即可。比如篮球场和足球场都在 08，花园和湖岸都在 11，即使改的是不同地点，也要错开编辑。需要公开记录分工或反馈细节时，可以在漫游页按 G 打开对应分区。
 
 | 漫游定位 | parts 下的文件 | 负责范围 |
 | --- | --- | --- |
@@ -68,29 +76,40 @@ git lfs fsck
 | [14 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=14) | [14-skyline.blend](parts/14-skyline.blend) | 远景楼群 |
 | [15 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=15) | [15-trees.blend](parts/15-trees.blend) | 校内外植物和共用树种网格 |
 
-## 试改一处
+## 提交示例
 
-有写权限时在本项目开分支。没有写权限时先在 GitHub 上 Fork，把上面的克隆地址换成自己 Fork 的地址，并先同步主分支。开始前确认没有未保存的工作。
+**开工前**，在仓库根目录运行 `git status`，确认工作区干净后同步。
 
 ~~~shell
-git status
 git switch main
-git pull --ff-only
-git switch -c detail/east-gate
-python -m pip install zstandard
+git pull --ff-only origin main
 ~~~
 
-例如在 parts/01-gate.blend 里改门廊，使用相对路径，保存并关闭分区。重开 Campus.blend 核对校道接缝，用 Review.blend 第 84 和 96 帧检查正面及右侧。以下命令会把清理前的分区副本留在本机 .local/backups，清理 Blender 记录的文件选择目录，并只暂存指定分区。仍需自行检查物体名、备注和贴图里是否有个人信息。
+**改完在本地检查**。以东门为例，保存并关闭 `parts/01-gate.blend`，重开 `Campus.blend` 看校道接缝，用 `Review.blend` 第 84 和 96 帧核对正面和右侧。结束本机预览后，在[配好依赖的 Python 环境](BUILD.md#第一次运行)中执行以下命令，`01` 换成实际分区号。
 
 ~~~shell
 python tools/share.py 01
-git diff --cached --stat
+python tools/build.py
 git lfs status
-git commit -m "校正东门门廊比例"
-git push -u origin detail/east-gate
 ~~~
 
-在 GitHub 发起 Pull Request，目标选择 cccyyylll888/gdsy-campus 的 main。附上同角度的模型截图、依据、待核事项和对应 Issue 编号。合并后，其他人拉取 main，再次打开 Campus.blend 即可看到整校更新。网页进度见 [Campus 构建](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml)。
+`share.py` 会备份、清理路径并暂存一个分区，运行前暂存区要为空。改网页或脚本时，用 `git add -- 文件路径` 暂存对应文件，再跑完整构建。只改文档时，暂存改过的文件，核对排版和链接即可。
+
+**核对提交内容**。确认暂存区只有本次改动，检查未报错。
+
+~~~shell
+git diff --cached --check
+git diff --cached --stat
+~~~
+
+**提交并直接推送**。提交说明写清改了哪里。
+
+~~~shell
+git commit -m "校正东门门廊比例"
+git push origin main
+~~~
+
+如果对方先推送导致本次推送被拒，确认工作区干净后执行 `git pull --rebase origin main`，重新检查再推送。遇到 `.blend` 冲突就用 `git rebase --abort` 退出，按下方约定保留两版再处理。**不要强制推送**。网页会在 [Campus 构建](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml)通过后自动发布。
 
 ## 共同约定
 

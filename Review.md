@@ -175,6 +175,13 @@
 | [165](https://cccyyylll888.github.io/gdsy-campus/#review=165) | 06 · 分区 | 中庭窗带与栏板 |
 | [166](https://cccyyylll888.github.io/gdsy-campus/#review=166) | 06 · 分区 | 图书馆下方车库 |
 | [167](https://cccyyylll888.github.io/gdsy-campus/#review=167) | 06 · 分区 | 综合楼南立面 |
+| [168](https://cccyyylll888.github.io/gdsy-campus/#review=168) | 05、03、15 · 分区 | 博学楼至格致楼 · 操场通道 |
+| [169](https://cccyyylll888.github.io/gdsy-campus/#review=169) | 12、15 · 分区 | 世界冠军林 · 景石与升旗台 |
+| [170](https://cccyyylll888.github.io/gdsy-campus/#review=170) | 03、12、15 · 分区 | 博学楼南 · 路树和门厅 |
+| [171](https://cccyyylll888.github.io/gdsy-campus/#review=171) | 07 · 分区 | 第一体育馆 · 灯笼与正门 |
+| [172](https://cccyyylll888.github.io/gdsy-campus/#review=172) | 07 · 分区 | 第一体育馆 · 学生作品展 |
+| [173](https://cccyyylll888.github.io/gdsy-campus/#review=173) | 07 · 分区 | 第一体育馆 · 校园银行与展架 |
+| [174](https://cccyyylll888.github.io/gdsy-campus/#review=174) | 09、15 · 分区 | 饭堂 · 圆厅正面与二楼外梯 |
 
 教学区可先在第 124 帧看博学楼、德政楼和乐学楼的临路正面，再切到第 12 帧看柏油校道。第 47 帧从一体银柱下看向北，第 119、120 帧进入两条首层直廊。第 82、126 帧看校训墙和玻璃转角，第 121 至 123 帧看楼梯内部。用地图定位「乐学楼东侧玻璃楼梯」后，可以从首层一直走到五楼。
 

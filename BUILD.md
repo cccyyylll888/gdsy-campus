@@ -25,14 +25,17 @@ python3.11 -m venv .venv
 .venv/bin/python tools/build.py --preview --watch --open
 ~~~
 
-## 从保存到合并
+## 推送前的本地检查
 
-1. 在漫游页按 G，查找文件，先检查是否有同区认领记录。「查看进度」会打开 GitHub 中本区尚未关闭的认领记录。多人改同一 .blend 时请协商先后。
-2. 从最新主分支开分支。编辑 parts 中对应的 .blend，保存后重开 Campus.blend 确认连接。一个物体放进主集合或它的子集合才会被链接。不要移动分区原点。Blender 文件里的集合名和相对路径要保留。
-3. 预览进程在源文件稳定后开始构建。保存时如已在构建，完成本轮检查后会重新读取。新版本只在生成完毕后提示。构建过程中可继续浏览现有页面。
-4. 结束编辑，关闭分区，在自己的 Python 环境里执行 `python tools/share.py 06`，把 06 换成实际分区号。这个工具仅暂存一个文件，不会推送。清理前会在 .local/backups 保存本地副本。临时编辑目录、.blend1 及 .build 输出都不参与提交。路径清理不能识别照片或个人信息，请自行检查内容。
-5. 用 `python tools/build.py` 执行完整验证。建议在反馈里写下机位号、年份和不确定之处。将改动推到个人分支，向主仓库发起 Pull Request。其他同学审核后再合并。
-6. [GitHub Actions](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml) 在 Pull Request 上构建并检查。在主仓库 main 上通过后，GitHub Pages 只接收 .build/site。构建失败时上次成功的公开版本仍可使用。网站链接保留视角，内容以当前部署版本为准。
+两人直接在 `main` 上协作。开工前约好各自改的文件，拉取最新版本。同一个 `.blend` 轮流改。漫游页按 G 可以查分区，GitHub 认领记录可选。
+
+1. **看效果**。修改分区后保存并关闭文件，重开 `Campus.blend` 核对接缝和遮挡。新增物体放进分区主集合或其子集合，保留原点、集合名和相对路径。涉及道路或楼梯时，在本机预览里走一遍。
+2. **准备分区**。先用 Ctrl+C 结束预览，避免两个进程同时写入 `.build`。如果改了 `parts/` 下的文件，确认暂存区为空后运行 `python tools/share.py 06`，把 06 换成实际编号。脚本会在 `.local/backups` 留下副本，清理本机路径并只暂存该分区。请自行检查物体名、备注和贴图中是否含个人信息。
+3. **完整构建**。模型、贴图、漫游页面或构建脚本有变化时，运行 `python tools/build.py`。预览用的 `--preview` 会跳过文件路径检查和部分步行测试。只改文档时核对排版、链接和暂存差异即可。
+
+上面的命令使用装好依赖的 Python。按本文创建虚拟环境后，Windows 可将 `python` 换成 `.\.venv\Scripts\python.exe`，macOS 和 Linux 使用 `.venv/bin/python`。
+
+检查通过后，按 [README 的提交示例](README.md#提交示例)提交并直接 `git push origin main`。[GitHub Actions](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml) 会重新构建，成功后把 `.build/site` 发布到 GitHub Pages。构建失败时公开站保留上次发布的版本。
 
 ## 渲染和通行检查
 

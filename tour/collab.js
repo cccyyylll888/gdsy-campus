@@ -52,7 +52,7 @@ function issueURL(z, kind) {
     web.local ? '来自本机预览，公开版可能有差异。' : '模型版本  ' + web.version.slice(0, 9),
     '',
     kind === 'claim'
-      ? '## 预计修改的范围\n\n\n## 工作分支和交接安排'
+      ? '## 预计修改的范围\n\n\n## 预计交接时间（选填）'
       : '## 与实景的差异\n\n\n## 建议怎么改',
     '',
     '## 参考年份和依据',
@@ -102,7 +102,7 @@ function drawSelected() {
   $('issueList').title = '到 GitHub 核对分区 ' + zoneCode(z.id) + ' 的认领情况';
   $('newTask').textContent = '认领分区 ↗';
   $('newTask').href = issueURL(z, 'claim');
-  $('newTask').title = '请先查看进度，避免重复认领。在 GitHub 确认后才会公开提交。';
+  $('newTask').title = '可在 GitHub 公开记录分工。两人已约好时可以跳过。';
   $('newNote').href = issueURL(z, 'note');
   $('newNote').title = '把这里的视角和分区编号带入一个公开的 GitHub 反馈草稿';
 }
