@@ -62,7 +62,7 @@ assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] 
 assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
 for z in zones:
     z.update(parts[z["file"]])
-    assert 1 <= z["spot"] <= 59 and all(1 <= n <= 59 for n in z["spots"])
+    assert 1 <= z["spot"] <= 62 and all(1 <= n <= 62 for n in z["spots"])
 for c in cameras:
     assert c["zones"] and all(1 <= i <= 15 for i in c["zones"]) and len(c["pose"]) == 8
 assert db["sourceRanges"] and db["colliders"] > 0

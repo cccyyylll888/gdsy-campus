@@ -2,7 +2,7 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[196 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[224 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
 ## 两人协作
 
@@ -18,6 +18,12 @@
 
 [![院士广场与第一体育馆的模型视角](tour/cover.webp)](https://cccyyylll888.github.io/gdsy-campus/)
 
+**沿教学楼前的直路**　[从乐学楼望德政楼](https://cccyyylll888.github.io/gdsy-campus/#review=197)　·　[乐学楼外梯](https://cccyyylll888.github.io/gdsy-campus/#review=199)　·　[恒学楼玻璃梯](https://cccyyylll888.github.io/gdsy-campus/#review=200)　·　[博学楼外梯](https://cccyyylll888.github.io/gdsy-campus/#review=211)　·　[德政楼正面](https://cccyyylll888.github.io/gdsy-campus/#review=198)　·　[万有楼屋面](https://cccyyylll888.github.io/gdsy-campus/#review=213)　·　[崇实楼内弧](https://cccyyylll888.github.io/gdsy-campus/#review=201)
+
+**运动区和生活区**　[俯看校道](https://cccyyylll888.github.io/gdsy-campus/#review=208)　·　[跑道和球场](https://cccyyylll888.github.io/gdsy-campus/#review=203)　·　[足球门](https://cccyyylll888.github.io/gdsy-campus/#review=209)　·　[篮架](https://cccyyylll888.github.io/gdsy-campus/#review=210)　·　[一体弧顶](https://cccyyylll888.github.io/gdsy-campus/#review=223)　·　[一体南廊](https://cccyyylll888.github.io/gdsy-campus/#review=217)　·　[敬业楼连廊](https://cccyyylll888.github.io/gdsy-campus/#review=220)　·　[饭堂外梯](https://cccyyylll888.github.io/gdsy-campus/#review=221)
+
+**步行定位**　[尔雅楼西门](https://cccyyylll888.github.io/gdsy-campus/#spot=60)　·　[两舍之间的小卖部](https://cccyyylll888.github.io/gdsy-campus/#spot=61)　·　[敬业楼前](https://cccyyylll888.github.io/gdsy-campus/#spot=62)
+
 **校门与教学区**　[乐学楼校门侧空地](https://cccyyylll888.github.io/gdsy-campus/#review=193)　·　[沿校道向恒学楼](https://cccyyylll888.github.io/gdsy-campus/#review=195)　·　[乐学楼与德政楼间连廊](https://cccyyylll888.github.io/gdsy-campus/#review=175)　·　[东庭池塘](https://cccyyylll888.github.io/gdsy-campus/#review=178)　·　[两舍之间](https://cccyyylll888.github.io/gdsy-campus/#review=182)　·　[饭堂东北入口](https://cccyyylll888.github.io/gdsy-campus/#review=174)
 
 **四处修订**　[冠军林升旗台](https://cccyyylll888.github.io/gdsy-campus/#review=151)　·　[博学楼西直廊](https://cccyyylll888.github.io/gdsy-campus/#review=154)　·　[格致楼过厅](https://cccyyylll888.github.io/gdsy-campus/#review=156)　·　[二体南梯](https://cccyyylll888.github.io/gdsy-campus/#review=158)　·　[二体北梯](https://cccyyylll888.github.io/gdsy-campus/#review=159)　·　[图书馆特藏台](https://cccyyylll888.github.io/gdsy-campus/#review=162)　·　[车库坡道](https://cccyyylll888.github.io/gdsy-campus/#review=166)
@@ -30,7 +36,7 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 196 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 224 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
 - **推送后刷新**。`main` 通过构建并发布后，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 

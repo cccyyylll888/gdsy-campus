@@ -66,4 +66,4 @@ fs.writeFileSync('../.build/walks-final.json', JSON.stringify({ passed, failed, 
 console.log('Success', passed, 'paths tested', Math.round(totalMetres), 'm', Date.now() - tic + 'ms');
 console.log('Failed', failed.length, JSON.stringify(failed.slice(0, 38)));
 console.log('bad', bad.length, JSON.stringify(bad.slice(0, 10)));
-if (passed < 2964 || failed.length || bad.length) process.exitCode = 1;
+if (passed < 3300 || failed.length || bad.length) process.exitCode = 1;

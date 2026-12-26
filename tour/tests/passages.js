@@ -39,9 +39,9 @@ function check(note, P, startHeight, want) {
   }
 }
 for (let [label, cx, cy, L, D, n, stair] of [
-  ['BX', -55.61, 42.346, 54.82, 10.35, 9, 5],
-  ['LX', 56.65, 42.481, 48.8, 10.66, 8, 2],
-  ['HX', 57.8, 85.47, 51.2, 10.8, 9, 5],
+  ['BX', -55.61, 52.346, 54.82, 10.35, 9, 5],
+  ['LX', 56.65, 52.481, 48.8, 10.66, 8, 2],
+  ['HX', 57.8, 95.47, 51.2, 10.8, 9, 5],
 ]) {
   let bay = (L - 0.72) / n,
     c = cx - L / 2 + 0.36 + bay * (stair + 0.5),
@@ -64,37 +64,37 @@ for (let [label, cx, cy, L, D, n, stair] of [
   check(label + ' 5->1', path.slice().reverse(), 16.35, 0.166);
 }
 const journey = [
-  [47.242, 35.92],
-  [31.25, 35.92],
-  [31.25, 39.791],
-  [29.84, 42.931],
-  [29.84, 79.308],
-  [33.92, 79.308],
-  [34.31, 79.0],
-  [61.216, 79.0],
+  [47.242, 45.92],
+  [31.25, 45.92],
+  [31.25, 49.791],
+  [29.84, 52.931],
+  [29.84, 89.308],
+  [33.92, 89.308],
+  [34.31, 89.0],
+  [61.216, 89.0],
 ];
 for (let j = 1; j <= 2; j++) {
   let z = 0.146 + 4.05 * j;
   check('LX_HX ' + (j + 1) + 'F', journey, z, z);
   check('HX_LX ' + (j + 1) + 'F', [...journey].reverse(), z, z);
   const gp = [
-    [39.495, 35.904],
-    [31.25, 35.904],
-    [31.25, 39.791],
-    [29.84, 42.931],
-    [29.84, 79.767],
-    [19.36, 79.767],
-    [11.611, 79.767],
+    [39.495, 45.904],
+    [31.25, 45.904],
+    [31.25, 49.791],
+    [29.84, 52.931],
+    [29.84, 89.767],
+    [19.36, 89.767],
+    [11.611, 89.767],
   ];
   check('LX_WY ' + (j + 1) + 'F', gp, z, z);
   check('WY_LX ' + (j + 1) + 'F', [...gp].reverse(), z, z);
   let b = [
-    [-53.55, 35.886],
-    [-31.36, 35.886],
-    [-31.36, 39.886],
-    [-28.92, 43.036],
-    [-28.92, 79.87],
-    [-11.65, 79.87],
+    [-53.55, 45.886],
+    [-31.36, 45.886],
+    [-31.36, 49.886],
+    [-28.92, 53.036],
+    [-28.92, 89.87],
+    [-11.65, 89.87],
   ];
   check('BX_WY ' + (j + 1) + 'F', b, z, z);
   check('WY_BX ' + (j + 1) + 'F', [...b].reverse(), z, z);
@@ -106,12 +106,12 @@ function pairs145(name, pts, a, b) {
   check(name + ' rev', pts.slice().reverse(), b, a);
 }
 // Supplementary photographs. Both directions, including the upper dining entrance.
-pairs145('Boxue to track via Gezhi', [[-52.72,63.43],[-57.57,59.70],[-60.11,57.82],[-64.17,56.85],[-70.67,57.62],[-76.17,56.76],[-83.66,56.08],[-87.94,56.17],[-93.44,56.13],[-97.8,55.98]], .14,.14);
-pairs145('Gym exhibition passage', [[-35.83,8.49],[-35.83,-21.1]],.164,.164);
-pairs145('Gym entrance under lanterns', [[-34.15,-5.0],[-41.14,-5.0]],.164,.164);
-const food24 = turn145(-138.825,-139.356, Math.PI * .5 + .075);
+pairs145('Boxue to track via Gezhi', [[-52.72,73.43],[-57.57,69.70],[-60.11,67.82],[-64.17,66.85],[-70.67,67.62],[-76.17,66.76],[-83.66,66.08],[-87.94,66.17],[-93.44,66.13],[-97.8,65.98]], .14,.14);
+pairs145('Gym exhibition passage', [[-35.83,10.79],[-35.83,-18.8]],.164,.164);
+pairs145('Gym entrance under lanterns', [[-34.15,-2.7],[-41.14,-2.7]],.164,.164);
+const food24 = turn145(-138.825,-129.356, Math.PI * .5 + .075);
 // The portal opens to the NE. Inside, the first-floor passage still turns west.
-const neDoor = turn145(-138.825, -139.356, Math.PI * .75);
+const neDoor = turn145(-138.825, -129.356, Math.PI * .75);
 for (const lateral of [0, -0.95, 0.95]) {
   pairs145('Dining NE rotunda ' + lateral, [
     ...[[lateral,-22.1],[lateral,-11],[lateral,-4.46],[lateral,-1.6],[lateral,0]].map(neDoor),
@@ -129,21 +129,21 @@ for (const lateral of [-0.5, 0, 0.5]) {
 pairs145(
   'Dining pavement beside former diagonal landing',
   [[14.65, 2.74], [14.65, 7.04]].map(food24),
-  0,
-  0,
+  0.131,
+  0.131,
 );
 function turn145(x, y, a) {
   return ([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)];
 }
-let d145 = turn145(-165.1, -137.6, 0.075);
-let l145 = turn145(-28.98, 163.534, 0);
+let d145 = turn145(-165.1, -127.6, 0.075);
+let l145 = turn145(-28.98, 173.534, 0);
 pairs145(
   'WY steps',
   [
-    [0, 54.42],
-    [0, 89.11],
-    [1.995, 91.66],
-    [1.973, 95.32],
+    [0, 64.42],
+    [0, 99.11],
+    [1.995, 101.66],
+    [1.973, 105.32],
   ],
   0.089,
   4.19,
@@ -151,9 +151,9 @@ pairs145(
 pairs145(
   'CS entrance',
   [
-    [28.58, 115.816],
-    [28.695, 124.23],
-    [28.77, 129.339],
+    [28.58, 125.816],
+    [28.695, 134.23],
+    [28.77, 139.339],
   ],
   0.114,
   0.16,
@@ -184,7 +184,7 @@ pairs145(
   0.286,
 );
 
-const g13 = turn145(-10.682, 153.36, 0.214);
+const g13 = turn145(-10.682, 163.36, 0.214);
 const garage13a = [
   [0, -2.17],
   [0, 2.611],
@@ -208,19 +208,19 @@ pairs145('L13 main to B1', garage13a.slice(0, 12), 0.225, -3.472);
 pairs145('L13 B1 to B2', garage13a.slice(11), -3.472, -6.908);
 const ll13a = [-6.908, -3.472, 0.286, 4.244, 8.202, 12.23, 16.253, 20.278];
 const land13a = [
-  [1.047, 168.137],
-  [1.047, 174.862],
-  [3.213, 174.862],
-  [3.213, 168.137],
+  [1.047, 178.137],
+  [1.047, 184.862],
+  [3.213, 184.862],
+  [3.213, 178.137],
 ];
 for (let k = 0; k < ll13a.length - 1; k++) pairs145('L13 stairs ' + k, land13a, ll13a[k], ll13a[k + 1]);
 pairs145(
   'L13 side door',
   [
-    [11.32, 166.713],
-    [6.041, 166.713],
-    [3.78, 167.965],
-    [1.047, 168.114],
+    [11.32, 176.713],
+    [6.041, 176.713],
+    [3.78, 177.965],
+    [1.047, 178.114],
   ],
   0.286,
   0.286,
@@ -228,10 +228,10 @@ pairs145(
 pairs145(
   'L13 terrace',
   [
-    [1.047, 168.118],
-    [6.515, 167.295],
-    [6.516, 177.719],
-    [9.722, 178.546],
+    [1.047, 178.118],
+    [6.515, 177.295],
+    [6.516, 187.719],
+    [9.722, 188.546],
   ],
   4.244,
   4.244,
@@ -239,10 +239,10 @@ pairs145(
 pairs145(
   'L13 front stair',
   [
-    [31.852, 164.538],
-    [38.521, 164.538],
-    [38.521, 166.557],
-    [31.852, 166.557],
+    [31.852, 174.538],
+    [38.521, 174.538],
+    [38.521, 176.557],
+    [31.852, 176.557],
   ],
   0.286,
   4.244,
@@ -250,8 +250,8 @@ pairs145(
 pairs145(
   'East exterior landing',
   [
-    [31.852, 166.557],
-    [31.852, 164.538],
+    [31.852, 176.557],
+    [31.852, 174.538],
   ],
   4.244,
   4.244,
@@ -259,10 +259,10 @@ pairs145(
 pairs145(
   'East exterior stair to 3F',
   [
-    [31.852, 164.538],
-    [38.521, 164.538],
-    [38.521, 166.557],
-    [31.852, 166.557],
+    [31.852, 174.538],
+    [38.521, 174.538],
+    [38.521, 176.557],
+    [31.852, 176.557],
   ],
   4.244,
   8.202,
@@ -270,13 +270,13 @@ pairs145(
 pairs145(
   'East 3F stair to special collections',
   [
-    [31.852, 166.557],
-    [31.28, 167.798],
-    [31.28, 170.927],
-    [31.28, 174.512],
-    [30.524, 176.311],
-    [29.117, 178.274],
-    [26.878, 178.819],
+    [31.852, 176.557],
+    [31.28, 177.798],
+    [31.28, 180.927],
+    [31.28, 184.512],
+    [30.524, 186.311],
+    [29.117, 188.274],
+    [26.878, 188.819],
   ],
   8.202,
   8.202,
@@ -285,15 +285,15 @@ pairs145(
 pairs145(
   'L13 third lobby',
   [
-    [3.213, 168.137],
-    [5.913, 168.274],
-    [6.286, 174.71],
-    [8.755, 179.066],
-    [14.132, 179.127],
-    [24.367, 179.034],
-    [26.878, 178.819],
-    [26.629, 175.887],
-    [24.3, 175.777],
+    [3.213, 178.137],
+    [5.913, 178.274],
+    [6.286, 184.71],
+    [8.755, 189.066],
+    [14.132, 189.127],
+    [24.367, 189.034],
+    [26.878, 188.819],
+    [26.629, 185.887],
+    [24.3, 185.777],
   ],
   8.202,
   8.202,
@@ -301,12 +301,12 @@ pairs145(
 pairs145(
   'L13 third special',
   [
-    [24.3, 175.777],
-    [23.357, 175.699],
-    [23.697, 170.419],
-    [21.656, 170.518],
-    [12.778, 170.601],
-    [12.664, 175.939],
+    [24.3, 185.777],
+    [23.357, 185.699],
+    [23.697, 180.419],
+    [21.656, 180.518],
+    [12.778, 180.601],
+    [12.664, 185.939],
   ],
   8.202,
   8.202,
@@ -320,7 +320,7 @@ pairs145(
     [15.915, 11.35],
   ]
     .map(g13)
-    .concat([[3.213, 168.137]]),
+    .concat([[3.213, 178.137]]),
   -3.472,
   -3.472,
 );
@@ -333,7 +333,7 @@ pairs145(
     [15.915, 11.35],
   ]
     .map(g13)
-    .concat([[3.213, 168.137]]),
+    .concat([[3.213, 178.137]]),
   -6.908,
   -6.908,
 );
@@ -352,15 +352,15 @@ pairs145(
 // The old trackside stair footprint is now flat pavement.
 pairs145(
   'Dining former track stair at grade',
-  [[-141.22, -119.62], [-156.843, -119.62]],
+  [[-141.22, -114.84], [-156.843, -114.84]],
   0.115,
   0.115,
 );
 // The upper hall moved in local Y. Keep d145 unchanged for all ground-floor tests.
 const diningUpper = (x, y) => d145([x, y - 9.35]);
 const diningAscent = (y) => [
-  [-137.5, -129.48],
-  [-139.25, -129.48], // Pass the outer rotunda column before spreading across the treads.
+  [-137.5, -119.48],
+  [-139.25, -119.48], // Pass the outer rotunda column before spreading across the treads.
   [-140.22, y],
   [-156.15, y],
   diningUpper(9.322, 13.954),
@@ -371,22 +371,22 @@ const diningAscent = (y) => [
 for (const offset of [0, 0.77, -0.77]) {
   pairs145(
     'Dining westbound stair offset ' + offset,
-    [[-137.5, -124], ...diningAscent(-129.48 + offset)],
+    [[-137.5, -114], ...diningAscent(-119.48 + offset)],
     0.115,
     5.009,
   );
 }
 pairs145(
   'Dining rotunda through forecourt and upstairs door',
-  [neDoor([0, -4.46]), neDoor([0, -7]), [-136, -133], ...diningAscent(-129.48)],
+  [neDoor([0, -4.46]), neDoor([0, -7]), [-136, -123], ...diningAscent(-119.48)],
   0.447,
   5.009,
 );
 pairs145(
   'Bunk sample',
   [
-    [3.658, -65.931],
-    [3.658, -55.123],
+    [3.658, -55.931],
+    [3.658, -45.123],
   ],
   4.41,
   4.407,
@@ -394,11 +394,11 @@ pairs145(
 pairs145(
   'Eastern lane',
   [
-    [89.87, 43.98],
-    [90.39, 50.1],
-    [92.34, 68.1],
-    [94.46, 85.58],
-    [95.7659, 99.3678],
+    [89.87, 53.98],
+    [90.39, 60.1],
+    [92.34, 78.1],
+    [94.46, 95.58],
+    [95.7659, 109.3678],
   ],
   0.112,
   0.112,
@@ -408,10 +408,10 @@ pairs145(
 pairs145(
   'WY doors',
   [
-    [-12.675, 73.116],
-    [-12.675, 91.114],
-    [12.673, 91.114],
-    [12.673, 73.114],
+    [-12.675, 83.116],
+    [-12.675, 101.114],
+    [12.673, 101.114],
+    [12.673, 83.114],
   ],
   0.079,
   0.079,
@@ -420,11 +420,11 @@ for (const sign of [-1, 1]) {
   pairs145(
     'WY rows ' + sign,
     [
-      [sign * 12.68, 74.86],
-      [sign * 12.68, 91.193],
-      [sign * 3.855, 91.193],
-      [sign * 3.855, 81.524],
-      [0, 81.524],
+      [sign * 12.68, 84.86],
+      [sign * 12.68, 101.193],
+      [sign * 3.855, 101.193],
+      [sign * 3.855, 91.524],
+      [0, 91.524],
     ],
     0.085,
     1.181,
@@ -432,10 +432,10 @@ for (const sign of [-1, 1]) {
   pairs145(
     'WY stage ' + sign,
     [
-      [sign * 12.68, 74.86],
-      [sign * 12.68, 91.193],
-      [0, 91.193],
-      [0, 93.119],
+      [sign * 12.68, 84.86],
+      [sign * 12.68, 101.193],
+      [0, 101.193],
+      [0, 103.119],
     ],
     0.085,
     0.584,
@@ -447,27 +447,27 @@ function wyHeight(x, y) {
 }
 for (const sign of [-1, 1]) {
   for (let j = 0; j < 9; j++) {
-    const measured = wyHeight(sign * 3.855, 89.958 - 0.924 * j);
+    const measured = wyHeight(sign * 3.855, 99.958 - 0.924 * j);
     if (Math.abs(measured - (0.185 + 0.1245 * j)) > 0.033)
       throw Error('Wanyou tier direction or elevation ' + [sign, j, measured]);
   }
 }
-if (Math.abs(wyHeight(0, 93.11) - 0.584) > 0.035 || wyHeight(0, 81.41) < 1.12)
+if (Math.abs(wyHeight(0, 103.11) - 0.584) > 0.035 || wyHeight(0, 91.41) < 1.12)
   throw Error('Wanyou stage must be on the north side');
 for (let a of [-1, 1])
   pairs145(
     'Study wing ' + a,
     [
-      [a * 22.634, 76.748],
-      [a * 22.634, 83.613],
-      [a * 23.2, 84.811],
-      [a * 23.2, 93.327],
+      [a * 22.634, 86.748],
+      [a * 22.634, 93.613],
+      [a * 23.2, 94.811],
+      [a * 23.2, 103.327],
     ],
     0.09,
     0.188,
   );
 function gym145([x, y]) {
-  return [x - 73.16, y - 4.95];
+  return [x - 73.16, y - 2.65];
 }
 pairs145(
   'Gym entry',
@@ -566,8 +566,8 @@ pairs145(
 pairs145(
   'Library floors 2-3',
   [
-    [3.213, 168.137],
-    [1.047, 168.137],
+    [3.213, 178.137],
+    [1.047, 178.137],
   ],
   8.202,
   8.202,
@@ -575,11 +575,11 @@ pairs145(
 pairs145(
   'Library front stairs to hall',
   [
-    [31.852, 166.557],
-    [30.812, 166.577],
-    [28.61, 166.441],
-    [6.515, 167.295],
-    [3.213, 168.137],
+    [31.852, 176.557],
+    [30.812, 176.577],
+    [28.61, 176.441],
+    [6.515, 177.295],
+    [3.213, 178.137],
   ],
   4.244,
   4.244,
@@ -587,12 +587,12 @@ pairs145(
 pairs145(
   'Library ground hall',
   [
-    [1.047, 168.137],
-    [3.213, 168.137],
-    [3.78, 167.965],
-    [6.041, 166.713],
-    [11.32, 166.713],
-    [28.293, 166.741],
+    [1.047, 178.137],
+    [3.213, 178.137],
+    [3.78, 177.965],
+    [6.041, 176.713],
+    [11.32, 176.713],
+    [28.293, 176.741],
   ],
   0.286,
   0.286,
@@ -600,11 +600,11 @@ pairs145(
 pairs145(
   'Wanyou stage behind lectern',
   [
-    [-5.013, 93.006],
-    [-5.013, 93.697],
-    [-6.861, 93.697],
-    [-6.861, 92.735],
-    [-8.607, 92.735],
+    [-5.013, 103.006],
+    [-5.013, 103.697],
+    [-6.861, 103.697],
+    [-6.861, 102.735],
+    [-8.607, 102.735],
   ],
   0.584,
   0.584,
@@ -613,15 +613,15 @@ pairs145(
 // The first few metres of the west gallery are also visible under the gym canopy.
 for (const [tag, x, start] of [
   ['BX', -28.92, -3.1],
-  ['LX', 29.84, 24.98],
+  ['LX', 29.84, 33.65],
 ]) {
   for (const dx of [0, -1, 1, -1.14, 1.14]) {
-    const a = Math.abs(dx) > 1 ? 30.65 : start;
+    const a = Math.abs(dx) > 1 ? 40.65 : start;
     pairs145(
       tag + ' gallery ' + dx,
       [
         [x + dx, a],
-        [x + dx, tag === 'BX' ? 115.09 : 79.32],
+        [x + dx, tag === 'BX' ? 125.09 : 89.32],
       ],
       0.15,
       0.165,
@@ -632,15 +632,15 @@ for (const [tag, x, start] of [
 // Use the same collision data and eye clearance as free walking in the browser.
 for (const dx of [-.84, 0, .84]) {
   pairs145('BX to Gezhi upper gallery ' + dx, [
-    [-28.92 + dx, -3.1], [-28.92 + dx, 114.819], [-27.62 + dx, 116.32],
-    [-27.62 + dx, 126.52], [-27.837 + dx, 128.32], [-27.87 + dx, 130.88],
+    [-28.92 + dx, -3.1], [-28.92 + dx, 124.819], [-27.62 + dx, 126.32],
+    [-27.62 + dx, 136.52], [-27.837 + dx, 138.32], [-27.87 + dx, 140.88],
   ], .15, 3.823);
 }
-pairs145('BX full gallery to Gezhi return', [[-28.92,-3.1],[-28.92,114.82],[-27.62,116.32],[-27.62,126.53],[-27.83,128.32],[-27.87,131.02],[-30.49,130.46],[-33.32,129.819],[-34.84,129.179],[-36.74,128.24],[-37.71,127.18],[-40.03,126.05]], .165, 3.82);
-pairs145('Gezhi side passage', [[-28.92, 98.75], [-28.92, 114.57],
-  [-25.605, 114.957], [-25.29, 115.48], [-25.29, 127.01], [-27.826,127.45], [-27.834,130.87]], 4.195,3.823);
-pairs145('West study doorway', [[-28.92,79.78], [-22.63,79.78], [-22.63,88.28]], .165,.184);
-pairs145('Grove platform', [[-113.66,27],[-113.66,36.15], [-115.56,36.15], [-115.56,34.86]],.102,.486);
+pairs145('BX full gallery to Gezhi return', [[-28.92,-3.1],[-28.92,124.82],[-27.62,126.32],[-27.62,136.53],[-27.83,138.32],[-27.87,141.02],[-30.49,140.46],[-33.32,139.819],[-34.84,139.179],[-36.74,138.24],[-37.71,137.18],[-40.03,136.05]], .165, 3.82);
+pairs145('Gezhi side passage', [[-28.92, 108.75], [-28.92, 124.57],
+  [-25.605, 124.957], [-25.29, 125.48], [-25.29, 137.01], [-27.826,137.45], [-27.834,140.87]], 4.195,3.823);
+pairs145('West study doorway', [[-28.92,89.78], [-22.63,89.78], [-22.63,98.28]], .165,.184);
+pairs145('Grove platform', [[-113.66,33.65],[-113.66,43.13], [-115.56,43.13], [-115.56,41.84]],.102,.486);
 pairs145('South stadium South', [[-223.95, -78.585], [-225.3, -78.585], [-225.3, -77.5], [-225.3, -71.89], [-225.3, -67.42], [-226.16, -67.42], [-232.24, -67.42], [-233.2, -67.42]], 0.105, 5.952);
 pairs145('South stadium North', [[-223.95, 33.915], [-225.3, 33.915], [-225.3, 32.95], [-225.3, 27.34], [-225.3, 22.58], [-226.16, 22.58], [-232.24, 22.58], [-233.2, 22.58]], 0.104, 5.952);
 pairs145('South stadium Center_S', [[-223.79, -39.62], [-225.18, -39.62], [-225.18, -38.71], [-225.18, -33.43], [-225.18, -28.51], [-226.16, -28.51], [-232.24, -28.51], [-233.2, -28.51]], 0.175, 5.952);
@@ -648,26 +648,26 @@ pairs145('South stadium Center_N', [[-223.79, -6.62], [-225.18, -6.62], [-225.18
 pairs145('South stadium Center', [[-225.18, -33.43], [-225.18, -12.96]], 3.072, 3.072);
 pairs145('South stadium rear', [[-232.655, -76.7884], [-232.655, 32.1318]], 5.952, 5.952);
 pairs145('South stadium Upper', [[-233.35, -49.96], [-235.008, -49.96], [-235.008, -48.94], [-235.008, -44.2508], [-235.008, -42.1592], [-235.008, -37.47], [-235.008, -36.545], [-240.35, -36.545]], 5.952, 9.631);
-pairs145('South reading entrance', [[21.49,158.75],[20.78,160.727],[20.366,161.867],[20.08,162.804],[20.08,165.98]], .17,.286);
+pairs145('South reading entrance', [[21.49,168.75],[20.78,170.727],[20.366,171.867],[20.08,172.804],[20.08,175.98]], .17,.286);
 // East stair at the Lexue motto wall. Walk each tread, including the switchbacks.
 for (const d of [-0.35, 0, 0.35]) {
   const a = 85.06 + d,
     b = 82.59 + d;
-  const flights = [[a, 35.461]];
+  const flights = [[a, 45.461]];
   for (let f = 1; f <= 4; f++) {
-    flights.push([a, 40.031], [b, 40.031], [b, 35.461]);
-    if (f < 4) flights.push([a, 35.461]);
+    flights.push([a, 50.031], [b, 50.031], [b, 45.461]);
+    if (f < 4) flights.push([a, 45.461]);
   }
   pairs145('LX glass stair 1–5 ' + d, flights, 0.166, 16.346);
 }
 // Seven risers connect the open third-floor gallery to the Dezheng landing.
 for (const dy of [-0.42, 0, 0.42]) {
-  const y = 38.64 + dy;
+  const y = 48.64 + dy;
   pairs145(
     'LX–Dezheng 3F stair ' + dy,
     [
-      [33.8, 35.92],
-      [31.25, 35.92],
+      [33.8, 45.92],
+      [31.25, 45.92],
       [31.25, y],
       [24.62, y],
     ],
@@ -678,9 +678,9 @@ for (const dy of [-0.42, 0, 0.42]) {
 pairs145(
   'North gallery to Dezheng 3F stair',
   [
-    [29.84, 54.1],
-    [29.84, 38.64],
-    [24.62, 38.64],
+    [29.84, 64.1],
+    [29.84, 48.64],
+    [24.62, 48.64],
   ],
   8.24,
   9.43,
@@ -688,9 +688,9 @@ pairs145(
 pairs145(
   'LX west end to east stair 3F',
   [
-    [33.8, 35.92],
-    [80, 35.92],
-    [82.59, 35.461],
+    [33.8, 45.92],
+    [80, 45.92],
+    [82.59, 45.461],
   ],
   8.246,
   8.246,
@@ -698,31 +698,74 @@ pairs145(
 pairs145(
   'LX west end to east stair 5F',
   [
-    [33.8, 35.92],
-    [80, 35.92],
-    [82.59, 35.461],
+    [33.8, 45.92],
+    [80, 45.92],
+    [82.59, 45.461],
   ],
   16.346,
   16.346,
 );
 // The outer flight is independent of the five-floor glazed stair.
-const facadeStair = [[49.375, 35.92]];
-for (let level = 0; level < 4; level++) {
-  facadeStair.push(
-    [49.375, 33.633],
-    [44.794, 33.633],
-    [44.794, 32.147],
-    [49.375, 32.147],
-    [49.375, 35.92],
-  );
+// West teaching flights, glass returns and a full traversal of each projected gallery.
+for (const [name, dx, dy] of [
+  ['Lexue', 0, 10],
+  ['Hengxue', 2.35, 52.919],
+]) {
+  const facadeStair = [[37.755, 35.92 + dy]],
+    glazed = [[78.16 + dx, 35.92 + dy], [82.59 + dx, 35.461 + dy]];
+  for (const h of [4.196, 8.246, 12.296, 16.346]) {
+    facadeStair.push(
+      [37.755, 33.633 + dy],
+      [33.174, 33.633 + dy],
+      [33.174, 32.147 + dy],
+      [37.755, 32.147 + dy],
+      [37.755, 35.92 + dy],
+    );
+    glazed.push(
+      [85.06 + dx, 35.461 + dy],
+      [85.06 + dx, 40.031 + dy],
+      [82.59 + dx, 40.031 + dy],
+      [82.59 + dx, 35.461 + dy],
+    );
+    pairs145(
+      name + ' outer gallery to glass at ' + h,
+      [
+        [37.755, 35.92 + dy],
+        [40.94, 35.92 + dy],
+        [40.94, 33.04 + dy],
+        [58.25, 33.04 + dy],
+        [58.25, 35.92 + dy],
+        [80 + dx, 35.92 + dy],
+        [82.59 + dx, 35.461 + dy],
+      ],
+      h,
+      h,
+    );
+  }
+  pairs145(name + ' outside stair 1–5', facadeStair, 0.166, 16.346);
+  pairs145(name + ' glazed stair 1–5', glazed, 0.166, 16.346);
 }
-pairs145('Lexue outside stair 1–5', facadeStair, 0.166, 16.346);
+// The old horizontal strip at the second-floor return crossed this stair opening.
+for (const d of [-0.2, 0, 0.2]) {
+  const a = -37.577 - d, b = -32.996 - d;
+  const route = [[-37.577, 45.952]];
+  for (let k = 0; k < 4; k++) {
+    route.push(
+      [a, 43.665 + d],
+      [b, 43.665 + d],
+      [b, 42.179 + d],
+      [a, 42.179 + d],
+      [a, 45.952],
+    );
+  }
+  pairs145('Boxue outside stair 1–5 ' + d, route, 0.166, 16.346);
+}
 pairs145(
   'Lexue from upper gallery through classroom door',
   [
-    [52.12, 35.92],
-    [52.12, 38.5],
-    [52.12, 42.48],
+    [52.12, 45.92],
+    [52.12, 48.5],
+    [52.12, 52.48],
   ],
   4.196,
   4.196,
@@ -730,30 +773,30 @@ pairs145(
 pairs145(
   'Boxue through office door to rear aisle',
   [
-    [-72.03, 35.92],
-    [-72.03, 38.76],
-    [-71.39, 38.76],
-    [-71.39, 42.3],
-    [-75.45, 42.3],
-    [-75.45, 46.58],
+    [-72.03, 45.92],
+    [-72.03, 48.76],
+    [-71.39, 48.76],
+    [-71.39, 52.3],
+    [-75.45, 52.3],
+    [-75.45, 56.58],
   ],
   0.166,
   0.166,
 );
 // Walk the two risers next to the silver pier, then cross the flower bridge
 // and enter the upper arcade at Boxue. The same wall used to close both floors.
-for (const y of [17.516, 17.636, 17.703]) {
+for (const y of [19.816, 19.936, 20.003]) {
   pairs145(
     'Gym–Boxue flower bridge ' + y,
     [
       [-36.41, y],
       [-31.633, y],
       [-28.92, y],
-      [-28.92, 35.886],
-      [-31.36, 35.886],
-      [-31.36, 39.886],
-      [-28.92, 43.036],
-      [-28.92, 79.31],
+      [-28.92, 45.886],
+      [-31.36, 45.886],
+      [-31.36, 49.886],
+      [-28.92, 53.036],
+      [-28.92, 89.31],
     ],
     4.502,
     4.196,
@@ -761,18 +804,18 @@ for (const y of [17.516, 17.636, 17.703]) {
 }
 // Local aerial, 01:52–03:00. Exercise both directions on the newly modelled walks.
 for (const sx of [54.61, 55.1, 55.59]) {
-  pairs145('Aerial pond crossing ' + sx, [[sx, 49.9], [sx, 60.4], [sx, 74.41]], .15, .15);
+  pairs145('Aerial pond crossing ' + sx, [[sx, 59.9], [sx, 70.4], [sx, 84.41]], .15, .15);
 }
-pairs145('Aerial pond east bank', [[54.9, 52.1], [71.11, 52.1], [71.11, 72.45], [54.9, 72.45]], .145, .15);
-pairs145('Aerial pond west bank', [[55.1, 52.1], [42.53, 52.1], [42.53, 72.45], [55.1, 72.45]], .145, .15);
-pairs145('Aerial dorms through covered walk', [[-34.51,-93.41],[-23.11,-93.41],[28.09,-93.54],[55,-93.5],[65.44,-93.52]],.09,.09);
-pairs145('Aerial shop approach', [[6.43,-89.6],[6.43,-94.65]], .12,.12);
-pairs145('Aerial library arc and plaza', [[-44.6,134],[-33,139.3],[-24,143.25],[-14.75,146.1],[-6.115,147.98],[3,149.2],[29,150.1]],.12,.14);
+pairs145('Aerial pond east bank', [[54.9, 62.1], [71.11, 62.1], [71.11, 82.45], [54.9, 82.45]], .145, .15);
+pairs145('Aerial pond west bank', [[55.1, 62.1], [42.53, 62.1], [42.53, 82.45], [55.1, 82.45]], .145, .15);
+pairs145('Aerial dorms through covered walk', [[-34.51,-83.41],[-23.11,-83.41],[28.09,-83.54],[55,-83.5],[65.44,-83.52]],.09,.09);
+pairs145('Aerial shop approach', [[6.43,-79.6],[6.43,-84.65]], .12,.12);
+pairs145('Aerial library arc and plaza', [[-44.6,144],[-33,149.3],[-24,153.25],[-14.75,156.1],[-6.115,157.98],[3,159.2],[29,160.1]],.12,.14);
 // The standalone northeast block and the building with rooftop courts are omitted.
 // Sample both former footprints against the actual walk mesh, including collider heights.
 for (const [tag,x,y,a,dx,dy] of [
-  ['annex',81.38,154.84,-.15,6,12],
-  ['courts',58.11,191.67,.51,13,15],
+  ['annex',81.38,164.84,-.15,6,12],
+  ['courts',58.11,201.67,.51,13,15],
 ]) {
   const xy = (u,v) => [x + u*Math.cos(a) - v*Math.sin(a), y + u*Math.sin(a) + v*Math.cos(a)];
   pairs145('Northeast ' + tag + ' E-W',[xy(-dx,0),xy(dx,0)],.08,.08);
@@ -783,7 +826,7 @@ for (const [tag,x,y,a,dx,dy] of [
     if (!Number.isFinite(h) || h < -.2 || h > .35) throw Error('Northeast ground '+[tag,X,Y,h]);
   }
 }
-for (const [x,y] of [[49,60.2],[62,60.2],[68,58.8]]) {
+for (const [x,y] of [[49,70.2],[62,70.2],[68,68.8]]) {
   if (!w.blocked(x,y,.165)) throw new Error('Pond water must not be walkable');
 }
 // The combined model includes the gate wall, hedges, benches and trees.
@@ -805,6 +848,75 @@ for (const way of JSON.parse(load('../reference.json')).paths) {
   if (outsideRoutes.delete(way.key)) pairs145('Teaching area ' + way.key, way.p, 0.165, 0.165);
 }
 if (outsideRoutes.size) throw Error('Missing routes ' + [...outsideRoutes].join(', '));
+// Real west-side dormitory entrance. The elevated walk stays open above the steps.
+for (const y of [-62.29, -63.84, -65.27]) {
+  pairs145('Erya entrance ' + y, [[-34.3, y], [-31.5, y], [-28.65, y]], 0.093, 0.501);
+  // The facade is slightly oblique. Sample the middle of each tread, clear of its nosing.
+  for (const [x, z] of [[-31.30, 0.081], [-31.07, 0.231], [-30.8, 0.358], [-30.49, 0.501]]) {
+    if (Math.abs(w.floor(x, y, 0.59) - z) > 0.025) throw Error('Erya step ' + [x, y, z]);
+  }
+}
+pairs145('Erya upper bridge', [
+  [-29.34, -45.31], [-28.53, -46.76], [-28.65, -61.72], [-28.93, -105.21],
+], 4.41, 4.41);
+pairs145('Erya east road edge', [[-31.69, -47.4], [-31.69, -61.17], [-31.79, -76.4]], 0.093, 0.093);
+pairs145('Erya west lane', [[-34.17, -49.7], [-34.18, -66.62], [-34.65, -104.53]], 0.093, 0.093);
+for (const d of [-1.95, 0, 1.95]) {
+  // The two folded barriers in photo 140 leave the middle open.
+  pairs145('Erya approach ' + d, [[-31.2, -35 + d], [-25.87, -35 + d], [-23.56, -35.42],
+    [-21.44, -35.42], [-18.89, -35 + d], [-4.82, -35 + d], [68.62, -34.92 + d]], 0.099, 0.099);
+}
+pairs145('Jingye front road', [[-118.94, -104.53], [-69.37, -104.48], [-34.65, -104.53]], 0.093, 0.093);
+pairs145('Erya upper junction', [[-29.33,-44.53],[-29.33,-58.10],[-25.45,-58.10]], 4.41,4.41);
+pairs145('Xinjin west junction', [[-29.33,-111.65],[-23.40,-111.65]], 4.41,4.41);
+pairs145('Jingye upper junction', [[-29.33,-115.57],[-38.65,-115.57],[-38.65,-108.78],[-113.42,-108.78]], 4.41,4.41);
+pairs145('South ring to Erya', [[-36.4,-26.87],[-28.96,-26.87],[-29.33,-44.53],[-29.33,-108.7]],4.5015,4.41);
+// Test the complete asphalt strip, including the former bend below the clock tower.
+// Sweep its two sides separately so an unobstructed centreline alone cannot pass.
+{
+  const ref = JSON.parse(load('../reference.json'));
+  const line = (key) => ref.paths.find((way) => way.key === key).p;
+  const road = line('yardN');
+  const [x0, y] = road[0], [x1] = road.at(-1);
+  if (x1 - x0 < 190 || road.some(([x, v], i) => Math.abs(v - y) > 0.005 || (i && x <= road[i - 1][0])))
+    throw Error('Teaching road alignment');
+  for (const key of ['yardE', 'ne', 'bxhall', 'lxhall', 'gymfront', 'westgarden2', 'wanyouentry', 'lexue-gallery']) {
+    const [x, v] = line(key)[0];
+    if (x < x0 || x > x1 || Math.abs(v - y) > 0.005) throw Error('Disconnected junction ' + key);
+  }
+  for (const d of [-2.4, -1.2, 0, 1.2, 2.4]) {
+    pairs145('Teaching road offset ' + d, [[-116.1, y + d], [78.43, y + d]], 0.102, 0.102);
+    for (let x = -116.1; x < 78.45; x += 0.2) {
+      const f = w.floor(x, y + d, 0.5);
+      // Only the two studded rubber speed humps rise to 0.180 m.
+      const studded = Math.abs(x + 56.98) < 0.17 || Math.abs(x + 7.38) < 0.17;
+      if (f < 0.097 || f > (studded ? 0.181 : 0.17)) throw Error('Teaching road height ' + [x, y + d, f]);
+    }
+  }
+  pairs145('Gate to east lane', [[78.71, y], [84.3, 36.8], [89.06, 40.42], [89.6, 51.2]], 0.102, 0.135);
+  pairs145('Road to Dezheng lobby', [[0, y], [0, 42.5]], 0.102, 1.003);
+  for (const x of [-2.5, 0, 2.5]) {
+    for (let i = 0; i < 8; i++) {
+      const h = w.floor(x, 37.78 + (i + 0.5) * 0.274, 1.25);
+      if (Math.abs(h - (0.221 + ((i + 1) * 0.782) / 8)) > 0.008)
+        throw Error('Dezheng stair tread ' + [x, i + 1, h]);
+    }
+  }
+  for (const x of [-56.98, -7.38]) {
+    const h = w.floor(x, y + 1.2, 0.5);
+    if (h < 0.169 || h > 0.181) throw Error('Misplaced speed hump ' + [x, y, h]);
+  }
+}
+// The linked ground mesh must still reach the north wall after moving the teaching block.
+for (const [x, y] of [[60, 252], [66, 254], [44, 248], [100.162, 219.68], [-77.367, 131.998], [21.823, 237.316], [113, 217]]) {
+  if (!inCampus(x, y) || w.floor(x, y, 0.55) < -0.01) throw Error('Missing north ground ' + [x, y]);
+}
+
+for (const zone of JSON.parse(load('zones.json'))) {
+  for (const n of [zone.spot, ...zone.spots]) {
+    if (!Number.isInteger(n) || !locations[n - 1]) throw Error('Invalid zone destination ' + [zone.id, n]);
+  }
+}
 for (let k = 0; k < locations.length; k++) {
   const v = new Visitor(w);
   v.go(k);

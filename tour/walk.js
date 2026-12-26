@@ -27,18 +27,21 @@ const campusBounds = db.bound || [
   [80.35, 27.62],
   [90.63, 27.62],
   [92.06, 36.2],
-  [95.28, 55.49],
-  [101.96, 98.32],
-  [107.55, 139.78],
-  [113.46, 185.6],
-  [116.4, 207.4],
-  [88.97, 211.96],
-  [65.8, 249.16],
-  [37.6, 237.57],
-  [9.34, 220.94],
-  [-46.45, 185.85],
-  [-50.93, 162.09],
-  [-88.65, 138.64],
+  [92.06, 46.2],
+  [95.28, 65.49],
+  [101.96, 108.32],
+  [107.55, 149.78],
+  [113.46, 195.6],
+  [116.4, 217.4],
+  [88.97, 221.96],
+  [65.8, 259.16],
+  [37.6, 247.57],
+  [9.34, 230.94],
+  [-20.41, 216.54],
+  [-48.24, 198.81],
+  [-57.13, 188.22],
+  [-50.93, 172.09],
+  [-88.65, 143.64],
   [-108.35, 170.38],
   [-137.91, 152.4],
   [-145.22, 139.33],
@@ -134,23 +137,37 @@ function sliceCrosses(x, y, z, r, ax, ay, az, bx, by, bz, cx, cy, cz) {
   return (u + dx * q - x) ** 2 + (v + dy * q - y) ** 2 < r * r;
 }
 function inCarPark(x, y) {
-  if (y < 151.7 || y > 196.7 || x < -21.4 || x > 41.1) return false;
+  if (y < 161.7 || y > 206.7 || x < -21.4 || x > 41.1) return false;
   let a = x + 10.682,
-    b = y - 153.36,
+    b = y - 163.36,
     u = a * 0.977189 + b * 0.21237,
     v = b * 0.977189 - a * 0.21237;
   return u > -3.79 && u < 52.43 && v > -0.165 && v < 31.27;
 }
 // The outer gallery crosses the ground-floor passage. Retain altitude on every stair.
-const lexueLevel = ([x, y, z]) =>
-  z > -0.02 &&
-  z < 19.813 &&
-  ((x > 81.375 && x < 86.496 && y > 34.132 && y < 40.829) ||
-    (x > 44.15 && x < 50.21 && y > 31.36 && y < 34.49 && z > 0.59) ||
-    (x > 30.377 && x < 86.496 && y > 33.72 && y < 49.31 && z > 0.617));
+// West teaching flights open onto two parallel upper galleries at the same X.
+const teachingWing = ([x, y, z]) => {
+  if (z <= -0.02 || z >= 19.813) return '';
+  for (const [name, dx, dy] of [
+    ['lexue', 0, 10],
+    ['hengxue', 2.35, 52.919],
+  ]) {
+    const u = x - dx,
+      v = y - dy;
+    if (
+      (u > 81.375 && u < 86.496 && v > 34.132 && v < 40.829) ||
+      (x > 32.53 && x < 38.59 && v > 31.36 && v < 34.49 && z > 0.59) ||
+      (x >= 38.59 && x < 60.975 && v > 31.55 && v < 34.49 && z > 3.5) ||
+      (x > 30.377 && u < 86.496 && v > 33.72 && v < 49.31 && z > 0.617)
+    )
+      return name;
+  }
+  return '';
+};
+const lexueLevel = (p) => !!teachingWing(p);
 // Ground floor under the terrace at Wanyou.
 const inAuditorium = ([x, y, z]) =>
-  Math.abs(x) < 11.54 && y > 80.31 && y < 95.025 && z > -0.02 && z < 1.64;
+  Math.abs(x) < 11.54 && y > 90.31 && y < 105.025 && z > -0.02 && z < 1.64;
 class WalkSpace {
   constructor(buffer, index, mask) {
     let vs = new Float32Array(buffer),
@@ -279,7 +296,7 @@ class WalkSpace {
       t = this.faces;
     let best = -999;
     // Continuous tread support between the last curved step and the upper gallery.
-    if (Math.abs(x) < 5.25 && y > 77.19 && y < 78.15 && limit >= 4.164) best = 4.164;
+    if (Math.abs(x) < 5.25 && y > 87.19 && y < 88.15 && limit >= 4.164) best = 4.164;
     for (let k = 0; k < b.length; k++) {
       let i = b[k];
       if (
@@ -321,8 +338,8 @@ class WalkSpace {
       }
       // Pond banks flank the narrow through-path. Check the two shores separately
       // so the bridge remains walkable, including the approach from Lexue.
-      if (x > 43.90 && x < 69.35 && y > 55.82 && y < 65.0) {
-        if (x > 56.48 || (x < 53.72 && (x - 43.90) * 2.48 + (y - 58.30) * 2.60 >= 0)) return true;
+      if (x > 43.90 && x < 69.35 && y > 65.82 && y < 75.0) {
+        if (x > 56.48 || (x < 53.72 && (x - 43.90) * 2.48 + (y - 68.30) * 2.60 >= 0)) return true;
       }
       if (db.lake && x > -132 && x < -107 && y > 90 && y < 118 && onLakeBoundary(x, y, db.lake.edge)) {
         if (!onLakeBoundary(x, y, db.lake.bridge) && !onLakeBoundary(x, y, db.lake.board)) return true;

@@ -18,11 +18,11 @@ for (let i = 0; i < tot; i++) {
     y = minY + ((i / mx) | 0) * unitCell;
   if (!allowedGround(x, y)) continue;
   let top = 0.53;
-  if (y > 68 && y < 104 && Math.abs(x) < 10.8) {
-    let d = Math.hypot(x, y - 101.98);
+  if (y > 78 && y < 114 && Math.abs(x) < 10.8) {
+    let d = Math.hypot(x, y - 111.98);
     if (d < 33.44) top = Math.min(4.56, 0.55 + Math.max(0, 32.99 - d) * 0.497);
   }
-  if (y > 27.45 && y < 45.9 && Math.abs(x) < 15.97) top = 1.083;
+  if (y > 36.53 && y < 55.9 && Math.abs(x) < 15.97) top = 1.083;
   let z = w.floor(x, y, top);
   if (z < -0.012 || w.blocked(x, y, z, 0.322)) continue;
   grid[i] = Math.round(100 * z);

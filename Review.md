@@ -204,6 +204,36 @@
 | [194](https://cccyyylll888.github.io/gdsy-campus/#review=194) | 01、03、12、15 · 分区 | 玻璃楼梯 · 从空地看转角 |
 | [195](https://cccyyylll888.github.io/gdsy-campus/#review=195) | 01、03、12、15 · 分区 | 乐学楼东侧 · 沿校道往图书馆 |
 | [196](https://cccyyylll888.github.io/gdsy-campus/#review=196) | 01、03、12、15 · 分区 | 乐学楼东侧 · 回望校门 |
+| [197](https://cccyyylll888.github.io/gdsy-campus/#review=197) | 12、03、04、07、15 · 分区 | 乐学楼前 · 沿直校道看德政楼和博学楼 |
+| [198](https://cccyyylll888.github.io/gdsy-campus/#review=198) | 04、12、03、07 · 分区 | 德政楼 · 校徽塔、门廊与主路 |
+| [199](https://cccyyylll888.github.io/gdsy-campus/#review=199) | 03、12 · 分区 | 乐学楼西端 · 外梯与逐层挑廊 |
+| [200](https://cccyyylll888.github.io/gdsy-campus/#review=200) | 03、12 · 分区 | 恒学楼东端 · 玻璃梯与窄窗 |
+| [201](https://cccyyylll888.github.io/gdsy-campus/#review=201) | 05、02 · 分区 | 崇实楼 · 内弧窗带与连廊 |
+| [202](https://cccyyylll888.github.io/gdsy-campus/#review=202) | 05、06 · 分区 | 崇实楼东端 · 弧廊与天象馆 |
+| [203](https://cccyyylll888.github.io/gdsy-campus/#review=203) | 08 · 分区 | 田径场 · 西直道、跳远区与足球场 |
+| [204](https://cccyyylll888.github.io/gdsy-campus/#review=204) | 08 · 分区 | 篮球场 · 透光篮板与场间通道 |
+| [205](https://cccyyylll888.github.io/gdsy-campus/#review=205) | 09、12 · 分区 | 尔雅楼西侧 · 连廊下看大门 |
+| [206](https://cccyyylll888.github.io/gdsy-campus/#review=206) | 09 · 分区 | 尔雅楼西门 · 三级台阶与入口 |
+| [207](https://cccyyylll888.github.io/gdsy-campus/#review=207) | 07、12、03、04 · 分区 | 一体至博学楼 · 花廊下的直校道 |
+| [208](https://cccyyylll888.github.io/gdsy-campus/#review=208) | 12、03、04、05、06、08 · 分区 | 教学区与运动场 · 全校相对位置 |
+| [209](https://cccyyylll888.github.io/gdsy-campus/#review=209) | 08 · 分区 | 足球场南端 · 球门和球网 |
+| [210](https://cccyyylll888.github.io/gdsy-campus/#review=210) | 08 · 分区 | 篮球场近看 · 篮圈与篮板支架 |
+| [211](https://cccyyylll888.github.io/gdsy-campus/#review=211) | 03、07、12 · 分区 | 博学楼 · 临路外梯和玻璃窗带 |
+| [212](https://cccyyylll888.github.io/gdsy-campus/#review=212) | 03、02 · 分区 | 恒学楼西端 · 外梯与楼层入口 |
+| [213](https://cccyyylll888.github.io/gdsy-campus/#review=213) | 04、02、03、05 · 分区 | 德政楼至万有楼 · 挑檐与两座透光顶 |
+| [214](https://cccyyylll888.github.io/gdsy-campus/#review=214) | 04、02、03 · 分区 | 校徽塔东侧 · 钟面和竖向格栅 |
+| [215](https://cccyyylll888.github.io/gdsy-campus/#review=215) | 12、05、11 · 分区 | 敬师亭北岸 · 网球场与弧楼岔口 |
+| [216](https://cccyyylll888.github.io/gdsy-campus/#review=216) | 12、03、04、07 · 分区 | 花廊东侧 · 沿教学楼前校道望校门 |
+| [217](https://cccyyylll888.github.io/gdsy-campus/#review=217) | 07、09、12 · 分区 | 一体南圆廊 · 横桥与宿舍直廊 |
+| [218](https://cccyyylll888.github.io/gdsy-campus/#review=218) | 12、09、07、15 · 分区 | 尔雅楼前 · 从宣传栏旁往篮球场 |
+| [219](https://cccyyylll888.github.io/gdsy-campus/#review=219) | 07、09 · 分区 | 一体南圆廊 · 沿二层连廊望尔雅楼 |
+| [220](https://cccyyylll888.github.io/gdsy-campus/#review=220) | 09、12、08 · 分区 | 敬业楼与新进楼 · 二层连廊的错位转角 |
+| [221](https://cccyyylll888.github.io/gdsy-campus/#review=221) | 09、12、08 · 分区 | 操场南弯 · 饭堂圆厅、外梯和连廊 |
+| [222](https://cccyyylll888.github.io/gdsy-campus/#review=222) | 09、12 · 分区 | 饭堂圆厅东侧 · 沿校道穿过连廊 |
+| [223](https://cccyyylll888.github.io/gdsy-campus/#review=223) | 07、08、03 · 分区 | 篮球场一侧 · 一体弧顶和三道天窗 |
+| [224](https://cccyyylll888.github.io/gdsy-campus/#review=224) | 07、08、09、12、03 · 分区 | 操场、饭堂、宿舍与教学区的相对位置 |
+
+本版打开时位于第 197 帧。沿教学楼前直路可在 197 和 216 之间对看，用 208 核对整片教学区与操场的间距。205、206 对照尔雅楼西门，217 至 220 依次查看一体南侧、宣传栏、二层走廊和敬业楼转角。224 俯看生活区与运动区。新增机位用于检查模型，原始影像留在本机。
 
 教学区可先在第 124 帧看博学楼、德政楼和乐学楼的临路正面，再切到第 12 帧看柏油校道。第 47 帧从一体银柱下看向北，第 119、120 帧进入两条首层直廊。第 82、126 帧看校训墙和玻璃转角，第 121 至 123 帧看楼梯内部。用地图定位「乐学楼东侧玻璃楼梯」后，可以从首层一直走到五楼。
 

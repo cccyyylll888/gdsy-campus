@@ -18,7 +18,7 @@ for (let way of ref.paths) {
       let t = k / total,
         X = x + t * a,
         Y = y + t * b,
-        z = w.floor(X, Y, Y > 27.45 && Y < 45.9 && Math.abs(X) < 15.97 ? 1.083 : 0.555);
+        z = w.floor(X, Y, Y > 36.53 && Y < 55.9 && Math.abs(X) < 15.97 ? 1.083 : 0.555);
       let code = !allowedGround(X, Y)
         ? 'fence'
         : z < -0.26 && !(way.key === 'portal' && inCarPark(X, Y))
@@ -50,3 +50,4 @@ for (let way of ref.paths) {
     );
 }
 fs.writeFileSync('../.build/obstacles.json', JSON.stringify({ output, data }));
+if (data.length) throw new Error('Road obstructions recorded in .build/obstacles.json');
