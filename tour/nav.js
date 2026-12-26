@@ -266,26 +266,26 @@ const locations = [
   {
     name: '博学楼首层',
     label: '博学楼',
-    p: [-57.7, 41.59, 0.5],
+    p: [-55.61, 39.66, 0.5],
     at: [-53.02, 48.326, 2.26],
     pin: [-55.61, 52.346],
-    hint: '穿过门廊看架空柱列，往东可到临路外梯',
+    hint: '上两级台阶进入门廊，往东可到外梯，往西可到玻璃梯',
   },
   {
     name: '乐学楼首层',
     label: '乐学楼下',
-    p: [54.02, 42.461, 0.57],
-    at: [53.1, 52.551, 2.137],
+    p: [55.1, 39.01, 0.57],
+    at: [54.87, 49.21, 2.137],
     pin: [53.41, 46.05],
-    hint: '从临校道一侧穿到内庭',
+    hint: '从校道上三级台阶，穿过两侧房间之间的门厅到内庭',
   },
   {
     name: '恒学楼首层',
     label: '恒学楼',
-    p: [57.55, 87.63, 0.52],
+    p: [57.55, 82.31, 0.52],
     at: [58.89, 97.7, 2.284],
     pin: [57.8, 95.47],
-    hint: '首层架空通道，西端是外梯，东端是玻璃梯',
+    hint: '池塘一侧上三级台阶，往西是外梯，往东是玻璃梯',
   },
   {
     name: '德政楼门厅',
@@ -526,6 +526,19 @@ const positionTitle = ([x, y, z]) => {
   // The glass corners overlap the wider road and courtyard labels below.
   const stair = teachingStair([x, y, z]);
   if (stair) return stair.join(' · ');
+  // The entrances and the drink stations partially overlap the pond's map bounds.
+  if (z >= 0 && z < 3.6) {
+    if (x > 38.7 && x < 60.7 && y > 40.52 && y < 45.14) return '乐学楼 · 首层入口';
+    if (x > 38.7 && x < 60.7 && y > 83.44 && y < 88.06) return '恒学楼 · 首层入口';
+    if (x > -60.25 && x < -39.53 && y > 41.66 && y < 45.14) return '博学楼 · 首层入口';
+  }
+  if (z >= 4.1 && z < 20.2) {
+    const floor = 2 + Math.floor((z - 4.1) / 4.05);
+    if (x > 57.89 && x < 60.8 && y > 41.9 && y < 44.43) return '乐学楼 · ' + floor + '楼饮水处';
+    if (x > 57.89 && x < 60.8 && y > 84.82 && y < 87.35) return '恒学楼 · ' + floor + '楼饮水处';
+    if (x > -60.25 && x < -57.34 && y > 41.89 && y < 44.43) return '博学楼 · ' + floor + '楼饮水处';
+  }
+
   if (
     x > 78 && x < 92.06 && y > 27.62 && y < 46.2 && z < 4 &&
     (y < 44.1 || x > 86.55) &&

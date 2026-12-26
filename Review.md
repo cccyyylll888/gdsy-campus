@@ -238,8 +238,20 @@
 | [228](https://cccyyylll888.github.io/gdsy-campus/#review=228) | 03 · 教学楼 | 乐学楼 · 二楼廊道 |
 | [229](https://cccyyylll888.github.io/gdsy-campus/#review=229) | 03 · 教学楼 | 恒学楼 · 三楼廊道 |
 | [230](https://cccyyylll888.github.io/gdsy-campus/#review=230) | 03 · 教学楼 | 博学楼 · 二楼廊道 |
+| [231](https://cccyyylll888.github.io/gdsy-campus/#review=231) | 03 · 教学楼 | 乐学楼 · 三级台阶与双跨入口 |
+| [232](https://cccyyylll888.github.io/gdsy-campus/#review=232) | 03 · 教学楼 | 恒学楼 · 三级台阶与东侧窗墙 |
+| [233](https://cccyyylll888.github.io/gdsy-campus/#review=233) | 03 · 教学楼 | 博学楼 · 两级台阶与办公室窗墙 |
+| [234](https://cccyyylll888.github.io/gdsy-campus/#review=234) | 03 · 教学楼 | 恒学楼 · 三楼外廊饮水点 |
+| [235](https://cccyyylll888.github.io/gdsy-campus/#review=235) | 03 · 教学楼 | 博学楼 · 四楼外廊饮水点 |
+| [236](https://cccyyylll888.github.io/gdsy-campus/#review=236) | 03 · 教学楼 | 乐学楼 · 西侧折返梯起步 |
+| [237](https://cccyyylll888.github.io/gdsy-campus/#review=237) | 03 · 教学楼 | 恒学楼 · 西侧折返梯起步 |
+| [238](https://cccyyylll888.github.io/gdsy-campus/#review=238) | 03 · 教学楼 | 博学楼 · 东侧折返梯起步 |
+| [239](https://cccyyylll888.github.io/gdsy-campus/#review=239) | 03 · 教学楼 | 乐学楼 · 玻璃梯踏步与扶手 |
+| [240](https://cccyyylll888.github.io/gdsy-campus/#review=240) | 03 · 教学楼 | 恒学楼 · 东端玻璃梯 |
 
-本版从第 225 帧的乐学楼架空层开始。用 225、226 和 34 分别检查乐学、恒学和博学的首层通道，228 至 230 按同一顺序看楼上走廊。第 227 帧站在博学楼西端玻璃梯二层平台，另一端的外梯见第 211 帧。
+本版从第 231 帧的乐学楼入口开始。第 231 至 233 帧依次面向乐学、恒学和博学的台阶，可从门前进入内庭。用 225、226 和 34 分别检查乐学、恒学和博学的首层通道，228 至 230 按同一顺序看楼上走廊。第 227 帧站在博学楼西端玻璃梯二层平台，另一端的外梯见第 211 帧。
+
+第 236 至 238 帧看三座外梯的第一跑。第 239、240 帧看乐学、恒学的玻璃梯。第 141、234、235 帧分别从乐学二楼、恒学三楼和博学四楼看外栏杆旁的饮水机和水槽。
 
 沿教学楼前直路可在 197 和 216 之间对看，用 208 核对整片教学区与操场的间距。205、206 对照尔雅楼西门，217 至 220 依次查看一体南侧、宣传栏、二层走廊和敬业楼转角。224 俯看生活区与运动区。新增机位用于检查模型，原始影像留在本机。
 

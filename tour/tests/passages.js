@@ -61,30 +61,70 @@ for (const [wing, building, glass, exterior] of [
   if (stairs.size !== 2 || !stairs.has(glass) || !stairs.has(exterior))
     throw Error('Expected both end stairs in ' + wing);
 }
-// Only the two end stairs change storeys. Walk through each former internal stair
-// at grade and check that every opening in the four upper slabs has been closed.
-for (const [name, center, front, bay] of [
-  ['Lexue', 47.635, 47.151, 6.01],
-  ['Hengxue', 63.409, 90.07, 50.48 / 9],
-  ['Boxue', -49.599, 47.171, 54.1 / 9],
+// Check both entrance bays from the paved apron, across the raised hall, to the
+// courtyard. Sample each tread separately so a single ramp cannot pass the test.
+for (const [name, building, xs, y0, pitch, heights, back, wallX, corner, sign] of [
+  ['Lexue', '乐学楼', [47.54, 55.08], 40.84, 0.33, [0.138, 0.256, 0.374, 0.492], 57.83, 63.41, [60.795, 41.918], -1],
+  ['Hengxue', '恒学楼', [46.76, 57.77], 83.759, 0.33, [0.145, 0.263, 0.381, 0.499], 100.892, 63.41, [60.795, 84.837], -1],
+  ['Boxue', '博学楼', [-55.35, -43.24], 42, 0.4, [0.138, 0.258, 0.378], 57.55, -65.47, [-60.24, 41.904], 1],
 ]) {
-  for (const offset of [-1.55, 0, 1.55]) {
-    const x = center + offset;
-    pairs145(name + ' open ground floor ' + offset, [
-      [x, front - 1.22],
-      [x, front + 4.25],
-      [x, front + 9.18],
-    ], 0.166, 0.166);
+  for (const axis of xs) {
+    for (const dx of [-0.69, 0, 0.69]) {
+      const x = axis + dx;
+      for (let j = 0; j < heights.length; j++) {
+        const y = y0 + pitch * (j - 0.5);
+        const z = w.floor(x, y, 1);
+        if (Math.abs(z - heights[j]) > 0.01 || w.blocked(x, y, z))
+          throw Error(name + ' entrance tread ' + [j, x, y, z]);
+      }
+      const title = positionTitle([x, y0 + 0.16, 1.9]);
+      if (title !== building + ' · 首层入口') throw Error('Wrong entrance label ' + title);
+      pairs145(name + ' entrance ' + x, [[x, y0 - 0.24], [x, back + 0.2]], heights[0], 0.166);
+    }
   }
+  const [cx, cy] = corner;
+  if (!w.blocked(wallX, cy, 0.16) || !w.blocked(wallX, cy + 5.93, 0.16))
+    throw Error(name + ' missing side room or window');
+  const hall = heights[heights.length - 1];
+  pairs145(name + ' hall to both end stairs', [
+    [sign === 1 ? -80.3 : 37.755, cy + 4], [xs[0], cy + 4], [xs[1], cy + 4],
+    [sign === 1 ? -37.577 : 78.16, cy + 4],
+  ], 0.166, 0.166);
+  if (Math.abs(w.floor(xs[0], cy + 4, 0.72) - hall) > 0.01)
+    throw Error(name + ' disconnected entrance hall');
+  for (const [i, z] of [4.196, 8.246, 12.296, 16.346].entries()) {
+    // Cabinet against the short return, sink on the long rail. Approach from the
+    // through gallery, stand at the taps and walk across to the sink.
+    const at = (u, v) => [cx + sign * u, cy + v];
+    if (!w.blocked(...at(0.32, 1.44), z) || !w.blocked(...at(1.5, 0.36), z))
+      throw Error(name + ' missing dispenser or basin at ' + z);
+    const stand = at(1.15, 1.47);
+    if (teachingWing([...stand, z]) !== name.toLowerCase())
+      throw Error(name + ' wrong gallery at ' + z);
+    if (positionTitle([...stand, z + 1.64]) !== building + ' · ' + (i + 2) + '楼饮水处')
+      throw Error(name + ' wrong drinking station at ' + z);
+    pairs145(name + ' water corner ' + z, [at(3.26, 4), at(3.26, 1.47), stand, at(1.8, 1.11)], z, z);
+  }
+}
+
+// All twelve former upper stair voids stay sealed. At ground level Hengxue's
+// former bay is now in a side room, so probe the adjacent full-depth opening.
+for (const [name, center, front, bay, groundX, hall] of [
+  ['Lexue', 47.635, 47.151, 6.01, 47.635, 0.492],
+  ['Hengxue', 63.409, 90.07, 50.48 / 9, 57.77, 0.499],
+  ['Boxue', -49.599, 47.171, 54.1 / 9, -49.599, 0.378],
+]) {
+
   const left = center - bay / 2 + 1.458, right = center + bay / 2 - 0.041;
   for (let i = 0; i < 9; i++) {
     // Keep the sample clear of the brick column at the right jamb.
     const x = left + 0.16 + (right - left - 0.76) * i / 8;
     for (let j = 0; j < 8; j++) {
       const y = front + 0.36 + j * 0.42;
-      const ground = w.floor(x, y, 3.1);
-      if (Math.abs(ground - 0.166) > 0.015 || w.blocked(x, y, ground, 0.12))
-        throw Error(name + ' blocked pilotis at ' + [x, y, ground]);
+      const u = x - center + groundX;
+      const ground = w.floor(u, y, 3.1);
+      if (Math.abs(ground - hall) > 0.015 || w.blocked(u, y, ground, 0.12))
+        throw Error(name + ' blocked hall at ' + [u, y, ground]);
       for (const z of [4.196, 8.246, 12.296, 16.346]) {
         const actual = w.floor(x, y, z + 0.1);
         if (Math.abs(actual - z) > 0.01)
@@ -566,6 +606,7 @@ for (let name of [
   let pts = S.paths.find((k) => k.key === name).p;
   let a = name === 'pavilion' ? 0.43 : 0.12,
     b = name === 'pavilion' ? 0.42 : 0.14;
+  if (name === 'hxhall') a = 0.499; // This path begins on the uppermost entrance tread.
   if (name === 'courtwood') {
     a = 0.236;
     b = 0.125;
@@ -860,7 +901,7 @@ for (const y of [19.816, 19.936, 20.003]) {
 }
 // Local aerial, 01:52–03:00. Exercise both directions on the newly modelled walks.
 for (const sx of [54.61, 55.1, 55.59]) {
-  pairs145('Aerial pond crossing ' + sx, [[sx, 59.9], [sx, 70.4], [sx, 84.41]], .15, .15);
+  pairs145('Aerial pond crossing ' + sx, [[sx, 59.9], [sx, 70.4], [sx, 84.22], [sx, 85.54]], 0.15, 0.499);
 }
 pairs145('Aerial pond east bank', [[54.9, 62.1], [71.11, 62.1], [71.11, 82.45], [54.9, 82.45]], .145, .15);
 pairs145('Aerial pond west bank', [[55.1, 62.1], [42.53, 62.1], [42.53, 82.45], [55.1, 82.45]], .145, .15);
