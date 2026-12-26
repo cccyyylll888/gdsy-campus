@@ -29,7 +29,8 @@ void main(){
         P+=vec3(.93,.38,.25)*waving*uv.y*min(1.,spin.z*.2);
     }
     if(T.w==7.0 && clockT>0.){
-        float t=tex.x;
+        // Tiled water UVs still need bounded vertex motion.
+        float t=clamp(tex.x,0.,1.);
         float noise=sin(13.94*clockT+tex.y*8.74-t*6.07);
         float fall=sin(30.57*clockT-17.86*t+tex.y*15.49);
         P.z+=t*(1.-t)*(.067*noise+.016*fall);
