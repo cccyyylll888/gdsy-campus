@@ -31,7 +31,7 @@ function roadSwitch(to) {
           ? '步行到尔雅楼前，直达可进样板间'
           : '步行到楼前校道'
       : via && (j === 6 || j === 56)
-        ? '经校训墙旁的玻璃楼梯到' + (j === 6 ? '三楼' : '五楼')
+        ? (j === 6 ? '三楼' : '五楼') + ' · 西侧外梯和东侧玻璃梯均可到达'
         : via && j === 40
           ? '从圆厅右侧向西上外梯，左转进二楼圆桌区'
           : m.hint;
@@ -46,6 +46,18 @@ function canFollow() {
   if (!visitor || visitor.mode !== 'walk') return false;
   const [x, y, z] = visitor.feet;
   return paths.reachable(visitor.feet);
+}
+// Only name a stair after routing, and only when the path changes level there.
+function arrivalStair(path) {
+  const wing = teachingWing(path.at(-1));
+  if (!wing) return '';
+  for (let i = path.length - 1; i > 0; i--) {
+    if (Math.abs(path[i][2] - path[i - 1][2]) < 0.1) continue;
+    if (teachingWing(path[i]) !== wing) continue;
+    const stair = teachingStair(path[i]);
+    if (stair) return stair.join('');
+  }
+  return '';
 }
 function beginWalk(goal, name, face = null) {
   if (!canFollow()) {
@@ -68,6 +80,8 @@ function beginWalk(goal, name, face = null) {
   $('guide').classList.add('fade');
   $('touchHint').classList.add('fade');
   $('toast').classList.remove('show');
+  const stair = arrivalStair(path);
+  if (stair) toast('途经' + stair);
   changedView();
 }
 function chooseLocation(i) {

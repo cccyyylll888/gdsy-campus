@@ -41,7 +41,7 @@
 | [31](https://cccyyylll888.github.io/gdsy-campus/#review=31) | 导览图 130 | 二体南端圆楼 |
 | [32](https://cccyyylll888.github.io/gdsy-campus/#review=32) | 航拍照片 | 西南弯外的飞机展品 |
 | [33](https://cccyyylll888.github.io/gdsy-campus/#review=33) | 03 · 教学楼 | 博学楼架空层 |
-| [34](https://cccyyylll888.github.io/gdsy-campus/#review=34) | 03 · 教学楼 | 博学楼楼梯 |
+| [34](https://cccyyylll888.github.io/gdsy-campus/#review=34) | 03 · 教学楼 | 博学楼 · 架空层内侧 |
 | [35](https://cccyyylll888.github.io/gdsy-campus/#review=35) | 03 · 教学楼 | 乐学楼首层 |
 | [36](https://cccyyylll888.github.io/gdsy-campus/#review=36) | 03 · 教学楼 | 恒学楼首层 |
 | [37](https://cccyyylll888.github.io/gdsy-campus/#review=37) | 11 · 园林 | 敬师亭与网球场 |
@@ -232,8 +232,16 @@
 | [222](https://cccyyylll888.github.io/gdsy-campus/#review=222) | 09、12 · 分区 | 饭堂圆厅东侧 · 沿校道穿过连廊 |
 | [223](https://cccyyylll888.github.io/gdsy-campus/#review=223) | 07、08、03 · 分区 | 篮球场一侧 · 一体弧顶和三道天窗 |
 | [224](https://cccyyylll888.github.io/gdsy-campus/#review=224) | 07、08、09、12、03 · 分区 | 操场、饭堂、宿舍与教学区的相对位置 |
+| [225](https://cccyyylll888.github.io/gdsy-campus/#review=225) | 03 · 教学楼 | 乐学楼 · 架空层通向东庭 |
+| [226](https://cccyyylll888.github.io/gdsy-campus/#review=226) | 03 · 教学楼 | 恒学楼 · 架空层通道 |
+| [227](https://cccyyylll888.github.io/gdsy-campus/#review=227) | 03 · 教学楼 | 博学楼 · 西端玻璃梯 |
+| [228](https://cccyyylll888.github.io/gdsy-campus/#review=228) | 03 · 教学楼 | 乐学楼 · 二楼廊道 |
+| [229](https://cccyyylll888.github.io/gdsy-campus/#review=229) | 03 · 教学楼 | 恒学楼 · 三楼廊道 |
+| [230](https://cccyyylll888.github.io/gdsy-campus/#review=230) | 03 · 教学楼 | 博学楼 · 二楼廊道 |
 
-本版打开时位于第 197 帧。沿教学楼前直路可在 197 和 216 之间对看，用 208 核对整片教学区与操场的间距。205、206 对照尔雅楼西门，217 至 220 依次查看一体南侧、宣传栏、二层走廊和敬业楼转角。224 俯看生活区与运动区。新增机位用于检查模型，原始影像留在本机。
+本版从第 225 帧的乐学楼架空层开始。用 225、226 和 34 分别检查乐学、恒学和博学的首层通道，228 至 230 按同一顺序看楼上走廊。第 227 帧站在博学楼西端玻璃梯二层平台，另一端的外梯见第 211 帧。
+
+沿教学楼前直路可在 197 和 216 之间对看，用 208 核对整片教学区与操场的间距。205、206 对照尔雅楼西门，217 至 220 依次查看一体南侧、宣传栏、二层走廊和敬业楼转角。224 俯看生活区与运动区。新增机位用于检查模型，原始影像留在本机。
 
 教学区可先在第 124 帧看博学楼、德政楼和乐学楼的临路正面，再切到第 12 帧看柏油校道。第 47 帧从一体银柱下看向北，第 119、120 帧进入两条首层直廊。第 82、126 帧看校训墙和玻璃转角，第 121 至 123 帧看楼梯内部。用地图定位「乐学楼东侧玻璃楼梯」后，可以从首层一直走到五楼。
 

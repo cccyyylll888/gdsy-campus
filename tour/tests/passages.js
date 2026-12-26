@@ -38,31 +38,68 @@ function check(note, P, startHeight, want) {
     fails++;
   }
 }
-for (let [label, cx, cy, L, D, n, stair] of [
-  ['BX', -55.61, 52.346, 54.82, 10.35, 9, 5],
-  ['LX', 56.65, 52.481, 48.8, 10.66, 8, 2],
-  ['HX', 57.8, 95.47, 51.2, 10.8, 9, 5],
+// The three classroom wings change floors only at the two end stairs.
+// Inspect physical edges so an unintended central flight cannot enter routing unnoticed.
+for (const [wing, building, glass, exterior] of [
+  ['boxue', '博学楼', '西侧玻璃梯', '东侧外梯'],
+  ['lexue', '乐学楼', '东侧玻璃梯', '西侧外梯'],
+  ['hengxue', '恒学楼', '东侧玻璃梯', '西侧外梯'],
 ]) {
-  let bay = (L - 0.72) / n,
-    c = cx - L / 2 + 0.36 + bay * (stair + 0.5),
-    xa = c - bay * 0.5 + 1.458,
-    xb = c + bay * 0.5 - 1.49,
-    y0 = cy - D / 2,
-    m = y0 + 1.882;
-  let path = [[xa - 0.647, y0 - 1.213]];
-  for (let floor = 1; floor <= 4; floor++) {
-    path.push(
-      [xa - 0.647, y0 + 1.045],
-      [xb + 0.704, y0 + 1.045],
-      [xb + 0.704, y0 + 2.7265],
-      [xa - 0.647, y0 + 2.7265],
-      [xa - 0.647, y0 - 1.213],
-    );
-    if (floor == 1) check(label + ' 1->2', path, 0.19, 4.196);
-  }
-  check(label + ' 1->5', path, 0.19, 16.346);
-  check(label + ' 5->1', path.slice().reverse(), 16.35, 0.166);
+  const graph = new IndoorWalk({ world: w }, wing);
+  const stairs = new Set();
+  graph.links.forEach((links, i) => {
+    for (const [j] of links) {
+      const a = graph.points[i], b = graph.points[j];
+      if (j <= i || Math.abs(a[2] - b[2]) < 0.1) continue;
+      const mid = a.map((v, k) => (v + b[k]) / 2);
+      const stair = teachingStair(mid);
+      if (!stair || stair[0] !== building || positionTitle(mid) !== stair.join(' · '))
+        throw Error('Unexpected stair or obscured label ' + [wing, ...mid]);
+      stairs.add(stair[1]);
+    }
+  });
+  if (stairs.size !== 2 || !stairs.has(glass) || !stairs.has(exterior))
+    throw Error('Expected both end stairs in ' + wing);
 }
+// Only the two end stairs change storeys. Walk through each former internal stair
+// at grade and check that every opening in the four upper slabs has been closed.
+for (const [name, center, front, bay] of [
+  ['Lexue', 47.635, 47.151, 6.01],
+  ['Hengxue', 63.409, 90.07, 50.48 / 9],
+  ['Boxue', -49.599, 47.171, 54.1 / 9],
+]) {
+  for (const offset of [-1.55, 0, 1.55]) {
+    const x = center + offset;
+    pairs145(name + ' open ground floor ' + offset, [
+      [x, front - 1.22],
+      [x, front + 4.25],
+      [x, front + 9.18],
+    ], 0.166, 0.166);
+  }
+  const left = center - bay / 2 + 1.458, right = center + bay / 2 - 0.041;
+  for (let i = 0; i < 9; i++) {
+    // Keep the sample clear of the brick column at the right jamb.
+    const x = left + 0.16 + (right - left - 0.76) * i / 8;
+    for (let j = 0; j < 8; j++) {
+      const y = front + 0.36 + j * 0.42;
+      const ground = w.floor(x, y, 3.1);
+      if (Math.abs(ground - 0.166) > 0.015 || w.blocked(x, y, ground, 0.12))
+        throw Error(name + ' blocked pilotis at ' + [x, y, ground]);
+      for (const z of [4.196, 8.246, 12.296, 16.346]) {
+        const actual = w.floor(x, y, z + 0.1);
+        if (Math.abs(actual - z) > 0.01)
+          throw Error(name + ' missing slab at ' + [x, y, z, actual]);
+      }
+    }
+  }
+  for (const z of [4.196, 8.246, 12.296, 16.346]) {
+    const y = front - 1.23;
+    pairs145(name + ' continuous gallery ' + z, [[center - bay, y], [center + bay, y]], z, z);
+    if (!w.blocked(center, front - 0.19, z))
+      throw Error(name + ' missing corridor wall at ' + z);
+  }
+}
+
 const journey = [
   [47.242, 45.92],
   [31.25, 45.92],
@@ -744,6 +781,25 @@ for (const [name, dx, dy] of [
   }
   pairs145(name + ' outside stair 1–5', facadeStair, 0.166, 16.346);
   pairs145(name + ' glazed stair 1–5', glazed, 0.166, 16.346);
+}
+// Boxue's western stair is behind the preserved two-sided curtain wall.
+for (const delta of [-0.35, 0, 0.35]) {
+  const a = -87.8364 + delta,
+    b = -85.1898 + delta,
+    travel = [[-80.3, 45.92], [-83.18, 45.42], [-83.635, 45.37], [b, 45.02]];
+  for (let f = 0; f < 4; f++) {
+    travel.push([a, 45.02], [a, 49.1417], [b, 49.1417], [b, 45.02]);
+  }
+  travel.push([-83.635, 45.37], [-83.18, 45.42], [-80.3, 45.92]);
+  pairs145('Boxue glazed stair 1–5 ' + delta, travel, 0.166, 16.346);
+}
+for (const h of [0.166, 4.196, 8.246, 12.296, 16.346]) {
+  pairs145('Boxue gallery to western glass at ' + h, [
+    [-37.577, 45.952], [-80.3, 45.92], [-83.18, 45.42], [-83.635, 45.37],
+    [-85.1898, 45.02], [-87.8364, 45.02],
+  ], h, h);
+  if (!w.blocked(-87.061, 43.93, h) || !w.blocked(-89.27, 45.94, h))
+    throw Error('Boxue glass missing at floor ' + h);
 }
 // The old horizontal strip at the second-floor return crossed this stair opening.
 for (const d of [-0.2, 0, 0.2]) {

@@ -72,6 +72,25 @@ class IndoorWalk {
       }
       if (Math.abs(p[2] - endZ) > 0.22) throw new Error(room + ' level mismatch ' + [p, endZ].join('/'));
     };
+    if (room === 'boxue') {
+      const floors = [0.166, 4.196, 8.246, 12.296, 16.346],
+        west = [-87.836, 45.02],
+        turn = [-85.19, 45.02],
+        entry = [[-80.3, 45.92], [-83.18, 45.58], [-83.635, 45.15], turn, west],
+        east = [-37.577, 45.952];
+      span(floors[0], entry, floors[0], true);
+      for (let j = 1; j < floors.length; j++) {
+        span(floors[j - 1], [west, [-87.836, 49.142], [-85.19, 49.142], turn], floors[j]);
+        span(floors[j], [[-31.36, 45.886], east, ...entry]);
+        span(
+          floors[j - 1],
+          [east, [-37.577, 43.665], [-32.996, 43.665], [-32.996, 42.179], [-37.577, 42.179], east],
+          floors[j],
+          j === 1,
+        );
+      }
+      return;
+    }
     // West teaching flights share a common alignment. Only the east ends are staggered.
     if (room === 'lexue' || room === 'hengxue') {
       const z = [0.166, 4.196, 8.246, 12.296, 16.346],

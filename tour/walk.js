@@ -148,6 +148,13 @@ function inCarPark(x, y) {
 // West teaching flights open onto two parallel upper galleries at the same X.
 const teachingWing = ([x, y, z]) => {
   if (z <= -0.02 || z >= 19.813) return '';
+  // Boxue has a glazed west end and a separate flight outside its east end.
+  if (
+    (x > -89.33 && x < -83.02 && y > 43.845 && y < 49.745) ||
+    (x > -38.47 && x < -32.2 && y > 41.34 && y < 44.36 && z > 0.59) ||
+    (x > -83.07 && x < -30.38 && y > 44.13 && y < 47.31 && z > 0.617)
+  )
+    return 'boxue';
   for (const [name, dx, dy] of [
     ['lexue', 0, 10],
     ['hengxue', 2.35, 52.919],

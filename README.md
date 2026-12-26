@@ -2,7 +2,7 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[224 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[230 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
 ## 两人协作
 
@@ -17,6 +17,8 @@
 **[进入漫游](https://cccyyylll888.github.io/gdsy-campus/)**　·　[俯瞰全校](https://cccyyylll888.github.io/gdsy-campus/#spot=21)　·　[院士广场](https://cccyyylll888.github.io/gdsy-campus/#review=3)　·　[敬师亭](https://cccyyylll888.github.io/gdsy-campus/#review=39)　·　[图书馆](https://cccyyylll888.github.io/gdsy-campus/#review=87)　·　[田径场](https://cccyyylll888.github.io/gdsy-campus/#review=102)
 
 [![院士广场与第一体育馆的模型视角](tour/cover.webp)](https://cccyyylll888.github.io/gdsy-campus/)
+
+**穿过教学楼架空层**　[乐学楼](https://cccyyylll888.github.io/gdsy-campus/#review=225)　·　[恒学楼](https://cccyyylll888.github.io/gdsy-campus/#review=226)　·　[博学楼](https://cccyyylll888.github.io/gdsy-campus/#review=34)　·　[博学楼西端玻璃梯](https://cccyyylll888.github.io/gdsy-campus/#review=227)
 
 **沿教学楼前的直路**　[从乐学楼望德政楼](https://cccyyylll888.github.io/gdsy-campus/#review=197)　·　[乐学楼外梯](https://cccyyylll888.github.io/gdsy-campus/#review=199)　·　[恒学楼玻璃梯](https://cccyyylll888.github.io/gdsy-campus/#review=200)　·　[博学楼外梯](https://cccyyylll888.github.io/gdsy-campus/#review=211)　·　[德政楼正面](https://cccyyylll888.github.io/gdsy-campus/#review=198)　·　[万有楼屋面](https://cccyyylll888.github.io/gdsy-campus/#review=213)　·　[崇实楼内弧](https://cccyyylll888.github.io/gdsy-campus/#review=201)
 
@@ -36,7 +38,7 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 224 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 230 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
 - **推送后刷新**。`main` 通过构建并发布后，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 
@@ -70,7 +72,7 @@ git lfs fsck
 | --- | --- | --- |
 | [01 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=01) | [01-gate.blend](parts/01-gate.blend) | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
 | [02 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=02) | [02-wanyou.blend](parts/02-wanyou.blend) | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
-| [03 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=03) | [03-teaching.blend](parts/03-teaching.blend) | 博学楼、乐学楼、恒学楼、首层直廊、东端玻璃梯及相邻连廊 |
+| [03 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=03) | [03-teaching.blend](parts/03-teaching.blend) | 博学楼、乐学楼、恒学楼、首层直廊、三栋楼的玻璃梯、外梯及相邻连廊 |
 | [04 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=04) | [04-clock.blend](parts/04-clock.blend) | 德政楼门厅、玻璃幕墙与钟楼 |
 | [05 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=05) | [05-chongshi.blend](parts/05-chongshi.blend) | 格致楼、崇实楼、弧形空中花园和天象馆 |
 | [06 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=06) | [06-library.blend](parts/06-library.blend) | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |

@@ -139,7 +139,7 @@ vec3 windowBand14(vec3 shade,vec3 cam,vec3 to,float z0,float z1,vec2 a,vec2 b){
  if(reflecting==1 && r<0.)env=mix(env,probe(p,R,1.47,blue),.631);
  // The open stair has blue solar-control glazing. The south face catches
  // the sky above the trees. Close to the glass, see the handrails behind it.
- if(a.x>80.0){
+ if(a.x>80.0 || a.x< -88.0){
   float outsideFace=1.0-step(0.0,r);
   float upper=smoothstep(0.06,0.60,R.z);
   float k=mix(.19,.55,upper)*outsideFace;
@@ -175,6 +175,13 @@ vec3 glaze14(vec3 base){
  // Lexue and Hengxue east stairs, including the northern half-landing return.
  base=stairGlazing32(base,vec2(0.0,10.0));
  base=stairGlazing32(base,vec2(2.35,52.919));
+ // Boxue west glazing. Outward normals face south and west.
+ if(min(eye.x,P.x)< -86.272 && max(eye.x,P.x)> -89.315 &&
+    min(eye.y,P.y)<49.74 && max(eye.y,P.y)>43.865 &&
+    min(eye.z,P.z)<21.325 && max(eye.z,P.z)>.647){
+  base=windowBand14(base,eye,P,.647,21.325,vec2(-89.315,43.865),vec2(-86.272,43.865));
+  base=windowBand14(base,eye,P,.647,21.325,vec2(-89.315,49.74),vec2(-89.315,43.865));
+ }
  if((eye.y<170.6&&P.y<170.6)||(P.y>178.8&&eye.y>178.8))return base;
  if((eye.x<4.2&&P.x<4.2)||(P.x>36.41&&eye.x>36.41))return base;
  if((eye.z>7.3&&P.z>7.3)||(eye.z<.251&&P.z<.251))return base;
