@@ -33,7 +33,7 @@ function roadSwitch(to) {
       : via && (j === 6 || j === 56)
         ? '经校训墙旁的玻璃楼梯到' + (j === 6 ? '三楼' : '五楼')
         : via && j === 40
-          ? '沿操场侧外楼梯上二楼，进圆桌区'
+          ? '从圆厅右侧向西上外梯，左转进二楼圆桌区'
           : m.hint;
     b.querySelector('.placeName').firstChild.nodeValue =
       via && j === overlook ? '返回东门' : via && j === 39 ? '尔雅楼前' : m.name;

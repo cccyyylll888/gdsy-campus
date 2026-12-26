@@ -24,7 +24,8 @@ const campusBounds = db.bound || [
   [77.7, -54.7],
   [79.65, -39.6],
   [80.56, -28.92],
-  [80.35, 27.18],
+  [80.35, 27.62],
+  [90.63, 27.62],
   [92.06, 36.2],
   [95.28, 55.49],
   [101.96, 98.32],
@@ -310,6 +311,19 @@ class WalkSpace {
   blocked(x, y, floor, r = bodyRadius) {
     if ((floor < -0.29 && (floor < -7.061 || !inCarPark(x, y))) || !allowedGround(x, y)) return true;
     if (floor < 1.35) {
+      // Mesh collision checks the faces. Also reject points inside the solid
+      // brickwork at the two fence runs, including when landing from flight.
+      if (x >= 81.36 && x < 92.5 && y >= 27.2 && y <= 36.2) {
+        if (x <= 90.63 && Math.abs(y - 27.62) <= 0.205) return true;
+        const along = (x - 90.63 + 6 * (y - 27.62)) / 37;
+        if (along >= 0 && along <= 1.43 &&
+            Math.abs(6 * (x - 90.63) - (y - 27.62)) <= 0.205 * Math.sqrt(37)) return true;
+      }
+      // Pond banks flank the narrow through-path. Check the two shores separately
+      // so the bridge remains walkable, including the approach from Lexue.
+      if (x > 43.90 && x < 69.35 && y > 55.82 && y < 65.0) {
+        if (x > 56.48 || (x < 53.72 && (x - 43.90) * 2.48 + (y - 58.30) * 2.60 >= 0)) return true;
+      }
       if (db.lake && x > -132 && x < -107 && y > 90 && y < 118 && onLakeBoundary(x, y, db.lake.edge)) {
         if (!onLakeBoundary(x, y, db.lake.bridge) && !onLakeBoundary(x, y, db.lake.board)) return true;
       }

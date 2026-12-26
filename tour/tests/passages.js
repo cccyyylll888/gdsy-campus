@@ -110,8 +110,28 @@ pairs145('Boxue to track via Gezhi', [[-52.72,63.43],[-57.57,59.70],[-60.11,57.8
 pairs145('Gym exhibition passage', [[-35.83,8.49],[-35.83,-21.1]],.164,.164);
 pairs145('Gym entrance under lanterns', [[-34.15,-5.0],[-41.14,-5.0]],.164,.164);
 const food24 = turn145(-138.825,-139.356, Math.PI * .5 + .075);
-pairs145('Dining rotunda', [[0,-12],[0,5.38]].map(food24),.116,.451);
-pairs145('Dining east stair and inner entry', [[6.99,-4.27],[7.186,-4.065],[12.415,1.396],[13.372,2.74],[13.372,7.04]].map(food24),.449,5.011);
+// The portal opens to the NE. Inside, the first-floor passage still turns west.
+const neDoor = turn145(-138.825, -139.356, Math.PI * .75);
+for (const lateral of [0, -0.95, 0.95]) {
+  pairs145('Dining NE rotunda ' + lateral, [
+    ...[[lateral,-22.1],[lateral,-11],[lateral,-4.46],[lateral,-1.6],[lateral,0]].map(neDoor),
+    ...[[lateral,2],[lateral,5.38]].map(food24),
+  ],.116,.451);
+}
+// The old diagonal landing is beside the new planter. Check its former upper doorway
+// directly, then walk the pavement along the north edge of the flowerbed.
+for (const lateral of [-0.5, 0, 0.5]) {
+  for (let i = 0; i <= 43; i++) {
+    const [x, y] = food24([13.372 + lateral, 2.74 + i * 0.1]);
+    if (w.floor(x, y, 5.2) >= 4.5) throw Error('Unexpected upper landing at ' + [x, y]);
+  }
+}
+pairs145(
+  'Dining pavement beside former diagonal landing',
+  [[14.65, 2.74], [14.65, 7.04]].map(food24),
+  0,
+  0,
+);
 function turn145(x, y, a) {
   return ([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)];
 }
@@ -141,11 +161,12 @@ pairs145(
 pairs145(
   'Ref hall',
   [
-    [36.7, -3.72],
-    [31.66, -3.72],
-    [20.5, -3.72],
-    [-11.53, -3.72],
-  ].map(d145),
+    d145([36.7, -3.72]),
+    ...[[4.7,-11.7],[0,-14]].map(food24),
+    ...[[0,-13.5],[0,-4.46],[0,0]].map(neDoor),
+    d145([20.5,-3.72]),
+    d145([-11.53,-3.72]),
+  ],
   0.098,
   0.448,
 );
@@ -328,32 +349,38 @@ pairs145(
   0.128,
 );
 
-// The dining stair runs west, parallel to the southern edge of the track.
-// Check a normal walk, two offset walks, a return through the door and the previous footprint.
-for (const y of [-119.62, -118.85, -120.39]) {
+// The old trackside stair footprint is now flat pavement.
+pairs145(
+  'Dining former track stair at grade',
+  [[-141.22, -119.62], [-156.843, -119.62]],
+  0.115,
+  0.115,
+);
+// The upper hall moved in local Y. Keep d145 unchanged for all ground-floor tests.
+const diningUpper = (x, y) => d145([x, y - 9.35]);
+const diningAscent = (y) => [
+  [-137.5, -129.48],
+  [-139.25, -129.48], // Pass the outer rotunda column before spreading across the treads.
+  [-140.22, y],
+  [-156.15, y],
+  diningUpper(9.322, 13.954),
+  diningUpper(9.322, 10.218),
+  diningUpper(5.194, 10.218),
+];
+// Cross the two shallow steps from the track and try three lanes on the one flight.
+for (const offset of [0, 0.77, -0.77]) {
   pairs145(
-    'Dining track stair ' + y,
-    [
-      [-141.22, -114.52],
-      [-141.22, y],
-      [-156.843, y],
-      d145([9.322, 13.954]),
-      d145([9.322, 10.218]),
-      d145([5.194, 10.218]),
-    ],
+    'Dining westbound stair offset ' + offset,
+    [[-137.5, -124], ...diningAscent(-129.48 + offset)],
     0.115,
     5.009,
   );
 }
 pairs145(
-  'Round hall to stair forecourt',
-  // Follow the apron around the foot of the east stair and the freestanding display.
-  [
-    ...[[0,-4.46],[0,-12.05],[14.75,-12.05],[15.095,-1.444]].map(food24),
-    d145([27.51,12.54]), [-140.62,-121.76], [-140.62,-119.62],
-  ],
+  'Dining rotunda through forecourt and upstairs door',
+  [neDoor([0, -4.46]), neDoor([0, -7]), [-136, -133], ...diningAscent(-129.48)],
   0.447,
-  0.447,
+  5.009,
 );
 pairs145(
   'Bunk sample',
@@ -633,6 +660,31 @@ for (const d of [-0.35, 0, 0.35]) {
   }
   pairs145('LX glass stair 1–5 ' + d, flights, 0.166, 16.346);
 }
+// Seven risers connect the open third-floor gallery to the Dezheng landing.
+for (const dy of [-0.42, 0, 0.42]) {
+  const y = 38.64 + dy;
+  pairs145(
+    'LX–Dezheng 3F stair ' + dy,
+    [
+      [33.8, 35.92],
+      [31.25, 35.92],
+      [31.25, y],
+      [24.62, y],
+    ],
+    8.24,
+    9.43,
+  );
+}
+pairs145(
+  'North gallery to Dezheng 3F stair',
+  [
+    [29.84, 54.1],
+    [29.84, 38.64],
+    [24.62, 38.64],
+  ],
+  8.24,
+  9.43,
+);
 pairs145(
   'LX west end to east stair 3F',
   [
@@ -706,6 +758,33 @@ for (const y of [17.516, 17.636, 17.703]) {
     4.502,
     4.196,
   );
+}
+// Local aerial, 01:52–03:00. Exercise both directions on the newly modelled walks.
+for (const sx of [54.61, 55.1, 55.59]) {
+  pairs145('Aerial pond crossing ' + sx, [[sx, 49.9], [sx, 60.4], [sx, 74.41]], .15, .15);
+}
+pairs145('Aerial pond east bank', [[54.9, 52.1], [71.11, 52.1], [71.11, 72.45], [54.9, 72.45]], .145, .15);
+pairs145('Aerial pond west bank', [[55.1, 52.1], [42.53, 52.1], [42.53, 72.45], [55.1, 72.45]], .145, .15);
+pairs145('Aerial dorms through covered walk', [[-34.51,-93.41],[-23.11,-93.41],[28.09,-93.54],[55,-93.5],[65.44,-93.52]],.09,.09);
+pairs145('Aerial shop approach', [[6.43,-89.6],[6.43,-94.65]], .12,.12);
+pairs145('Aerial library arc and plaza', [[-44.6,134],[-33,139.3],[-24,143.25],[-14.75,146.1],[-6.115,147.98],[3,149.2],[29,150.1]],.12,.14);
+// The standalone northeast block and the building with rooftop courts are omitted.
+// Sample both former footprints against the actual walk mesh, including collider heights.
+for (const [tag,x,y,a,dx,dy] of [
+  ['annex',81.38,154.84,-.15,6,12],
+  ['courts',58.11,191.67,.51,13,15],
+]) {
+  const xy = (u,v) => [x + u*Math.cos(a) - v*Math.sin(a), y + u*Math.sin(a) + v*Math.cos(a)];
+  pairs145('Northeast ' + tag + ' E-W',[xy(-dx,0),xy(dx,0)],.08,.08);
+  pairs145('Northeast ' + tag + ' N-S',[xy(0,-dy),xy(0,dy)],.08,.08);
+  for (let u=-dx;u<=dx;u+=2) for (let v=-dy;v<=dy;v+=2) {
+    const [X,Y]=xy(u,v);
+    const h=w.floor(X,Y,30);
+    if (!Number.isFinite(h) || h < -.2 || h > .35) throw Error('Northeast ground '+[tag,X,Y,h]);
+  }
+}
+for (const [x,y] of [[49,60.2],[62,60.2],[68,58.8]]) {
+  if (!w.blocked(x,y,.165)) throw new Error('Pond water must not be walkable');
 }
 // The combined model includes the gate wall, hedges, benches and trees.
 // Check each street and connector in the same collision scene as the browser.

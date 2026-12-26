@@ -14,7 +14,7 @@ const walkGoals = {
 const inLibrary = (p) => p[0] > -21.34 && p[0] < 43.32 && p[1] > 150.351 && p[1] < 209.13;
 const onOtherLevel = (p) => inLibrary(p) && (p[2] < -0.014 || p[2] > 0.753);
 const aboveDining = ([x, y, z]) =>
-  z > 0.551 && z < 8.0 && x > -176 && x < -142.9 && y > -137 && y < -117.7;
+  z > 0.551 && z < 8.0 && (diningStairArea(x, y) || diningRoomArea(x, y));
 // The terrace and the auditorium share X/Y. Retain the terrace on the outdoor grid
 // and use a separate walk network below it, including both south entrances.
 const upperFloor = (p) => onOtherLevel(p) || aboveDining(p) || inAuditorium(p) || lexueLevel(p);
@@ -179,13 +179,20 @@ class IndoorWalk {
     }
     if (room === 'dining') {
       const rad = 0.075;
+      // Only the upper hall moved 9.35 m south along its local Y axis.
       const f = (x, y) => [
-        -165.1 + Math.cos(rad) * x - Math.sin(rad) * y,
-        -137.6 + Math.sin(rad) * x + Math.cos(rad) * y,
+        -165.1 + Math.cos(rad) * x - Math.sin(rad) * (y - 9.35),
+        -137.6 + Math.sin(rad) * x + Math.cos(rad) * (y - 9.35),
       ];
-      // Follow the westbound staircase then turn into the upstairs dining aisle.
+      // The forecourt is on the ground grid. Keep the single westbound stair
+      // and the landing on the upper graph all the way through the door.
       const corner = f(9.322, 10.218);
-      span(0.447, [[-141.22, -119.62], [-156.843, -119.62], f(9.322, 13.95), corner], 5.009, true);
+      span(
+        0.447,
+        [[-137.5, -129.48], [-156.15, -129.48], f(9.322, 13.954), corner],
+        5.009,
+        true,
+      );
       // Stay on the aisle side of the service counter in the calibrated model.
       span(5.009, [
         corner, f(5.598, 8.755), f(4.8, 7.957), f(4.401, 6.893),
