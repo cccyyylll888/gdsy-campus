@@ -60,6 +60,8 @@ assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] 
     range(1, 16)
 )
 assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
+# Shared study links and the current-view title both look up cameras by key.
+assert len({c["key"] for c in cameras}) == len(cameras), "Duplicate camera key"
 for z in zones:
     z.update(parts[z["file"]])
     assert 1 <= z["spot"] <= 62 and all(1 <= n <= 62 for n in z["spots"])
