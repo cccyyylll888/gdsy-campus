@@ -2,7 +2,7 @@
 
 广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
 
-[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[248 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[254 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
 
 ## 两人协作
 
@@ -17,6 +17,8 @@
 **[进入漫游](https://cccyyylll888.github.io/gdsy-campus/)**　·　[俯瞰全校](https://cccyyylll888.github.io/gdsy-campus/#spot=21)　·　[院士广场](https://cccyyylll888.github.io/gdsy-campus/#review=3)　·　[敬师亭](https://cccyyylll888.github.io/gdsy-campus/#review=39)　·　[图书馆](https://cccyyylll888.github.io/gdsy-campus/#review=87)　·　[田径场](https://cccyyylll888.github.io/gdsy-campus/#review=102)
 
 [![院士广场与第一体育馆的模型视角](tour/cover.webp)](https://cccyyylll888.github.io/gdsy-campus/)
+
+**饭堂室内**　[一楼圆桌](https://cccyyylll888.github.io/gdsy-campus/#review=249)　·　[高脚长桌](https://cccyyylll888.github.io/gdsy-campus/#review=250)　·　[取餐窗](https://cccyyylll888.github.io/gdsy-campus/#review=251)　·　[二楼木柱餐区](https://cccyyylll888.github.io/gdsy-campus/#review=252)　·　[内梯（位置推定）](https://cccyyylll888.github.io/gdsy-campus/#review=253)　·　[三楼圆桌（布局推定）](https://cccyyylll888.github.io/gdsy-campus/#review=254)
 
 **崇实楼与两侧连廊**　[东直廊进二楼](https://cccyyylll888.github.io/gdsy-campus/#review=241)　·　[首层伸缩门](https://cccyyylll888.github.io/gdsy-campus/#review=242)　·　[从承运坛看弧楼](https://cccyyylll888.github.io/gdsy-campus/#review=243)　·　[天象馆与附翼](https://cccyyylll888.github.io/gdsy-campus/#review=244)　·　[图书馆侧](https://cccyyylll888.github.io/gdsy-campus/#review=245)　·　[双层西廊](https://cccyyylll888.github.io/gdsy-campus/#review=246)　·　[万有楼弧厅](https://cccyyylll888.github.io/gdsy-campus/#review=247)　·　[操场侧挑檐](https://cccyyylll888.github.io/gdsy-campus/#review=248)
 
@@ -44,7 +46,7 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 248 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
+- **G 选分区**。在 15 个文件和 254 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
 - **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
 - **推送后刷新**。`main` 通过构建并发布后，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
 

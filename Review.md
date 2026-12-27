@@ -256,6 +256,14 @@
 | [246](https://cccyyylll888.github.io/gdsy-campus/#review=246) | 05、12、02 · 分区 | 弧楼 · 双层西廊至格致二楼 |
 | [247](https://cccyyylll888.github.io/gdsy-campus/#review=247) | 02、05、12 · 分区 | 万有楼 · 弧厅与西侧双层廊 |
 | [248](https://cccyyylll888.github.io/gdsy-campus/#review=248) | 05 · 分区 | 弧楼 · 操场侧转角玻璃与挑檐 |
+| [249](https://cccyyylll888.github.io/gdsy-campus/#review=249) | 09 · 分区 | 饭堂一楼 · 圆桌、软椅与茶镜吊灯 |
+| [250](https://cccyyylll888.github.io/gdsy-campus/#review=250) | 09 · 分区 | 饭堂一楼 · 高脚长桌与花架 |
+| [251](https://cccyyylll888.github.io/gdsy-campus/#review=251) | 09 · 分区 | 饭堂一楼 · 取餐窗与配餐台 |
+| [252](https://cccyyylll888.github.io/gdsy-campus/#review=252) | 09 · 分区 | 饭堂二楼 · 木柱与环形吧台 |
+| [253](https://cccyyylll888.github.io/gdsy-campus/#review=253) | 09 · 分区 | 饭堂 · 二至三楼内梯（位置推定） |
+| [254](https://cccyyylll888.github.io/gdsy-campus/#review=254) | 09 · 分区 | 饭堂三楼 · 临窗圆桌（布局推定） |
+
+第 249 至 254 帧可查看饭堂室内。从东北门进入圆厅后向西走到一楼取餐窗。沿操场侧外梯到二楼，从圆桌区向东走，再转向南厅，可经内梯上三楼。一楼按补充照片和食堂探访视频布置。二楼树形柱和围柱餐位参考校园视频。内梯位置、三楼分区及桌椅数量为推定。
 
 Review.blend 打开时停在第 241 帧。沿东直廊直行可进入崇实楼二楼过厅。第 242 帧是同一跨的首层伸缩门。第 243 至 245 帧分别从承运坛、天象馆和图书馆一侧看弧楼。用第 168、246、247 帧对照西侧弯道、双层连廊和万有楼弧厅。第 248 帧看操场一端的挑檐和玻璃转角。
 
@@ -306,6 +314,7 @@ Review.blend 打开时停在第 241 帧。沿东直廊直行可进入崇实楼�
 | 111 | [06-library.blend](parts/06-library.blend) | 三角中庭 |
 | 112 | [06-library.blend](parts/06-library.blend) | 三层特藏 |
 | 49、69、117、118 | [02-wanyou.blend](parts/02-wanyou.blend) | 首层报告厅、大台阶与侧门 |
+| 249–254 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂一楼餐区与取餐窗、二三楼和内梯 |
 | 114–116 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂外楼梯、平台和圆桌区入口 |
 | 114–116 | [15-trees.blend](parts/15-trees.blend) | 楼梯外侧的绿化带 |
 | 113 | [06-library.blend](parts/06-library.blend) | 弧形遮阳带 |

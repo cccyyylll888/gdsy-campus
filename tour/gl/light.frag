@@ -205,6 +205,11 @@ vec3 glaze14(vec3 base){
  return base;
 }
 
+vec2 diningXY(vec2 xy){
+ vec2 p=xy-vec2(-165.1,-127.6);
+ return vec2(dot(p,vec2(.9971888,.0749297)),dot(p,vec2(-.0749297,.9971888)));
+}
+
 void main(){
  if(mid==505.)discard;
  vec3 V=eye-P;
@@ -214,6 +219,18 @@ void main(){
  if(dot(n,V)<0.)n=-n;
  vec3 fN=n;
  int kind=int(T.a+.5);
+ // The outer coated glazing stays visible from the yard. The window bays
+ // behind it open only from the corresponding dining floor.
+ if(mid>=42. && mid<=48. && eye.x> -181. && eye.x< -141. && eye.y> -144. && eye.y< -121.){
+   vec2 panel=diningXY(P.xy), viewer=diningXY(eye.xy);
+   bool south=abs(panel.y+14.11)<.05;
+   bool north=abs(panel.y-4.76)<.05;
+   bool lower=south && P.z>.82 && P.z<4.10 && eye.z>.44 && eye.z<4.22;
+   bool upper=(south && P.z>5.62 && P.z<8.92 && eye.z>4.92 && eye.z<9.1)
+           || ((north || south) && P.z>10.43 && P.z<13.73 && eye.z>9.48 && eye.z<13.5);
+   if((lower || upper) && panel.x>(lower?-13.7:-8.08) && panel.x<(lower?21.6:17.34)
+      && viewer.y> -13.96 && viewer.y<4.63 && viewer.x>(lower?-13.78:-8.2) && viewer.x<22.43)discard;
+ }
  if(mirrorClip>.001 && (P.z<mirrorClip+.003 || kind==4))discard;
  vec3 c=T.rgb;
  float rough=M.z;
@@ -591,9 +608,8 @@ void main(){
  }
  // Warm pendants in the first floor dining room. Table spacing and timber coffers are in the Blender mesh.
  if(P.x< -141. && P.x> -181. && P.y< -114. && P.y> -142. && P.z>.409 && P.z<4.28){
-  vec2 local=P.xy-vec2(-165.1,-127.6);
-  vec2 uv19=vec2(dot(local,vec2(.9971888,.0749297)),dot(local,vec2(-.0749297,.9971888)))+vec2(13.76,12.394);
-  float area=smoothstep(-.06,.48,uv19.x)*(1.-smoothstep(35.79,36.4,uv19.x))*smoothstep(-.1,.27,uv19.y)*(1.-smoothstep(22.81,23.34,uv19.y));
+  vec2 uv19=diningXY(P.xy)+vec2(13.76,12.394);
+  float area=smoothstep(-.06,.48,uv19.x)*(1.-smoothstep(35.79,36.4,uv19.x))*smoothstep(-.1,.27,uv19.y)*(1.-smoothstep(15.94,16.43,uv19.y));
   vec2 p19=mod(uv19-vec2(22.85,2.37)+vec2(1.613,1.57),vec2(3.226,3.14))-vec2(1.613,1.57);
   float lights=.83+.32*exp(-dot(p19,p19)*.62);
   float glow=lights*area;
@@ -608,6 +624,28 @@ void main(){
   }
   if(P.z<.478&&n.z>.93)c*=vec3(.881,.87,.844);
   if(kind==5)c*=vec3(1.128,.89,.733);
+ }
+ // South kitchen and upper dining rooms, inside the surveyed facade.
+ if(P.x> -188. && P.x< -141. && P.y> -144. && P.y< -121. && P.z>.42 && P.z<13.41){
+   vec2 room=diningXY(P.xy);
+   if(P.z<4.12 && room.x< -13.6 && room.x> -21.8 && room.y> -12.3 && room.y<3.9){
+     indirect+=vec3(.413,.439,.453);
+     access=.48+.52*access;
+   }
+   float rightEdge=P.z<4.3?22.38:(room.y< -6.3 || P.z>9.3?17.34:22.38);
+   if(P.z>4.98 && room.x> -8.12 && room.x<rightEdge && room.y> -13.96 && room.y<4.63){
+     float skyFill=smoothstep(3.5,9.35,abs(room.y+4.675));
+     indirect+=vec3(.37,.293,.212)+vec3(.098,.159,.205)*skyFill;
+     access=.46+.54*access;
+     if(kind==5)c*=vec3(1.12,.94,.782);
+   }
+   if(n.z>.94 && (abs(P.z-.448)<.007 || abs(P.z-5.009)<.007 || abs(P.z-9.67)<.007)
+      && room.x>(P.z<1.?-13.7:-8.08) && room.x<rightEdge
+      && room.y>(P.z<1.?-12.3:-13.9) && room.y<(P.z<1.?3.94:4.61)){
+     vec2 grout=abs(fract(room/.85)-.5);
+     c*=1.-.15*smoothstep(.49,.5,max(grout.x,grout.y));
+     spec+=vec3(.079,.066,.052)*pow(1.-nv,2.);
+   }
  }
  // Diffuse illumination in the reading area and softer reflection at low angles on stoneware.
  if(P.x>6.9 && P.x<31.91 && northXY.y>166. && northXY.y<181. && P.z>4.221 && P.z<7.961){

@@ -466,6 +466,31 @@ pairs145(
   5.009,
 );
 pairs145(
+  'Dining counter and first floor round tables',
+  [[20, -3.91], [-11.55, -3.91], [-11.55, -8.28], [-6.4, -8.28]].map(d145),
+  0.448,
+  0.448,
+);
+// Walk from the new exterior landing through the north hall into the south bay.
+const diningAisle = [[9.322, 0.868], [15.78, 0.868], [15.78, -7.66]];
+pairs145(
+  'Dining north door to south counter',
+  [diningUpper(9.322, 13.954), ...diningAisle.map(d145), ...[[15.78, -9.54], [-5.8, -9.54]].map(d145)],
+  5.009,
+  5.009,
+);
+pairs145(
+  'Dining exterior stair through both halls to third floor',
+  [
+    ...diningAscent(-119.48).slice(0, -1),
+    ...diningAisle.slice(1).map(d145),
+    ...[[2.64, -7.66], [2.64, 0.72], [13.93, 0.72]].map(d145),
+  ],
+  0.447,
+  9.67,
+);
+
+pairs145(
   'Bunk sample',
   [
     [3.658, -55.931],
