@@ -174,7 +174,7 @@ vec3 glaze14(vec3 base){
  }
  // Lexue and Hengxue east stairs, including the northern half-landing return.
  base=stairGlazing32(base,vec2(0.0,10.0));
- base=stairGlazing32(base,vec2(2.35,52.919));
+ base=stairGlazing32(base,vec2(3.9,52.919));
  // Boxue west glazing. Outward normals face south and west.
  if(min(eye.x,P.x)< -86.272 && max(eye.x,P.x)> -89.315 &&
     min(eye.y,P.y)<49.74 && max(eye.y,P.y)>43.865 &&

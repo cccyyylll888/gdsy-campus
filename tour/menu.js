@@ -41,9 +41,12 @@ const title = () => {
     if (cam && Math.hypot(x - cam.pose[0], y - cam.pose[1], z - cam.pose[2]) < 1.95)
       return cam.title;
   }
-  if (x > -31.6 && x < -26.32 && y > 88.86 && y < 122.44 && z < 3.7)
-    return y < 105.57 ? '万有楼 · 西直廊' : '承运坛 · 西侧通廊';
-  if (x > -30.78 && x < -23.38 && y > 122.47 && y < 141.15 && z < 7.09)
+  if (x > -31.6 && x < -26.32 && y > 88.86 && y < 105.57 && z < 3.7)
+    return '万有楼 · 西直廊';
+  // The nearest pin may be on a different deck at exactly the same XY.
+  const gallery = galleryTitle(visitor.pos);
+  if (gallery) return gallery;
+  if (x > -30.78 && x < -23.38 && y > 122.47 && y < 141.15 && z < 4.14)
     return '格致楼 · 过厅';
   if (x > -40.86 && x < -22.44 && y > 136.4 && y < 144.74 && z > 4.14 && z < 7.19)
     return '格致楼 · 二层外廊';

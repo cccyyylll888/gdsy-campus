@@ -57,6 +57,6 @@ for (let l of locations) {
 fs.writeFileSync('../.build/data/path.gz', zlib.gzipSync(new Uint8Array(grid.buffer), { level: 6 }));
 fs.writeFileSync(
   '../.build/data/path.json',
-  JSON.stringify({ cell: unitCell, mx, my, minX, minY, cells: b }),
+  JSON.stringify({ cell: unitCell, mx, my, minX, minY, cells: b, spotCount: locations.length }),
 );
 if (b < 10000) throw new Error('Accessible campus is too small. Check the gate and roads.');

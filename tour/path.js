@@ -91,14 +91,14 @@ class IndoorWalk {
       }
       return;
     }
-    // West teaching flights share a common alignment. Only the east ends are staggered.
+    // Align each flight with its own end of the teaching wing.
     if (room === 'lexue' || room === 'hengxue') {
       const z = [0.166, 4.196, 8.246, 12.296, 16.346],
         hx = room === 'hengxue',
-        dx = hx ? 2.35 : 0,
+        dx = hx ? 3.9 : 0,
         dy = hx ? 52.919 : 10,
         east = (x, y) => [x + dx, y + dy],
-        west = (x, y) => [x, y + dy];
+        west = (x, y) => [x + (hx ? 8 : 0), y + dy];
       span(
         z[0],
         [east(78.16, 35.92), east(80, 35.92), east(82.59, 35.461), east(85.06, 35.461)],
@@ -142,6 +142,19 @@ class IndoorWalk {
           west(58.25, 33.04),
           west(58.25, 35.92),
         ]);
+      }
+      // The east gallery is stacked over the ground walk and reached via
+      // Hengxue's stair graph. Keep each level and the Wanyou crossing separate.
+      if (hx) {
+        for (const level of [1, 2]) {
+          const elbow = [35.886, 89.767];
+          span(z[level], [west(33.8, 35.92), [39.15, 88.81], [35.83, 89.49], elbow]);
+          span(z[level], [elbow, [19.36, 89.767]]);
+          const spine = [elbow, [39.326, 111.01]];
+          if (level === 1) spine.push([42.95, 133.4], [42.95, 136.5]);
+          else spine.push([42.68, 131.75]);
+          span(z[level], spine);
+        }
       }
       if (!hx)
         span(z[1], [

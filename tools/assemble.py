@@ -62,9 +62,14 @@ assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] 
 assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
 # Shared study links and the current-view title both look up cameras by key.
 assert len({c["key"] for c in cameras}) == len(cameras), "Duplicate camera key"
+# The grid pass runs against the actual locations array in nav.js.
+spot_count = db["path"].pop("spotCount")
+assert type(spot_count) is int and spot_count > 0
 for z in zones:
     z.update(parts[z["file"]])
-    assert 1 <= z["spot"] <= 62 and all(1 <= n <= 62 for n in z["spots"])
+    assert all(
+        type(n) is int and 1 <= n <= spot_count for n in (z["spot"], *z["spots"])
+    ), f"Unknown location in {z['file']}"
 for c in cameras:
     assert c["zones"] and all(1 <= i <= 15 for i in c["zones"]) and len(c["pose"]) == 8
 assert db["sourceRanges"] and db["colliders"] > 0

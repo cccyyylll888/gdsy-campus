@@ -175,7 +175,7 @@
 | [165](https://cccyyylll888.github.io/gdsy-campus/#review=165) | 06 · 分区 | 中庭窗带与栏板 |
 | [166](https://cccyyylll888.github.io/gdsy-campus/#review=166) | 06 · 分区 | 图书馆下方车库 |
 | [167](https://cccyyylll888.github.io/gdsy-campus/#review=167) | 06 · 分区 | 综合楼南立面 |
-| [168](https://cccyyylll888.github.io/gdsy-campus/#review=168) | 05、03、15 · 分区 | 博学楼至格致楼 · 操场通道 |
+| [168](https://cccyyylll888.github.io/gdsy-campus/#review=168) | 05、02、12、15 · 分区 | 弧厅弯道与双层西廊 |
 | [169](https://cccyyylll888.github.io/gdsy-campus/#review=169) | 12、15 · 分区 | 世界冠军林 · 景石与升旗台 |
 | [170](https://cccyyylll888.github.io/gdsy-campus/#review=170) | 03、12、15 · 分区 | 博学楼南 · 路树和门厅 |
 | [171](https://cccyyylll888.github.io/gdsy-campus/#review=171) | 07 · 分区 | 第一体育馆 · 灯笼与正门 |
@@ -248,8 +248,18 @@
 | [238](https://cccyyylll888.github.io/gdsy-campus/#review=238) | 03 · 教学楼 | 博学楼 · 东侧折返梯起步 |
 | [239](https://cccyyylll888.github.io/gdsy-campus/#review=239) | 03 · 教学楼 | 乐学楼 · 玻璃梯踏步与扶手 |
 | [240](https://cccyyylll888.github.io/gdsy-campus/#review=240) | 03 · 教学楼 | 恒学楼 · 东端玻璃梯 |
+| [241](https://cccyyylll888.github.io/gdsy-campus/#review=241) | 05、12、02、03 · 分区 | 崇实楼 · 东直廊进二楼 |
+| [242](https://cccyyylll888.github.io/gdsy-campus/#review=242) | 05、12 · 分区 | 崇实楼 · 竖牌与首层伸缩门 |
+| [243](https://cccyyylll888.github.io/gdsy-campus/#review=243) | 05、02、03、12 · 分区 | 崇实楼 · 承运坛与通长弧檐 |
+| [244](https://cccyyylll888.github.io/gdsy-campus/#review=244) | 05、03 · 分区 | 崇实楼 · 天象馆与东侧附翼 |
+| [245](https://cccyyylll888.github.io/gdsy-campus/#review=245) | 05、06 · 分区 | 崇实楼 · 图书馆侧砖框和凸窗 |
+| [246](https://cccyyylll888.github.io/gdsy-campus/#review=246) | 05、12、02 · 分区 | 弧楼 · 双层西廊至格致二楼 |
+| [247](https://cccyyylll888.github.io/gdsy-campus/#review=247) | 02、05、12 · 分区 | 万有楼 · 弧厅与西侧双层廊 |
+| [248](https://cccyyylll888.github.io/gdsy-campus/#review=248) | 05 · 分区 | 弧楼 · 操场侧转角玻璃与挑檐 |
 
-本版从第 231 帧的乐学楼入口开始。第 231 至 233 帧依次面向乐学、恒学和博学的台阶，可从门前进入内庭。用 225、226 和 34 分别检查乐学、恒学和博学的首层通道，228 至 230 按同一顺序看楼上走廊。第 227 帧站在博学楼西端玻璃梯二层平台，另一端的外梯见第 211 帧。
+Review.blend 打开时停在第 241 帧。沿东直廊直行可进入崇实楼二楼过厅。第 242 帧是同一跨的首层伸缩门。第 243 至 245 帧分别从承运坛、天象馆和图书馆一侧看弧楼。用第 168、246、247 帧对照西侧弯道、双层连廊和万有楼弧厅。第 248 帧看操场一端的挑檐和玻璃转角。
+
+第 231 至 233 帧依次面向乐学、恒学和博学的台阶，可从门前进入内庭。用 225、226 和 34 分别检查乐学、恒学和博学的首层通道，228 至 230 按同一顺序看楼上走廊。第 227 帧站在博学楼西端玻璃梯二层平台，另一端的外梯见第 211 帧。
 
 第 236 至 238 帧看三座外梯的第一跑。第 239、240 帧看乐学、恒学的玻璃梯。第 141、234、235 帧分别从乐学二楼、恒学三楼和博学四楼看外栏杆旁的饮水机和水槽。
 

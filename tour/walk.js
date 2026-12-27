@@ -145,9 +145,16 @@ function inCarPark(x, y) {
   return u > -3.79 && u < 52.43 && v > -0.165 && v < 31.27;
 }
 // The outer gallery crosses the ground-floor passage. Retain altitude on every stair.
-// West teaching flights open onto two parallel upper galleries at the same X.
+// Each teaching block has independent offsets for its two end stairs.
 const teachingWing = ([x, y, z]) => {
   if (z <= -0.02 || z >= 19.813) return '';
+  const eastAxis = 29.84 + (Math.min(y, 133.4) - 52.42) * (13.11 / 80.98);
+  if (
+    (Math.abs(z - 4.196) < 0.68 || Math.abs(z - 8.208) < 0.68) &&
+    ((x > 18.75 && x < 42.12 && y > 87.76 && y < 90.78) ||
+      (Math.abs(x - eastAxis) < 2.17 && y > 89.36 && y < (z < 6 ? 137.9 : 132.55)))
+  )
+    return 'hengxue';
   // Boxue has a glazed west end and a separate flight outside its east end.
   if (
     (x > -89.33 && x < -83.02 && y > 43.845 && y < 49.745) ||
@@ -156,17 +163,18 @@ const teachingWing = ([x, y, z]) => {
     (x > -83.07 && x < -30.38 && y > 44.13 && y < 47.31 && z > 0.617)
   )
     return 'boxue';
-  for (const [name, dx, dy] of [
-    ['lexue', 0, 10],
-    ['hengxue', 2.35, 52.919],
+  for (const [name, dx, dy, west] of [
+    ['lexue', 0, 10, 0],
+    ['hengxue', 3.9, 52.919, 8],
   ]) {
     const u = x - dx,
-      v = y - dy;
+      v = y - dy,
+      left = x - west;
     if (
       (u > 81.375 && u < 86.496 && v > 34.132 && v < 40.829) ||
-      (x > 32.53 && x < 38.59 && v > 31.36 && v < 34.49 && z > 0.59) ||
-      (x >= 38.59 && x < 60.975 && v > 31.55 && v < 34.49 && z > 3.5) ||
-      (x > 30.377 && u < 86.496 && v > 33.72 && v < 49.31 && z > 0.617)
+      (left > 32.53 && left < 38.59 && v > 31.36 && v < 34.49 && z > 0.59) ||
+      (left >= 38.59 && left < 60.975 && v > 31.55 && v < 34.49 && z > 3.5) ||
+      (left > 30.377 && u < 86.496 && v > 33.72 && v < 49.31 && z > 0.617)
     )
       return name;
   }

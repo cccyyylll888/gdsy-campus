@@ -65,7 +65,7 @@ for (const [wing, building, glass, exterior] of [
 // courtyard. Sample each tread separately so a single ramp cannot pass the test.
 for (const [name, building, xs, y0, pitch, heights, back, wallX, corner, sign] of [
   ['Lexue', '乐学楼', [47.54, 55.08], 40.84, 0.33, [0.138, 0.256, 0.374, 0.492], 57.83, 63.41, [60.795, 41.918], -1],
-  ['Hengxue', '恒学楼', [46.76, 57.77], 83.759, 0.33, [0.145, 0.263, 0.381, 0.499], 100.892, 63.41, [60.795, 84.837], -1],
+  ['Hengxue', '恒学楼', [54.76, 65.77], 83.759, 0.33, [0.145, 0.263, 0.381, 0.499], 100.892, 70.682617, [68.795, 84.837], -1],
   ['Boxue', '博学楼', [-55.35, -43.24], 42, 0.4, [0.138, 0.258, 0.378], 57.55, -65.47, [-60.24, 41.904], 1],
 ]) {
   for (const axis of xs) {
@@ -83,12 +83,13 @@ for (const [name, building, xs, y0, pitch, heights, back, wallX, corner, sign] o
     }
   }
   const [cx, cy] = corner;
-  if (!w.blocked(wallX, cy, 0.16) || !w.blocked(wallX, cy + 5.93, 0.16))
+  const windowY = name === 'Hengxue' ? cy + 0.95 : cy;
+  if (!w.blocked(wallX, windowY, 0.16) || !w.blocked(wallX, cy + 5.93, 0.16))
     throw Error(name + ' missing side room or window');
   const hall = heights[heights.length - 1];
   pairs145(name + ' hall to both end stairs', [
-    [sign === 1 ? -80.3 : 37.755, cy + 4], [xs[0], cy + 4], [xs[1], cy + 4],
-    [sign === 1 ? -37.577 : 78.16, cy + 4],
+    [sign === 1 ? -80.3 : name === 'Hengxue' ? 45.755 : 37.755, cy + 4], [xs[0], cy + 4], [xs[1], cy + 4],
+    [sign === 1 ? -37.577 : name === 'Hengxue' ? 82.06 : 78.16, cy + 4],
   ], 0.166, 0.166);
   if (Math.abs(w.floor(xs[0], cy + 4, 0.72) - hall) > 0.01)
     throw Error(name + ' disconnected entrance hall');
@@ -111,10 +112,14 @@ for (const [name, building, xs, y0, pitch, heights, back, wallX, corner, sign] o
 // former bay is now in a side room, so probe the adjacent full-depth opening.
 for (const [name, center, front, bay, groundX, hall] of [
   ['Lexue', 47.635, 47.151, 6.01, 47.635, 0.492],
-  ['Hengxue', 63.409, 90.07, 50.48 / 9, 57.77, 0.499],
+  ['Hengxue', 63.409, 90.07, 50.48 / 9, 65.77, 0.499],
   ['Boxue', -49.599, 47.171, 54.1 / 9, -49.599, 0.378],
 ]) {
 
+  // Sample the exact former stair footprint in the resized classroom bays.
+  const upperX = (x) => name === 'Hengxue'
+    ? x + 8 - 6.45 * clamp((x - 61.6) / 16.05, 0, 1)
+    : x;
   const left = center - bay / 2 + 1.458, right = center + bay / 2 - 0.041;
   for (let i = 0; i < 9; i++) {
     // Keep the sample clear of the brick column at the right jamb.
@@ -126,16 +131,16 @@ for (const [name, center, front, bay, groundX, hall] of [
       if (Math.abs(ground - hall) > 0.015 || w.blocked(u, y, ground, 0.12))
         throw Error(name + ' blocked hall at ' + [u, y, ground]);
       for (const z of [4.196, 8.246, 12.296, 16.346]) {
-        const actual = w.floor(x, y, z + 0.1);
+        const actual = w.floor(upperX(x), y, z + 0.1);
         if (Math.abs(actual - z) > 0.01)
-          throw Error(name + ' missing slab at ' + [x, y, z, actual]);
+          throw Error(name + ' missing slab at ' + [upperX(x), y, z, actual]);
       }
     }
   }
   for (const z of [4.196, 8.246, 12.296, 16.346]) {
     const y = front - 1.23;
-    pairs145(name + ' continuous gallery ' + z, [[center - bay, y], [center + bay, y]], z, z);
-    if (!w.blocked(center, front - 0.19, z))
+    pairs145(name + ' continuous gallery ' + z, [[upperX(center - bay), y], [upperX(center + bay), y]], z, z);
+    if (!w.blocked(upperX(center), front - 0.19, z))
       throw Error(name + ' missing corridor wall at ' + z);
   }
 }
@@ -145,9 +150,9 @@ const journey = [
   [31.25, 45.92],
   [31.25, 49.791],
   [29.84, 52.931],
-  [29.84, 89.308],
-  [33.92, 89.308],
-  [34.31, 89.0],
+  [30.31, 58.36],
+  [35.812, 89.308],
+  [40.66, 89.0],
   [61.216, 89.0],
 ];
 for (let j = 1; j <= 2; j++) {
@@ -159,7 +164,8 @@ for (let j = 1; j <= 2; j++) {
     [31.25, 45.904],
     [31.25, 49.791],
     [29.84, 52.931],
-    [29.84, 89.767],
+    [30.31, 58.36],
+    [35.886, 89.767],
     [19.36, 89.767],
     [11.611, 89.767],
   ];
@@ -228,9 +234,9 @@ pairs145(
 pairs145(
   'CS entrance',
   [
-    [28.58, 125.816],
-    [28.695, 134.23],
-    [28.77, 139.339],
+    [42.0667, 124.8943],
+    [43.0459, 133.2519],
+    [43.6457, 138.3261],
   ],
   0.114,
   0.16,
@@ -699,7 +705,9 @@ for (const [tag, x, start] of [
       tag + ' gallery ' + dx,
       [
         [x + dx, a],
-        [x + dx, tag === 'BX' ? 125.09 : 89.32],
+        ...(tag === 'BX'
+          ? [[x + dx, 106.875], [-32.43 + dx, 106.875], [-32.43 + dx, 122.38], [-28.92 + dx, 125.09]]
+          : [[x + dx, 52.42], [x + dx, 58.36], [35.815 + dx, 89.32]]),
       ],
       0.15,
       0.165,
@@ -710,13 +718,13 @@ for (const [tag, x, start] of [
 // Use the same collision data and eye clearance as free walking in the browser.
 for (const dx of [-.84, 0, .84]) {
   pairs145('BX to Gezhi upper gallery ' + dx, [
-    [-28.92 + dx, -3.1], [-28.92 + dx, 124.819], [-27.62 + dx, 126.32],
-    [-27.62 + dx, 136.52], [-27.837 + dx, 138.32], [-27.87 + dx, 140.88],
+    [-28.92 + dx, -3.1], [-28.92 + dx, 106.875], [-32.43 + dx, 106.875], [-32.43 + dx, 122.38], [-28.92 + dx, 124.819], [-27.62 + dx, 126.32],
+    [-27.62 + dx, 136.52], [-27.837 + dx, 137.15], [-27.87 + dx, 137.745 + dx * .37],
   ], .15, 3.823);
 }
-pairs145('BX full gallery to Gezhi return', [[-28.92,-3.1],[-28.92,124.82],[-27.62,126.32],[-27.62,136.53],[-27.83,138.32],[-27.87,141.02],[-30.49,140.46],[-33.32,139.819],[-34.84,139.179],[-36.74,138.24],[-37.71,137.18],[-40.03,136.05]], .165, 3.82);
-pairs145('Gezhi side passage', [[-28.92, 108.75], [-28.92, 124.57],
-  [-25.605, 124.957], [-25.29, 125.48], [-25.29, 137.01], [-27.826,137.45], [-27.834,140.87]], 4.195,3.823);
+pairs145('BX full gallery to Gezhi return', [[-28.92,-3.1],[-28.92,106.875],[-32.43,106.875],[-32.43,122.38],[-28.92,124.82],[-27.62,126.32],[-27.62,136.53],[-27.83,137.14],[-27.87,137.86],[-29.75,137.05],[-32.68,135.85],[-34.01,135.22],[-35.57,134.43],[-37.25,133.61],[-39.99,133.8]], .165, 3.82);
+pairs145('Gezhi side passage', [[-32.43, 108.75], [-32.43, 122.55], [-28.92, 124.57],
+  [-25.605, 124.957], [-25.29, 125.48], [-25.29, 136.51], [-27.826,136.54], [-27.834,137.83]], 4.195,3.823);
 pairs145('West study doorway', [[-28.92,89.78], [-22.63,89.78], [-22.63,98.28]], .165,.184);
 pairs145('Grove platform', [[-113.66,33.65],[-113.66,43.13], [-115.56,43.13], [-115.56,41.84]],.102,.486);
 pairs145('South stadium South', [[-223.95, -78.585], [-225.3, -78.585], [-225.3, -77.5], [-225.3, -71.89], [-225.3, -67.42], [-226.16, -67.42], [-232.24, -67.42], [-233.2, -67.42]], 0.105, 5.952);
@@ -756,7 +764,9 @@ for (const dy of [-0.42, 0, 0.42]) {
 pairs145(
   'North gallery to Dezheng 3F stair',
   [
-    [29.84, 64.1],
+    [31.25, 64.1],
+    [30.14, 58.4],
+    [29.7, 52.43],
     [29.84, 48.64],
     [24.62, 48.64],
   ],
@@ -785,19 +795,19 @@ pairs145(
 );
 // The outer flight is independent of the five-floor glazed stair.
 // West teaching flights, glass returns and a full traversal of each projected gallery.
-for (const [name, dx, dy] of [
-  ['Lexue', 0, 10],
-  ['Hengxue', 2.35, 52.919],
+for (const [name, dx, dy, west] of [
+  ['Lexue', 0, 10, 0],
+  ['Hengxue', 3.9, 52.919, 8],
 ]) {
-  const facadeStair = [[37.755, 35.92 + dy]],
+  const facadeStair = [[37.755 + west, 35.92 + dy]],
     glazed = [[78.16 + dx, 35.92 + dy], [82.59 + dx, 35.461 + dy]];
   for (const h of [4.196, 8.246, 12.296, 16.346]) {
     facadeStair.push(
-      [37.755, 33.633 + dy],
-      [33.174, 33.633 + dy],
-      [33.174, 32.147 + dy],
-      [37.755, 32.147 + dy],
-      [37.755, 35.92 + dy],
+      [37.755 + west, 33.633 + dy],
+      [33.174 + west, 33.633 + dy],
+      [33.174 + west, 32.147 + dy],
+      [37.755 + west, 32.147 + dy],
+      [37.755 + west, 35.92 + dy],
     );
     glazed.push(
       [85.06 + dx, 35.461 + dy],
@@ -808,11 +818,11 @@ for (const [name, dx, dy] of [
     pairs145(
       name + ' outer gallery to glass at ' + h,
       [
-        [37.755, 35.92 + dy],
-        [40.94, 35.92 + dy],
-        [40.94, 33.04 + dy],
-        [58.25, 33.04 + dy],
-        [58.25, 35.92 + dy],
+        [37.755 + west, 35.92 + dy],
+        [40.94 + west, 35.92 + dy],
+        [40.94 + west, 33.04 + dy],
+        [58.25 + west, 33.04 + dy],
+        [58.25 + west, 35.92 + dy],
         [80 + dx, 35.92 + dy],
         [82.59 + dx, 35.461 + dy],
       ],
@@ -930,6 +940,7 @@ for (const [x,y] of [[49,70.2],[62,70.2],[68,68.8]]) {
 // Check each street and connector in the same collision scene as the browser.
 const outsideRoutes = new Set([
   'westgarden',
+  'teachW',
   'westgarden2',
   'yardN',
   'ne',
@@ -1024,6 +1035,21 @@ for (let k = 0; k < locations.length; k++) {
     fails++;
     console.log('MOVED SPOT', k + 1, site.name, delta, v.mode, v.feet);
   }
+}
+
+// Aerial 03:00. No offset changes at the northern landing. Each path is walked both ways.
+for (const dx of [-0.34, 0, 0.34]) {
+  const onBridge = (y) => [29.84 + (y - 52.42) * (13.11 / 80.98) + dx, y];
+  const hall = [42.95 + dx, 136.5];
+  pairs145('West bridge to Gezhi ' + dx, [[-32.43 + dx, 106.43], [-32.43 + dx, 122.47], [-28.92 + dx, 124.57]], 4.196, 4.196);
+  pairs145('West bridge upper floor ' + dx, [[-32.43 + dx, 106.54], [-32.43 + dx, 119.56]], 8.208, 8.208);
+  pairs145('Statue to west bridge ' + dx, [[-65.08 + dx, 84.65], [-60.5 + dx, 88.69], [-58.605 + dx, 93.962], [-56.7275 + dx, 97.19], [-51.646, 100.744 + dx], [-44.48, 105.39 + dx], [-38.52, 107.85 + dx], [-35.8, 110.37 + dx], [-32.43, 111.37 + dx]], .15, .15);
+  pairs145('Wanyou to Chongshi 2F ' + dx, [[19.36, 89.767], onBridge(89.767), onBridge(133.4), hall], 4.196, 4.196);
+  pairs145('Hengxue to Chongshi 2F ' + dx, [[53.6, 88.81 + dx], onBridge(88.81 + dx), onBridge(133.4), hall], 4.196, 4.196);
+  pairs145('East gallery upper deck ' + dx, [onBridge(90.18), onBridge(131.75)], 8.246, 8.208);
+  pairs145('East gallery ground ' + dx, [onBridge(92.1), onBridge(131.8)], .15, .16);
+  for (const z of [4.196, 8.246])
+    pairs145('WY–HX across gallery ' + dx + '/' + z, [[29.84, 89.49 + dx], [35.83, 89.49 + dx], [39.1, 88.81 + dx], [53.6, 88.81 + dx]], z, z);
 }
 console.log(
   'WALK TEST',
