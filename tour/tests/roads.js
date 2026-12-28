@@ -18,7 +18,9 @@ for (let way of ref.paths) {
       let t = k / total,
         X = x + t * a,
         Y = y + t * b,
-        z = w.floor(X, Y, Y > 36.53 && Y < 55.9 && Math.abs(X) < 15.97 ? 1.083 : 0.555);
+        top = onDezhengSteps(X, Y) ? 1.083 :
+          onWanyouPlaza(X, Y) ? wanyouPlazaZ + 0.07 : 0.555,
+        z = w.floor(X, Y, top);
       let code = !allowedGround(X, Y)
         ? 'fence'
         : z < -0.26 && !(way.key === 'portal' && inCarPark(X, Y))

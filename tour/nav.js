@@ -61,10 +61,10 @@ const locations = [
   {
     name: '万有广场',
     label: '万有广场',
-    p: [0.045, 58.4, 0.43],
+    p: [0.045, 58.4, wanyouPlazaZ + 0.2],
     at: [0.02, 94, 9.32],
     pin: [0, 69],
-    hint: '透光天棚与弧形台阶',
+    hint: '在万有楼西过厅上四级台阶到广场，直行可去承运坛',
   },
   {
     name: '万有楼平台',
@@ -356,7 +356,7 @@ const locations = [
   {
     name: '万有楼自习室',
     label: '自习室',
-    p: [-22.636, 93.583, 0.463],
+    p: [-22.636, 94.24, 0.463],
     at: [-23.431, 104, 1.683],
     pin: [-23.4, 96.6],
     hint: '西翼自习室 · 室内布置推定',
@@ -495,7 +495,7 @@ const locations = [
     p: [6.43, -79.65, 0.36],
     at: [6.43, -85.47, 1.86],
     pin: [6.43, -85.51],
-    hint: '沿尔雅楼与新进楼之间的步道到售卖窗',
+    hint: '从两舍之间的连廊走进小卖部，店内有货架、冷柜和收银台',
   },
   {
     name: '敬业楼前',
@@ -554,6 +554,25 @@ const positionTitle = ([x, y, z]) => {
   // The glass corners overlap the wider road and courtyard labels below.
   const stair = teachingStair([x, y, z]);
   if (stair) return stair.join(' · ');
+  if (x > -33.73 && x < -30.86 && y > 90.02 && y < 97.2 && z < 10.74)
+    return '万有楼 · 西侧折返梯';
+  if (z < 3.5 && y >= 56.42 && y < 91.565) {
+    const edge = wanyouStairEdge(x, y);
+    if (edge && Math.abs(x) <= edge && Math.abs(x) >= (y >= 89.36 ? 26.16 : 25.14)) {
+      return x < 0 ? '万有楼 · 西过厅短阶' : '万有广场 · 东侧台阶';
+    }
+    if (y >= 84 && onWanyouPlaza(x, y)) return '万有广场';
+  }
+  if (x > -34.01 && x < -27 && y > 89.15 && y < 105.64 && z < 10.85)
+    return z < 3.7 ? '万有楼 · 西侧过厅' : z < 7.85 ? '万有楼 · 二楼西廊' : '万有楼 · 三楼西廊';
+  if (x > -27.24 && x < -12.64 && z < 3.5) {
+    if (y > 41.57 && y < 44.13) return '德政楼 · 西侧前梯';
+    if (y > 54.99 && y < 57) return '德政楼 · 西侧后梯';
+  }
+  if (x > 20.05 && x < 23.56 && y > 47.38 && y < 49.94 && z > 9.46 && z < 12.02)
+    return '德政楼 · 三楼东侧过厅';
+  if (Math.abs(x) < 14.35 && y > 86.85 && y < 94.68 && z > 4.43 && z < 7.67)
+    return '万有楼 · 大台阶二楼平台';
   // The entrances and the drink stations partially overlap the pond's map bounds.
   if (z >= 0 && z < 3.6) {
     if (x > 38.7 && x < 60.7 && y > 40.52 && y < 45.14) return '乐学楼 · 首层入口';
@@ -575,6 +594,10 @@ const positionTitle = ([x, y, z]) => {
   ) return '乐学楼东侧 · 校门旁空地';
   if (x > -116.65 && x <= 78 && y >= 30.69 && y <= 36.61 && z < 3.61)
     return x < -27 ? '博学楼前校道' : x > 28 ? '乐学楼前校道' : '德政楼前校道';
+  if (x > -38.13 && x < -35.93 && y > 15.20 && y < 24.63 && z >= 0 && z < 5.2)
+    return '第一体育馆 · 北侧楼梯';
+  if (x > -38.7 && x < -34.39 && y >= -29.2 && y < 25.66 && z > 4.36 && z < 7.2)
+    return '第一体育馆 · 二楼外廊';
   if (x > -32.1 && x < -25.9 && y > 29.3 && y < 40.5 && z >= 3.61 && z < 7.6)
     return '一体与博学楼 · 跨路花廊';
   if (x > 42 && x < 72.8 && y > 58.12 && y < 86.8 && z < 12)

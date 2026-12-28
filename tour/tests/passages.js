@@ -228,7 +228,7 @@ pairs145(
     [1.995, 101.66],
     [1.973, 105.32],
   ],
-  0.089,
+  wanyouPlazaZ,
   4.19,
 );
 pairs145(
@@ -521,8 +521,8 @@ pairs145(
     [12.673, 101.114],
     [12.673, 83.114],
   ],
-  0.079,
-  0.079,
+  wanyouPlazaZ,
+  wanyouPlazaZ,
 );
 for (const sign of [-1, 1]) {
   pairs145(
@@ -534,7 +534,7 @@ for (const sign of [-1, 1]) {
       [sign * 3.855, 91.524],
       [0, 91.524],
     ],
-    0.085,
+    wanyouPlazaZ,
     1.181,
   );
   pairs145(
@@ -545,13 +545,91 @@ for (const sign of [-1, 1]) {
       [0, 101.193],
       [0, 103.119],
     ],
-    0.085,
+    wanyouPlazaZ,
     0.584,
   );
 }
 // Keep this regression test independent of light and of the generated screenshots.
 function wyHeight(x, y) {
   return w.floor(x, y, 1.39);
+}
+// The north forecourt and the central plaza share one high surface.
+// At each entrance check all four treads and follow the landing far enough
+// to catch an unintended second flight back down to the old ground plane.
+function wySurface(x, y, expected) {
+  const z = wyHeight(x, y);
+  if (Math.abs(z - expected) > 0.024 || w.blocked(x, y, z))
+    throw Error('Wanyou surface ' + [x, y, z, expected]);
+}
+for (const sign of [-1, 1]) {
+  const entries = sign < 0 ? [89.78, 90.832] : [58, 64.1, 89.78];
+  for (const y of entries) {
+    const north = y >= 89.36, edge = north ? 27.4 : 26.5, pitch = north ? 0.31 : 0.34;
+    for (let j = 0; j < 4; j++)
+      wySurface(sign * (edge - pitch * (j + 0.5)), y, 0.165 + 0.1625 * (j + 1));
+    for (let x = edge - 4 * pitch - 0.05; x > 22.6; x -= 0.1)
+      wySurface(sign * x, y, 0.815);
+  }
+  wySurface(sign * 22.634, 91.98, 0.815);
+  for (let j = 0; j < 4; j++)
+    wySurface(sign * 22.634, 92.82 + j * 0.3, 0.815 - (j + 1) * 0.15775);
+  for (const y of [91.98, 92.82, 93.72, 94.88, 95.7, 96.88, 98.06, 99.24, 100.42])
+    wySurface(sign * 12.68, y, 0.815 - 0.631 * Math.max(0, y - 95.7) / 4.72);
+}
+// Sweep across the actual collision mesh in both directions, independent
+// of the labels and the routing mask. The planted strip must not offer a
+// second crossing immediately before the Wanyou entrance or near Dezheng.
+for (const sign of [-1, 1]) {
+  let openings = 0, previous = false;
+  for (let i = sign < 0 ? 571 : 856; i <= 915; i++) {
+    const y = i / 10, foot = sign < 0 ? -28.92 : eastGalleryX(y);
+    const deck = sign * (y < 85.6 ? 19.65 : 22.63);
+    // A railing over a redundant flight must not hide the old tread profile.
+    if (y < 89.36 && [0, 1, 2, 3].every(j =>
+      Math.abs(wyHeight(sign * (26.5 - 0.34 * (j + 0.5)), y) - (0.165 + 0.1625 * (j + 1))) < 0.024))
+      throw Error('Redundant Wanyou stair ' + [sign, y]);
+    const crosses = (a, b) => {
+      const p = [a, y, wyHeight(a, y)], n = Math.ceil(Math.abs(b - a) / 0.06);
+      if (w.blocked(...p)) return false;
+      for (let k = 1; k <= n; k++)
+        if (!w.tryStep(p, a + (b - a) * k / n, y)) return false;
+      return true;
+    };
+    const up = crosses(foot, deck), down = crosses(deck, foot);
+    if ((up || down) && y < 89.36) throw Error('Unexpected Wanyou crossing ' + [sign, y]);
+    if (up && down && !previous) openings++;
+    previous = up && down;
+  }
+  if (openings !== 1) throw Error('Wanyou entrance count ' + [sign, openings]);
+}
+pairs145('West gallery past the planted strip', [[-28.92, 57.2], [-28.92, 91.1]], 0.165, 0.185);
+for (const y of [58, 64.1, 86.74, 89.78]) {
+  const west = -28.92, east = eastGalleryX(y);
+  for (const x of [west, east]) {
+    const low = wyHeight(x, y);
+    if (low < 0.1 || low > 0.23 || wyHeight(Math.sign(x) * 16, y) - low < 0.56)
+      throw Error('Wanyou gallery elevation ' + [x, y, low]);
+  }
+  // Retain the original endpoints, following the real entrances around the railings.
+  const crossing = y < 80 ? [
+    [west, y], [west, 56], [-14, 56], [-12.24, 55.51], [-12.24, 53.4],
+    [-10.7, 53.4], [-10.7, y], [east, y],
+  ] : [
+    [west, y], ...(y === 89.78 ? [] : [[west, 89.78]]),
+    [-12.68, 89.78], [-12.68, 77.6], [12.68, 77.6], [12.68, 89.78],
+    ...(y === 89.78 ? [] : [[eastGalleryX(89.78), 89.78]]), [east, y],
+  ];
+  pairs145('Wanyou gallery to gallery ' + y, crossing, 0.165, 0.165);
+}
+for (const x of [-1.25, 0, 1.25]) {
+  for (let y = 56; y < 78.98; y += 0.25) wySurface(x, y, 0.815);
+  for (let j = 0; j < 22; j++) {
+    const d = 0.335 * (j + 0.5) + (j < 14 ? 0 : 1);
+    const y = 112 - Math.sqrt((33 - d) ** 2 - x ** 2), z = w.floor(x, y, 4.45);
+    if (Math.abs(z - (0.815 + (j + 1) * 3.35 / 22)) > 0.025)
+      throw Error('Wanyou curved stair ' + [x, y, j, z]);
+  }
+  pairs145('Wanyou plaza axis ' + x, [[x, 52], [x, 88.2]], 1.003, 4.195);
 }
 for (const sign of [-1, 1]) {
   for (let j = 0; j < 9; j++) {
@@ -571,7 +649,7 @@ for (let a of [-1, 1])
       [a * 23.2, 94.811],
       [a * 23.2, 103.327],
     ],
-    0.09,
+    wanyouPlazaZ,
     0.188,
   );
 function gym145([x, y]) {
@@ -638,6 +716,7 @@ for (let name of [
   let a = name === 'pavilion' ? 0.43 : 0.12,
     b = name === 'pavilion' ? 0.42 : 0.14;
   if (name === 'hxhall') a = 0.499; // This path begins on the uppermost entrance tread.
+  if (name === 'wanyouentry') b = wanyouPlazaZ;
   if (name === 'courtwood') {
     a = 0.236;
     b = 0.125;
@@ -921,7 +1000,11 @@ for (const y of [19.816, 19.936, 20.003]) {
   pairs145(
     'Gym–Boxue flower bridge ' + y,
     [
-      [-36.41, y],
+      // The old straight approach crossed the new stairwell. Round its head,
+      // then use the narrow walkway between the two sets of railings.
+      [-36.41, 14.37],
+      [-35.167, 14.37],
+      [-35.167, y],
       [-31.633, y],
       [-28.92, y],
       [-28.92, 45.886],
@@ -934,6 +1017,23 @@ for (const y of [19.816, 19.936, 20.003]) {
     4.196,
   );
 }
+// The north stair has a landing between the two flights. Check ascent, descent
+// and the height at each tread separately, including both edges of the walkway.
+for (const x of [-37.66, -37.04, -36.42]) {
+  pairs145('Gym north stair ' + x,
+    [[x, 27.01], [x, 24.68], [x, 19.81], [x, 14.38], [-35.165, 14.38],
+     [-35.165, 19.936], [-31.633, 19.936], [-28.92, 19.936]], .147, 4.195);
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 14; j++) {
+      const step = 14 * i + j + 1;
+      const y = 24.49 - i * (13 * .304 + 1.34) - (j + .45) * .304;
+      const height = .155 + step * (4.502 - .155) / 28;
+      if (Math.abs(w.floor(x, y, height + .06) - height) > .015)
+        throw Error('Gym north tread ' + [x, y, step]);
+    }
+  }
+}
+pairs145('Shop to covered walkway', [[.25, -83.49], [4.28, -83.49], [8.01, -83.49], [13.24, -83.49]], .12, .12);
 // Local aerial, 01:52–03:00. Exercise both directions on the newly modelled walks.
 for (const sx of [54.61, 55.1, 55.59]) {
   pairs145('Aerial pond crossing ' + sx, [[sx, 59.9], [sx, 70.4], [sx, 84.22], [sx, 85.54]], 0.15, 0.499);
@@ -970,6 +1070,7 @@ const outsideRoutes = new Set([
   'yardN',
   'ne',
   'eastcourtlink',
+  'westcourtlink',
   'bxhall',
   'gymfront',
   'lxhall',
@@ -978,7 +1079,8 @@ const outsideRoutes = new Set([
   'lexue-gallery',
 ]);
 for (const way of JSON.parse(load('../reference.json')).paths) {
-  if (outsideRoutes.delete(way.key)) pairs145('Teaching area ' + way.key, way.p, 0.165, 0.165);
+  const start = ['eastcourtlink', 'westcourtlink'].includes(way.key) ? wanyouPlazaZ : 0.165;
+  if (outsideRoutes.delete(way.key)) pairs145('Teaching area ' + way.key, way.p, start, 0.165);
 }
 if (outsideRoutes.size) throw Error('Missing routes ' + [...outsideRoutes].join(', '));
 // Real west-side dormitory entrance. The elevated walk stays open above the steps.
@@ -1075,6 +1177,108 @@ for (const dx of [-0.34, 0, 0.34]) {
   pairs145('East gallery ground ' + dx, [onBridge(92.1), onBridge(131.8)], .15, .16);
   for (const z of [4.196, 8.246])
     pairs145('WY–HX across gallery ' + dx + '/' + z, [[29.84, 89.49 + dx], [35.83, 89.49 + dx], [39.1, 88.81 + dx], [53.6, 88.81 + dx]], z, z);
+}
+// Check the seams between the former single-wing routes in both directions.
+// Test manual steps first, then the planner, elevation and collision along every
+// automatic trip. A path ending on the pavement below a camera is not a pass.
+for (const z of [4.21, 8.26]) {
+  pairs145('Wanyou west return stair to ' + z, [
+    [-29.41, 90.56], [-31.5, 90.56], [-31.5, 92.28], [-31.5, 96.36],
+    [-32.96, 96.36], [-32.96, 90.56], [-29.41, 90.56],
+  ], z < 6 ? 0.202 : 4.21, z);
+  pairs145('Boxue via Wanyou to west gallery ' + z, [
+    [-54.05, 45.886], [-31.36, 45.886], [-31.36, 49.886], [-28.92, 53.036],
+    [-28.92, 89.87], [-29.41, 90.56], [-29.41, 103.2], [-31.64, 104.13],
+    [-32.43, 106.43], [-32.43, 119.5],
+  ], z, z);
+}
+pairs145('Across Wanyou above auditorium', [
+  [-28.92, 89.87], [-11.65, 89.87], [-11.65, 90], [-6.55, 90], [-6.55, 92.76],
+  [6.55, 92.76], [6.55, 90], [11.611, 90], [11.611, 89.767], [35.886, 89.767],
+], 4.21, 4.196);
+pairs145('Through Dezheng side door', [[31.25, 48.64], [20.8, 48.64]], 8.246, 9.43);
+pairs145('Wanyou four-step landing', [[-28.92, 90.832], [-22.63, 90.832], [-22.63, 98.28]], 0.186, 0.184);
+for (const dy of [-0.4, 0, 0.4]) {
+  pairs145('Dezheng west front ' + dy, [
+    [-28.92, 42.85 + dy], [-14.4, 42.85 + dy], [-10.8, 42.85],
+  ], 0.165, 1.003);
+  pairs145('Dezheng west rear ' + dy, [
+    [-28.92, 56 + dy], [-14, 56 + dy], [-12.24, 55.51], [-12.24, 53.4], [-10.7, 53.4],
+  ], 0.181, 1.003);
+}
+{
+  const paths = new AcrossCampus(w, new Int16Array(open('path')), JSON.parse(load('../.build/data/path.json')));
+  w.access = paths;
+  const teaching = paths.indoor([43.15, 45.2, 4.195]);
+  const connected = new Set([teaching.gates[0]]);
+  for (const i of connected) for (const [j] of teaching.links[i]) connected.add(j);
+  if (connected.size !== teaching.points.length) throw Error('Disconnected teaching gallery');
+  const views = JSON.parse(load('cameras.json'));
+  const fromView = (id) => {
+    const [x, y, z] = views.find((c) => c.frame === id).pose;
+    const p = w.safeLanding(x, y, z - 0.22, 0);
+    if (!p || Math.abs(z - p[2] - eyeLevel) >= 1.25 || !paths.reachable(p))
+      throw Error('Unreachable walking camera ' + id);
+    return p;
+  };
+  const both = (label, a, b, low, high) => {
+    for (const [origin, goal] of [[a, b], [b, a]]) {
+      const route = paths.route(origin, goal);
+      if (!route?.length || !paths.reachable(origin)) throw Error('No route ' + label + ' from ' + origin);
+      const v = new Visitor(w), trip = new FootTrip(route, label);
+      v.feet = origin.slice();
+      v.pos = [origin[0], origin[1], origin[2] + eyeLevel];
+      let lo = origin[2], hi = origin[2], ticks = 0;
+      while (!trip.ended && ticks++ < 10000) {
+        trip.follow(v, 0.0233, true);
+        if (w.blocked(...v.feet)) throw Error(label + ' collision at ' + v.feet);
+        lo = Math.min(lo, v.feet[2]);
+        hi = Math.max(hi, v.feet[2]);
+      }
+      if (!trip.ended || lo < low || hi > high || Math.hypot(...v.feet.map((n, i) => n - goal[i])) > 0.13)
+        throw Error(label + ' wrong level or endpoint ' + [lo, hi, ...v.feet, ...goal]);
+      const note = 'Guided ' + label + (origin === a ? '' : ' rev');
+      proof.push({ note, ok: true, lo, hi, ticks, total: trip.length, fail: [], end: v.feet });
+    }
+  };
+  for (const z of [4.195, 8.245]) {
+    const lx = [43.15, 45.2, z], bx = [-54.05, 45.27, z];
+    both('Lexue–Hengxue ' + z, lx, [67.64, 88.57, z], z - 0.15, z + 0.2);
+    both('Lexue–Wanyou east ' + z, lx, [11.611, 89.767, z], z - 0.15, z + 0.2);
+    // The sill at the west entrance reaches 4.405 and 8.455 m.
+    const sill = w.floor(-28.92, 88.72, z + 0.25);
+    if (sill > z + 0.22) throw Error('High Wanyou threshold ' + sill);
+    const westLimit = Math.max(z + 0.2, sill + 0.01);
+    both('Boxue–Wanyou west ' + z, bx, [-11.65, 89.87, z], z - 0.15, westLimit);
+    both('Boxue–west gallery ' + z, bx, [-32.43, 119.5, z], z - 0.15, westLimit);
+    both('Lexue–east gallery ' + z, lx, [42.68, 131.75, z], z - 0.15, z + 0.2);
+  }
+  both('Wanyou central crossing', fromView(228), fromView(230), 4, 4.48);
+  both('Wanyou main stair to west gallery', [0, 77.6, wanyouPlazaZ], fromView(246), 0.76, 4.48);
+  both('Wanyou return stair', [-28.92, 90.56, 0.202], [-29.41, 90.56, 8.26], 0, 8.4);
+  both('West gallery to Gezhi', fromView(230), [-27.834, 137.83, 3.821], 3.65, 4.48);
+  both('East gallery to Chongshi', fromView(42), fromView(241), 4, 4.48);
+  both('Hengxue to Dezheng side door', fromView(229), [20.8, 48.64, 9.43], 8.05, 9.56);
+  both('Lexue short flight', fromView(177), [20.8, 48.64, 9.43], 8.05, 9.56);
+  both('Gym stair to Boxue', fromView(271), fromView(230), 0.48, 4.67);
+  both('Gym landing to bridge', fromView(272), fromView(125), 3.9, 4.67);
+  both('Dezheng west front', [-28.92, 42.85, 0.165], [-10.8, 42.85, 1.003], 0, 1.16);
+  both('Dezheng west rear', [-28.92, 56, 0.181], [-10.7, 53.4, 1.003], 0, 1.16);
+  both('Wanyou four-step approach', fromView(276), [-25.26, 90.832, wanyouPlazaZ], 0, 0.85);
+  // The south end now follows the existing Dezheng rear landing (1.01 m).
+  both('Wanyou west gallery to plaza via Dezheng', fromView(257), fromView(49), 0, 1.03);
+  both('Wanyou west gallery to plaza via north entrance', fromView(276), fromView(49), 0.1, 0.88);
+  both('Wanyou east gallery to plaza', fromView(41), fromView(49), 0, 0.88);
+  both('Wanyou across raised plaza', [-25.26, 90.832, wanyouPlazaZ], fromView(118), 0.76, 0.88);
+  both('Wanyou plaza to auditorium', fromView(49), fromView(256), 0.76, 0.88);
+  both('Wanyou west stair from the gallery', fromView(284), fromView(286), 0.13, 0.88);
+  both('Wanyou west landing to main stair', fromView(286), fromView(287), 0.76, 0.88);
+  both('Wanyou high terrace', fromView(287), fromView(288), 0.76, 0.88);
+  both('Wanyou ground to landing', fromView(277), fromView(278), 0, 4.35);
+  both('Wanyou landing to top gallery', fromView(278), fromView(279), 4, 8.4);
+  both('Dezheng rear landing', fromView(281), [-22, 56, 1.003], 0, 1.16);
+  both('Wanyou gate to east staircase', fromView(282), fromView(283), 4, 9.56);
+  for (const n of [176, 259, 280, 285]) fromView(n);
 }
 console.log(
   'WALK TEST',

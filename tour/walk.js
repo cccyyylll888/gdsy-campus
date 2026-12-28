@@ -144,17 +144,71 @@ function inCarPark(x, y) {
     v = b * 0.977189 - a * 0.21237;
   return u > -3.79 && u < 52.43 && v > -0.165 && v < 31.27;
 }
+// Use the same height limits for pedestrian routes and the ground raster.
+const onDezhengSteps = (x, y) =>
+  (y > 36.53 && y < 55.9 && Math.abs(x) < 15.97) ||
+  (x >= -27.2 && x <= -12.635 && ((y > 41.57 && y < 44.13) || (y > 54.99 && y < 57))) ||
+  (x >= -14.29 && x <= -11.64 && y >= 53.65 && y <= 56.99);
+// The west gallery meets the raised plaza only at the Wanyou passage.
+// Farther south the separate rear flight belongs to Dezheng.
+const wanyouPlazaZ = 0.815;
+const wanyouStairEdge = (x, y) => {
+  if (y >= 89.36 && y < 91.565) return 27.4;
+  if (x > 0 && ((y >= 56.42 && y <= 61.2) || (y >= 62.93 && y <= 65.08))) return 26.5;
+  return 0;
+};
+const onWanyouPlaza = (x, y) => {
+  if (y < 53.975 || y >= 100.42) return false;
+  const u = Math.abs(x);
+  // The study wings have short flights. The two auditorium aisles stay
+  // level past the drinking stations, then slope down towards the stage.
+  if (y >= 91.565) return (u >= 11.284 && u <= 14.024) || (y < 93.57 && Math.abs(u - 22.624) < 1.2);
+  if (y >= 90.13 && u < 9.337) return false;
+  if (x > 20.71 && x <= 24.61 && y >= 56.18 && y < 56.42) return true;
+  if (u <= 25.14 && y >= 85.6 && y < 89.36) return true;
+  return u <= 20.71 || u <= wanyouStairEdge(x, y);
+};
+const onWanyouMainStair = (x, y, z) =>
+  z > wanyouPlazaZ + 0.07 && z < 4.45 && Math.abs(x) < 7.1 && y > 78.3 && y < 87.5;
 // The outer gallery crosses the ground-floor passage. Retain altitude on every stair.
 // Each teaching block has independent offsets for its two end stairs.
 const teachingWing = ([x, y, z]) => {
   if (z <= -0.02 || z >= 19.813) return '';
-  const eastAxis = 29.84 + (Math.min(y, 133.4) - 52.42) * (13.11 / 80.98);
+  // The map raster holds only the ground underneath the two raised galleries.
+  // Select an upper network by foot height, including small changes at landings.
+  const second = Math.abs(z - 4.196) < 0.68;
+  if (second || Math.abs(z - 8.208) < 0.68) {
+    const eastAxis = 29.84 + (clamp(y, 52.42, 133.4) - 52.42) * (13.11 / 80.98);
+    if (
+      (x > 10.45 && x < 42.12 && y > 87.76 && y < 91.65) ||
+      (Math.abs(x - eastAxis) < 2.2 && y > 52.4 && y < (second ? 141.8 : 132.55))
+    ) return y < 85 ? 'lexue' : 'hengxue';
+    if (x > 27.45 && x < 33.15 && y > 44.45 && y <= 52.4) return 'lexue';
+    if (
+      (x > -32.35 && x < -26.66 && y > 44.45 && y <= 105.33) ||
+      (x > -31 && x < -10.45 && y > 87.76 && y < 91.65) ||
+      (x > -34.43 && x < -27 && y > 100.8 && y < (second ? 125.8 : 121)) ||
+      (second && x > -34.4 && x < -23.3 && y > 122.2 && y < 138.63)
+    ) return 'boxue';
+  }
+  // The short flight on the third floor rises above the standard gallery.
+  if (z > 8.02 && z < 9.78 && x > 20 && x < 31.55 && y > 47.42 && y < 49.89)
+    return 'lexue';
   if (
-    (Math.abs(z - 4.196) < 0.68 || Math.abs(z - 8.208) < 0.68) &&
-    ((x > 18.75 && x < 42.12 && y > 87.76 && y < 90.78) ||
-      (Math.abs(x - eastAxis) < 2.17 && y > 89.36 && y < (z < 6 ? 137.9 : 132.55)))
-  )
-    return 'hengxue';
+    (second && Math.abs(x) <= 10.45 && y > 86.3 && y < 105.55) ||
+    onWanyouMainStair(x, y, z) ||
+    (z > 0.29 && z < 8.65 && x > -34.1 && x < -29.2 && y > 89.5 && y < 97.23)
+  ) return 'wanyou';
+  if (
+    (z > 0.23 && z < 4.76 && x > -38.13 && x < -35.93 && y > 15.2 && y < 24.62) ||
+    (second && (
+      (x > -38.7 && x < -34.39 && y > -29.2 && y < 25.66) ||
+      (x > -35.4 && x < -26.02 && y > 16.35 && y < 23.9) ||
+      (x > -31.6 && x < -26.31 && y >= 23.9 && y <= 44.45) ||
+      (x > -35.4 && x < -26.02 && y > -29.2 && y < -23.3) ||
+      (x > -31.2 && x < -27.2 && y > -116.9 && y < -26.1)
+    ))
+  ) return 'boxue';
   // Boxue has a glazed west end and a separate flight outside its east end.
   if (
     (x > -89.33 && x < -83.02 && y > 43.845 && y < 49.745) ||

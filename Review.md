@@ -190,7 +190,7 @@
 | [180](https://cccyyylll888.github.io/gdsy-campus/#review=180) | 09、15 · 分区 | 两栋宿舍 · 西端外廊和内院 |
 | [181](https://cccyyylll888.github.io/gdsy-campus/#review=181) | 09、15 · 分区 | 尔雅楼与新进楼 · 屋顶及横桥 |
 | [182](https://cccyyylll888.github.io/gdsy-campus/#review=182) | 09 · 分区 | 两舍之间 · 从棚下看小卖部 |
-| [183](https://cccyyylll888.github.io/gdsy-campus/#review=183) | 09 · 分区 | 小卖部 · 售卖窗和通廊 |
+| [183](https://cccyyylll888.github.io/gdsy-campus/#review=183) | 09 · 分区 | 小卖部 · 玻璃门和通廊 |
 | [184](https://cccyyylll888.github.io/gdsy-campus/#review=184) | 12、03、15 · 分区 | 教学楼东侧 · 校墙内的通道 |
 | [185](https://cccyyylll888.github.io/gdsy-campus/#review=185) | 12、05、11 · 分区 | 教学楼西侧 · 弧楼与敬师亭的岔路 |
 | [186](https://cccyyylll888.github.io/gdsy-campus/#review=186) | 12、06 · 分区 | 图书馆西角 · 转弯与广场 |
@@ -262,6 +262,48 @@
 | [252](https://cccyyylll888.github.io/gdsy-campus/#review=252) | 09 · 分区 | 饭堂二楼 · 木柱与环形吧台 |
 | [253](https://cccyyylll888.github.io/gdsy-campus/#review=253) | 09 · 分区 | 饭堂 · 二至三楼内梯（位置推定） |
 | [254](https://cccyyylll888.github.io/gdsy-campus/#review=254) | 09 · 分区 | 饭堂三楼 · 临窗圆桌（布局推定） |
+| [255](https://cccyyylll888.github.io/gdsy-campus/#review=255) | VLOG 00:14 | 万有楼 · 学术报告厅 |
+| [256](https://cccyyylll888.github.io/gdsy-campus/#review=256) | VLOG 00:07 | 报告厅 · 侧门与饮水处 |
+| [257](https://cccyyylll888.github.io/gdsy-campus/#review=257) | VLOG 00:25 | 博学楼 · 西直廊和花池 |
+| [258](https://cccyyylll888.github.io/gdsy-campus/#review=258) | VLOG 00:29 | 万有楼 · 西侧过厅 |
+| [259](https://cccyyylll888.github.io/gdsy-campus/#review=259) | VLOG 00:31 | 承运坛西 · 石凳与庭院 |
+| [260](https://cccyyylll888.github.io/gdsy-campus/#review=260) | VLOG 01:25 | 教室样间 · 前黑板与投屏 |
+| [261](https://cccyyylll888.github.io/gdsy-campus/#review=261) | VLOG 00:41 | 教室样间 · 后墙和窗帘 |
+| [262](https://cccyyylll888.github.io/gdsy-campus/#review=262) | VLOG 00:55 | 小卖部 · 货架和冷柜 |
+| [263](https://cccyyylll888.github.io/gdsy-campus/#review=263) | VLOG 01:03 | 小卖部 · 收银台和出口 |
+| [264](https://cccyyylll888.github.io/gdsy-campus/#review=264) | VLOG 01:12 | 小卖部 · 从店内看连廊 |
+| [265](https://cccyyylll888.github.io/gdsy-campus/#review=265) | VLOG 01:37 | 饭堂首层 · 热菜取餐窗 |
+| [266](https://cccyyylll888.github.io/gdsy-campus/#review=266) | VLOG 01:44 | 饭堂首层 · 排队区与格栅顶 |
+| [267](https://cccyyylll888.github.io/gdsy-campus/#review=267) | VLOG 01:18 | 尔雅楼 · 临校道门廊 |
+| [268](https://cccyyylll888.github.io/gdsy-campus/#review=268) | VLOG 01:47 | 尔雅楼 · 西廊与宣传栏 |
+| [269](https://cccyyylll888.github.io/gdsy-campus/#review=269) | VLOG 01:50 | 一体北廊 · 长椅与管道 |
+| [270](https://cccyyylll888.github.io/gdsy-campus/#review=270) | VLOG 01:51 | 一体北梯 · 楼梯口与壁挂电话 |
+| [271](https://cccyyylll888.github.io/gdsy-campus/#review=271) | VLOG 01:54 | 一体北梯 · 沿红砖墙上楼 |
+| [272](https://cccyyylll888.github.io/gdsy-campus/#review=272) | VLOG 01:56 | 一体北梯 · 二楼外廊 |
+| [273](https://cccyyylll888.github.io/gdsy-campus/#review=273) | VLOG 02:00 | 一体内场 · 台口和两侧投屏 |
+| [274](https://cccyyylll888.github.io/gdsy-campus/#review=274) | VLOG 04:29 | 二体 · 红砖墙与成对高窗 |
+| [275](https://cccyyylll888.github.io/gdsy-campus/#review=275) | VLOG 05:34 | 二体 · 看台前沿望跑道 |
+| [276](https://cccyyylll888.github.io/gdsy-campus/#review=276) | VLOG 00:27 | 万有楼西过厅 · 左梯与右侧短阶 |
+| [277](https://cccyyylll888.github.io/gdsy-campus/#review=277) | VLOG 00:28 | 万有楼西侧 · 向左折返上楼 |
+| [278](https://cccyyylll888.github.io/gdsy-campus/#review=278) | 连通校对 | 博学楼方向 · 穿万有楼二楼去承运坛 |
+| [279](https://cccyyylll888.github.io/gdsy-campus/#review=279) | 连通校对 | 承运坛西廊 · 三楼回万有楼 |
+| [280](https://cccyyylll888.github.io/gdsy-campus/#review=280) | VLOG 00:22 | 博学楼西直廊 · 德政楼前短梯 |
+| [281](https://cccyyylll888.github.io/gdsy-campus/#review=281) | VLOG 00:24 | 博学楼西直廊 · 德政楼后短梯 |
+| [282](https://cccyyylll888.github.io/gdsy-campus/#review=282) | 连通校对 | 万有楼 · 二楼平台通往大台阶 |
+| [283](https://cccyyylll888.github.io/gdsy-campus/#review=283) | 连通校对 | 乐学楼三楼 · 短梯上方的德政楼侧门 |
+| [284](https://cccyyylll888.github.io/gdsy-campus/#review=284) | 00:27–00:28 | 万有广场 · 从西廊上四级台阶 |
+| [285](https://cccyyylll888.github.io/gdsy-campus/#review=285) | 00:24–00:27 | 万有广场 · 隔着绿带看高差 |
+| [286](https://cccyyylll888.github.io/gdsy-campus/#review=286) | 反向校对 | 万有广场 · 从高台回望西廊 |
+| [287](https://cccyyylll888.github.io/gdsy-campus/#review=287) | 00:04–00:06 | 万有广场 · 中央大台阶与报告厅 |
+| [288](https://cccyyylll888.github.io/gdsy-campus/#review=288) | 反向校对 | 万有广场 · 从西侧望向德政楼 |
+| [289](https://cccyyylll888.github.io/gdsy-campus/#review=289) | 00:27.00 | 西廊 · 走到万有楼前 |
+| [290](https://cccyyylll888.github.io/gdsy-campus/#review=290) | 00:24–00:26 | 西廊 · 从德政楼望向万有楼 |
+
+从德政楼后梯沿西廊向北看，依次切到第 290、285、289 帧。石凳和竖杆护栏沿绿带延伸到万有楼过厅，白圆柱后只有一处右转上广场的短梯。第 276 帧左边的长梯通楼上。第 284 帧面向四级短梯，第 286 帧从梯顶回望。第 287、288 帧沿广场向北、向南看，可核对门口和两侧走廊的高差。
+
+第 276 至 283 帧检查连廊。第 277 帧沿面前的楼梯往上，在半层平台向左转身，上二楼。第 278 帧从二层往北穿过万有楼，左转后向右接承运坛西廊。第 279 帧从上层反向核对桥头。第 282 帧从大台阶西侧绕过红砖门柱进入中央平台，再从另一边走到东廊。
+
+第 255 至 275 帧对应《省实上学&布服来战&体育节VLOG》。时间按原片起点计，指向参考镜头。相机按模型净空调整，未做镜头畸变标定。按第 271 帧的朝向登上一体北梯，出梯向左绕过栏杆即可到通往博学楼的花廊。第 260、261 帧为既有教室样间。
 
 第 249 至 254 帧可查看饭堂室内。从东北门进入圆厅后向西走到一楼取餐窗。沿操场侧外梯到二楼，从圆桌区向东走，再转向南厅，可经内梯上三楼。一楼按补充照片和食堂探访视频布置。二楼树形柱和围柱餐位参考校园视频。内梯位置、三楼分区及桌椅数量为推定。
 
@@ -315,6 +357,18 @@ Review.blend 打开时停在第 241 帧。沿东直廊直行可进入崇实楼�
 | 112 | [06-library.blend](parts/06-library.blend) | 三层特藏 |
 | 49、69、117、118 | [02-wanyou.blend](parts/02-wanyou.blend) | 首层报告厅、大台阶与侧门 |
 | 249–254 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂一楼餐区与取餐窗、二三楼和内梯 |
+| 255、256、258 | [02-wanyou.blend](parts/02-wanyou.blend) | 学术报告厅、侧门和过厅 |
+| 257、260、261 | [03-teaching.blend](parts/03-teaching.blend) | 博学西廊和乐学楼教室样间 |
+| 259 | [12-roads.blend](parts/12-roads.blend) | 承运坛西侧直廊 |
+| 262–268 | [09-dorms.blend](parts/09-dorms.blend) | 小卖部、饭堂一楼、尔雅楼门廊 |
+| 269–273 | [07-gym.blend](parts/07-gym.blend) | 一体北侧楼梯、二楼外廊和内场 |
+| 274、275 | [08-track.blend](parts/08-track.blend) | 二体临场高窗与看台护栏 |
+| 289–290 | [02-wanyou.blend](parts/02-wanyou.blend)　[03-teaching.blend](parts/03-teaching.blend) | 西廊连续护栏、末段石凳与过厅入口 |
+| 284–288 | [02-wanyou.blend](parts/02-wanyou.blend)　[15-trees.blend](parts/15-trees.blend) | 广场高台、双横栏、短阶、门口与花池树木 |
+| 276–279、282 | [02-wanyou.blend](parts/02-wanyou.blend) | 西侧折返梯、过厅、桥头与大台阶平台 |
+| 277–279 | [05-chongshi.blend](parts/05-chongshi.blend) | 弧厅背墙与楼梯的交接 |
+| 280、281 | [03-teaching.blend](parts/03-teaching.blend) | 德政楼西侧前后短梯 |
+| 283 | [04-clock.blend](parts/04-clock.blend) | 三楼东侧短梯与门内平台 |
 | 114–116 | [09-dorms.blend](parts/09-dorms.blend) | 饭堂外楼梯、平台和圆桌区入口 |
 | 114–116 | [15-trees.blend](parts/15-trees.blend) | 楼梯外侧的绿化带 |
 | 113 | [06-library.blend](parts/06-library.blend) | 弧形遮阳带 |

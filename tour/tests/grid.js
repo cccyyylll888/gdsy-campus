@@ -17,12 +17,19 @@ for (let i = 0; i < tot; i++) {
   let x = minX + (i % mx) * unitCell,
     y = minY + ((i / mx) | 0) * unitCell;
   if (!allowedGround(x, y)) continue;
-  let top = 0.53;
+  let top = onWanyouPlaza(x, y) ? wanyouPlazaZ + 0.07 : 0.53;
   if (y > 78 && y < 114 && Math.abs(x) < 10.8) {
-    let d = Math.hypot(x, y - 111.98);
-    if (d < 33.44) top = Math.min(4.56, 0.55 + Math.max(0, 32.99 - d) * 0.497);
+    // The main stair rises in two arcs of 14 and 8 treads, with a level
+    // landing between them. Sample the actual mesh below the next tread.
+    const d = 33 - Math.hypot(x, y - 112);
+    if (d >= -0.4) {
+      const run = clamp(d, 0, 14 * 0.335) + Math.max(0, d - 5.69);
+      top = Math.min(4.56, wanyouPlazaZ + 0.24 + run * 3.35 / (22 * 0.335));
+    }
   }
-  if (y > 36.53 && y < 55.9 && Math.abs(x) < 15.97) top = 1.083;
+  // The west ground gallery meets two short Dezheng flights. Never lift the
+  // whole raster onto the gallery above.
+  if (onDezhengSteps(x, y)) top = 1.083;
   let z = w.floor(x, y, top);
   if (z < -0.012 || w.blocked(x, y, z, 0.322)) continue;
   grid[i] = Math.round(100 * z);

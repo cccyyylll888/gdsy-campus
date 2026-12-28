@@ -24,7 +24,11 @@ class IndoorWalk {
     this.points = [];
     this.links = [];
     this.gates = [];
-    const w = nav.world,
+    this.addRoom(room);
+  }
+  // Share graph nodes at gallery junctions, but keep each wing's own stairs.
+  addRoom(room) {
+    const w = this.nav.world,
       ns = this.points,
       edges = this.links,
       gates = this.gates;
@@ -72,6 +76,63 @@ class IndoorWalk {
       }
       if (Math.abs(p[2] - endZ) > 0.22) throw new Error(room + ' level mismatch ' + [p, endZ].join('/'));
     };
+    if (room === 'teaching') {
+      this.addRoom('lexue');
+      this.addRoom('hengxue');
+      this.addRoom('boxue');
+      const elbow = [35.886, 89.767];
+      const levels = [0.202, 4.21, 8.26];
+      for (let i = 1; i < levels.length; i++) {
+        const z = levels[i];
+        span(z, [
+          [33.8, 45.92], [31.25, 45.92], [31.25, 48.64], [31.25, 49.791],
+          [29.84, 52.931], [30.03, 58.4], [33.21, 77], elbow,
+        ]);
+        span(z, [[19.36, 89.767], [11.611, 89.767]]);
+        const turn = [-28.92, 89.87];
+        span(z, [
+          [-31.36, 45.886], [-31.36, 49.886], [-28.92, 53.036], turn, [-11.65, 89.87],
+        ]);
+        // Enter the Wanyou return stair from the lower west passage. Share its
+        // landings with the gallery at the matching height, never the deck above.
+        const landing = [-29.41, 90.56], foot = [-31.5, 90.56];
+        span(levels[i - 1], [
+          i === 1 ? [-28.92, 90.56] : landing, foot, [-31.5, 92.28], [-31.5, 96.36],
+          [-32.96, 96.36], [-32.96, 90.56], foot, landing,
+        ], z, i === 1);
+        const west = [
+          turn, landing, [-29.41, 103.2], [-31.64, 104.13], [-32.43, 106.43], [-32.43, 119.5],
+        ];
+        if (i === 1) west.push(
+          [-32.43, 122.55], [-28.92, 124.57], [-25.605, 124.957], [-25.29, 125.48],
+          [-25.29, 136.51], [-27.826, 136.54], [-27.834, 137.83],
+        );
+        span(z, west, i === 1 ? 3.821 : 8.208);
+      }
+      // Wanyou has one cross-passage above the auditorium. The third floor
+      // stays open over the hall, so switch sides via the second floor.
+      const center = [0, 92.76];
+      span(wanyouPlazaZ, [[0, 77.6], [0, 88.2], center], 4.2, true);
+      span(4.21, [
+        [-11.65, 89.87], [-11.65, 90], [-6.55, 90], [-6.55, 92.76], center,
+        [6.55, 92.76], [6.55, 90], [11.611, 90], [11.611, 89.767],
+      ]);
+      span(8.246, [[31.25, 48.64], [24.62, 48.64], [20.8, 48.64]], 9.43);
+      span(4.196, [[42.95, 136.5], [42.95, 140]]);
+      // The north flight meets the high deck. The two short steps down to the
+      // bridge sit around its head, between the outer rail and the stairwell.
+      const head = [-37.04, 14.37];
+      span(0.138, [[-37.04, 26.96], head], 4.502, true);
+      span(4.502, [
+        head, [-35.167, 14.37], [-35.167, 19.936], [-31.633, 19.936],
+        [-28.92, 19.936], [-28.92, 45.886], [-31.36, 45.886],
+      ], 4.196);
+      span(4.502, [
+        head, [-35.8, 14.37], [-35.8, -26.87], [-28.96, -26.87],
+        [-29.33, -44.53], [-29.33, -108.7], [-29.33, -115.57],
+      ], 4.41);
+      return;
+    }
     if (room === 'boxue') {
       const floors = [0.166, 4.196, 8.246, 12.296, 16.346],
         west = [-87.836, 45.02],
@@ -169,10 +230,11 @@ class IndoorWalk {
       for (const sign of [-1, 1]) {
         const x = 12.675 * sign,
           mid = 3.855 * sign;
+        // Join the plaza at each door, before the slope along the side aisle.
         span(
-          0.184,
+          wanyouPlazaZ,
           [
-            [x, 93.51],
+            [x, 92.1],
             [x, 101.114],
             [mid, 101.114],
             [0, 101.114],
@@ -526,6 +588,18 @@ class AcrossCampus {
         }
       }
     }
+    // The paved plaza and its entrance stairs connect the two galleries.
+    // They are wider than the mapped lines, so unmarked paving would otherwise
+    // cost as much as grass and send visitors south via the Dezheng stair.
+    const first = this.at(-27.4, 53.975), last = this.at(-27.4, 91.565);
+    const width = this.at(27.4, 53.975) - first;
+    for (let row = first; row <= last; row += m) {
+      for (let i = row; i <= row + width; i++) {
+        if (this.r[i] < 0 || out[i] <= 22) continue;
+        const [x, y, z] = this.point(i);
+        if (y < 91.565 && z <= wanyouPlazaZ + 0.07 && onWanyouPlaza(x, y)) out[i] = 22;
+      }
+    }
     return out;
   }
   favourable(a, b, limit = 24.4) {
@@ -570,8 +644,13 @@ class AcrossCampus {
       dx = end[0] - a[0],
       dy = end[1] - a[1];
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.073));
-    for (let i = 1; i <= n; i++)
+    const belowStair = from[2] <= wanyouPlazaZ + 0.07 && end[2] <= wanyouPlazaZ + 0.07;
+    for (let i = 1; i <= n; i++) {
       if (!w.tryStep(a, from[0] + dx * (i / n), from[1] + dy * (i / n), 0.264)) return false;
+      // A straight shortcut between the two sides cuts through the curved
+      // first tread. Keep level paths on the plaza as we simplify the route.
+      if (belowStair && onWanyouMainStair(a[0], a[1], a[2])) return false;
+    }
     return Math.abs(a[2] - end[2]) < 0.39;
   }
   tower() {
@@ -585,8 +664,8 @@ class AcrossCampus {
   indoor(point) {
     const wing = teachingWing(point);
     if (wing) {
-      if (!this[wing]) this[wing] = new IndoorWalk(this, wing);
-      return this[wing];
+      if (!this.teaching) this.teaching = new IndoorWalk(this, 'teaching');
+      return this.teaching;
     }
     if (inAuditorium(point)) {
       if (!this.hall) this.hall = new IndoorWalk(this, 'auditorium');

@@ -691,6 +691,48 @@ void main(){
     access=.411+.589*access;
   }
  }
+ // Light reflected from the open plaza reaches the stair cheeks and
+ // the first bays of the covered walk. Fade into the unlit passage.
+ if (P.x > -34. && P.x < -23. && P.y > 82. && P.y < 98. && P.z < 3.93) {
+    float entry=smoothstep(82.,88.3,P.y)*(1.-smoothstep(91.58,98.,P.y));
+    entry*=smoothstep(-34.,-31.47,P.x)*(1.-smoothstep(-26.,-23.,P.x));
+    entry*=1.-smoothstep(3.03,3.93,P.z);
+    float east=smoothstep(-30.68,-26.47,P.x);
+    float reflectance=entry*mix(.46,1.,east);
+    indirect+=vec3(.373,.378,.417)*reflectance*(.87+.20*n.z);
+    access=mix(access,.64+.36*access,reflectance);
+    // Warm ceramic trim at the foot of the return stair. Reflectance on
+    // the shaded tiled return is lower than on the polished floor.
+    if (P.z < .23 && n.z>.73 && P.x < -30.27 && P.x > -30.89)
+       indirect+=vec3(.43,.36,.31)*entry;
+    if (mid==0. && P.y>91.48 && P.x> -27.52 && n.y<-.8)
+       indirect*=vec3(.804,.755,.692);
+ }
+ // The west walk is open to a strip of planting on both sides.
+ // Cool skylight reaches the horizontal tiles through the railings.
+ if (P.x > -31.6 && P.x < -26.6 && P.y > 55. && P.y < 87. && P.z < 3.84) {
+    float strip=smoothstep(55.,61.,P.y)*(1.-smoothstep(83.3,87.,P.y));
+    float low=strip*(1.-smoothstep(.65,3.84,P.z));
+    float flank=mix(.36,.54,clamp(n.z,0.,1.));
+    if (n.z < .28 && (mid==0. || P.x < -30.54)) flank=.75;
+    if (n.z > .7 && P.z > .53 && P.x > -27.46) flank=.25;
+    indirect+=vec3(.19,.245,.295)*low*flank;
+    access=mix(access,.55+.45*access,low*flank);
+    if (mid==7.) c*=mix(vec3(1.),vec3(.65,.77,.92),strip);
+    if (mid==0.) indirect+=vec3(.013,.044,.098)*strip;
+    if (P.z<.22 && n.z>.73) indirect*=mix(vec3(1.),vec3(1.,.961,.923),strip);
+    if (P.x < -30.54 && P.z < .78 && abs(n.z)<.23) indirect+=vec3(.26,.28,.28)*strip;
+ }
+ // Diffuse skylight over the pale granite, attenuated under the canopy.
+ if (mid==54. && P.z>.79 && P.z<.84 && n.z>.8 && abs(P.x)<26.2 && P.y>53.9 && P.y<91.75)
+    indirect+=vec3(.275,.272,.316)*(1.-smoothstep(84.,91.7,P.y));
+ // The open ends of the two door recesses receive diffuse daylight.
+ if (abs(P.x) > 10.4 && abs(P.x) < 15. && P.y > 87. && P.y < 94. && P.z < 4.) {
+    float portico=(1.-smoothstep(1.1,2.28,abs(abs(P.x)-12.70)))*
+      smoothstep(87.,90.3,P.y)*(1.-smoothstep(91.3,94.,P.y));
+    indirect+=vec3(.201,.235,.257)*portico;
+    access=mix(access,.51+.49*access,portico);
+ }
  vec3 bounce=mix(vec3(1.18,.905,.734),vec3(1.),openness);
  direct*=mix(vec3(1.),vec3(1.384,1.038,.675),mood);
  indirect*=mix(vec3(1.),vec3(1.08,.981,.937),mood);
