@@ -10,6 +10,7 @@ src = ROOT / "tour/gl"
 AS = ROOT / "textures"
 CACHE = ROOT / ".build/scene"
 import cv2 as cv, moderngl as gl
+from foliage import CROWN_LUMA, surface_channels
 
 start = time.perf_counter()
 
@@ -212,6 +213,7 @@ class Lighting:
             table[2, i, 0] = styles.get(m["name"], 300 + i)
             tex = m["tex"]
             den = {
+                **CROWN_LUMA,
                 "leafy_grass": 0.50,
                 "sparse_grass": 0.24,
                 "aerial_grass_rock": 0.38,
@@ -229,28 +231,11 @@ class Lighting:
         self.mat.use(0)
         side = 1024
         self.atlas = c.texture_array((side, side, len(names)), 2)
+        leaves = {m["tex"] for m in mats if m["kind"] == 3}
         for i, tex in enumerate(names):
-            path = AS / (tex + ".png")
-            if not path.is_file():
-                path = AS / (tex + ".jpg")
-            im = cv.imdecode(np.fromfile(path, dtype=np.uint8), -1)
-            if im.shape[:2] != (side, side):
-                im = cv.resize(
-                    im,
-                    (side, side),
-                    interpolation=cv.INTER_AREA
-                    if im.shape[0] > side
-                    else cv.INTER_LINEAR,
-                )
-            if im.ndim == 2:
-                gr = im
-            else:
-                gr = cv.cvtColor(im, cv.COLOR_BGR2GRAY)
-            alpha = (
-                im[:, :, 3]
-                if im.ndim == 3 and im.shape[2] == 4
-                else np.full_like(gr, 255)
-            )
+            gr, alpha = surface_channels(AS, tex, side, tex in leaves)
+            if alpha is None:
+                alpha = np.full_like(gr, 255)
             tx = np.ascontiguousarray(np.dstack([gr, alpha])[::-1], dtype="uint8")
             self.atlas.write(tx, viewport=(0, 0, i, side, side, 1))
         self.atlas.build_mipmaps()

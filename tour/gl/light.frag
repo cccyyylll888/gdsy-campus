@@ -210,6 +210,16 @@ vec2 diningXY(vec2 xy){
  return vec2(dot(p,vec2(.9971888,.0749297)),dot(p,vec2(-.0749297,.9971888)));
 }
 
+// Use projected UV footprint in both the eye and the light pass.
+// A distant branch loses contrast as its leaves shrink below one texel.
+float leafCutoff(vec2 st){
+ vec2 w=fwidth(st);
+ float span=max(w.x,w.y);
+ // The denser leaf and cluster masks retain gaps when reduced to 16–64 px.
+ if(mid>=74. && mid<=89.)
+  return .438+.053*smoothstep(.003,.047,span)-.16*smoothstep(.105,.48,span);
+ return mix(.36,.30,smoothstep(.014,.095,span));
+}
 void main(){
  if(mid==505.)discard;
  vec3 V=eye-P;
@@ -239,9 +249,12 @@ void main(){
  float grain=1.;
  if (M.x>=0.){
   vec2 tx=texture(maps, vec3(uv,M.x)).rg;
-  if(kind==3&&tx.g<.356)discard;
   grain=tx.r*M.y;
-  if(kind==3)grain=clamp(grain,.46,1.56);
+  if(kind==3){
+   if(tx.g<leafCutoff(uv))discard;
+   // Undo coverage weighting only after mip filtering.
+   grain=clamp(grain/max(tx.g,.25),.27,1.48);
+  }
   else if(mid>142.5&&mid<147.5)grain=grain*grain;
   else if(mid==126.)grain=grain*grain;
   else if(mid==61.||mid==62.||mid==64.||(mid>117.5&&mid<121.5)){
@@ -265,7 +278,9 @@ void main(){
    c*=mix(vec3(.8,.68,.57),vec3(1.18,1.18,1.06),age);
    c*=.43+.71*barkA+.36*barkB;
    c=mix(c,vec3(.296,.263,.188),.797*old);
-   c*=mix(vec3(.48,.69,.46),vec3(1.),smoothstep(.1,.85,P.z+old*.46));
+   float root=smoothstep(.06,.55,P.z+.10*(barkB-.5));
+   c*=mix(vec3(.32,.43,.27),vec3(1.),root);
+   c*=mix(vec3(.79,.91,.74),vec3(1.),smoothstep(.28,.91,P.z+old*.34));
   }
   if(mid>=180. && mid<=183. && abs(n.z)>.78){
    // Concrete blooms, damp patches, fine aggregate, and small variations in repaired bays.
@@ -283,7 +298,9 @@ void main(){
   if(mid==11.||mid==7.)c*=vec3(1.08,.982,.941);
  }
  float nl=dot(n,sunDir);
- float vis=visibility(P,n,nl);
+ // On two-sided leaves bias the shadow lookup towards the light,
+ // including when the camera sees the underside of the leaf.
+ float vis=visibility(P,kind==3&&nl<0.?-n:n,nl);
  float up=n.z*.5+.5;
  float ambient=.345+.087*up;
  vec3 indirect=mix(vec3(.256,.207,.165),vec3(.284,.376,.469),smoothstep(-.88,.91,n.z));
@@ -347,13 +364,19 @@ void main(){
   if(reflecting==1)ve=mix(ve,probe(P,refl,1.6,blue),.838);
   spec=ve*(.145+.454*pow(1.-nv,3.3))+vec3(1.,.897,.773)*pow(max(.0,dot(n,H)),177.)*vis;
  }else if(kind==3){
-  float transmix=.46+.54*abs(nl);
-  direct=vec3(1.263,1.34,.976)*transmix*vis;
-  indirect=vec3(.212,.276,.242)*(.75+.316*up);
-  float back=pow(max(0.,dot(-V,sunDir)),4.);
-  c*=vec3(1.014,1.028,.828)+back*vec3(.521,.497,.092);
-  c*=mix(.719,1.33,value2(P.xy*1.53+P.z*2.03));
-  spec=vec3(.057)*pow(max(.0,dot(n,H)),22.)*vis;
+  // Broad diffuse lobe for groups of leaves with varied orientations.
+  // Thin backlit leaves carry warmer transmitted light into the canopy.
+  float frontLit=max(nl,0.);
+  float behind=max(-nl,0.);
+  float forward=pow(max(.0,dot(-V,sunDir)),5.);
+  float patchLight=value2(P.xy*1.53+P.z*2.03);
+  float tissue=smoothstep(.44,1.28,grain);
+  vec3 warm=vec3(1.13,1.17,.72);
+  vec3 trans=warm*(.53+.73*forward)*(.72+.45*tissue);
+  direct=(vec3(1.27,1.29,1.07)*(.28+.72*frontLit)+trans*behind)*vis;
+  indirect=mix(vec3(.166,.201,.135),vec3(.241,.312,.295),up);
+  c*=mix(vec3(.73,.81,.83),vec3(1.19,1.13,.94),patchLight);
+  spec=vec3(.042)*pow(max(.0,dot(n,H)),24.)*frontLit*vis*(.47+tissue);
  }else if(kind==1){
   // Glazing: variations in panel flatness, sky, ground and drapery
   float f=pow(1.-nv,4.5);
@@ -465,12 +488,21 @@ void main(){
   float t=smoothstep(36.9,41.1,northXY.y)*(1.-smoothstep(3.98,4.5,P.z));
   access*=mix(1.,.539,t*(1.-smoothstep(.31,.78,openness)));
  }
- if(kind==3) access=mix(.21,1.,openness);
+ if(kind==3) access=mix(.29,1.,openness);
  if(kind==6) access=1.;
- if(mid>129.5&&mid<137.5){
-  access=.82;
-  direct=vec3(1.173,1.125,.773)*(.74+.26*abs(nl))*vis;
+ bool grassBlade=mid>129.5&&mid<137.5;
+ if(grassBlade){
+  access=mix(.35,.96,openness);
+  direct=vec3(1.173,1.125,.773)*(.61+.39*abs(nl))*vis;
   indirect=vec3(.31,.384,.348);
+ }
+ // Continuous patches of dried grass across both the turf and individual blades.
+ if(grassBlade||(mid>=61.&&mid<=63.)||(mid>=118.&&mid<=121.)){
+  float meadow=value2(P.xy*.67+vec2(2.5,-.7));
+  float tufts=value2(P.xy*4.7);
+  float dry=smoothstep(.42,.79,meadow*.62+tufts*.38);
+  c*=mix(vec3(.83,.89,.91),vec3(1.43,1.07,.77),dry);
+  c*=.86+.24*tufts;
  }
  if(mid>=418.5&&mid<421.5){
   float oxide=value2(P.xy*26.53+P.z*16.12);

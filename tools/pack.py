@@ -7,6 +7,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 import cv2 as cv
+from foliage import CROWN_LUMA, surface_channels
 
 out = root / ".build/data"
 out.mkdir(exist_ok=True, parents=True)
@@ -47,6 +48,7 @@ def materials():
         tab[2, i, 0] = st.get(m["name"], 300 + i)
         tex = m["tex"]
         den = {
+            **CROWN_LUMA,
             "leafy_grass": 0.5,
             "sparse_grass": 0.24,
             "aerial_grass_rock": 0.38,
@@ -59,23 +61,15 @@ def materials():
     db["sides"] = []
     log("Materials", len(mats), len(keys))
     n = 768
+    leaves = {m["tex"] for m in mats if m["kind"] == 3}
     for i, key in enumerate(keys):
-        p = A / (key + ".png")
-        if not p.is_file():
-            p = A / (key + ".jpg")
-        im = cv.imdecode(np.fromfile(p, dtype=np.uint8), -1)
-        im = cv.resize(
-            im,
-            (n, n),
-            interpolation=cv.INTER_AREA if im.shape[0] > n else cv.INTER_LINEAR,
-        )
-        gr = cv.cvtColor(im, cv.COLOR_BGR2GRAY) if im.ndim == 3 else im
+        gr, alpha = surface_channels(A, key, n, key in leaves)
         dest = out / ("tex%02d" % i)
-        if im.ndim == 3 and im.shape[2] == 4:
-            # No premultiplication on leaves. Store opacity in the green channel.
-            data = np.stack((gr, im[:, :, 3], gr), axis=2)
+        if alpha is not None:
+            # WebP chroma subsampling would bleed the mask into the leaf shading.
+            data = np.stack((gr, alpha, gr), axis=2)
             Image.fromarray(data[::-1]).save(
-                dest.with_suffix(".webp"), quality=94, method=4
+                dest.with_suffix(".webp"), lossless=key in leaves, quality=94, method=4
             )
             db["sides"].append(1)
         else:

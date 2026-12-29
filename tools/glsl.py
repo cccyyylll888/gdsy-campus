@@ -109,17 +109,8 @@ vec3 tone(vec3 color){
             "col=vec4(tone(min(colour,vec3(9.8))),1.);",
         )
     )
-    light = light.replace(
-        "float openness=skyLight(P,kind==3?vec3(0,0,1):n);",
-        "float openness=skyLight(P,kind==3?vec3(0,0,1):n);if(kind==3)openness=.227+.778*openness;",
-    )
     light = light.replace("smoothstep(.46,.497,d)", "smoothstep(.435,.497,d)").replace(
         "if(d<.46)", "if(d<.435)"
-    )
-    # Lower foliage coverage is stabilised over distant mip levels.
-    light = light.replace(
-        "if(kind==3&&tx.g<.356)discard;",
-        "if(kind==3&&tx.g<mix(.354,.304,smoothstep(43.,128.,distanceTo)))discard;",
     )
     # Nudge thin water strokes in the fragment stage in the same way as the offline film.
     grade = es(sky(text("grade.frag")))

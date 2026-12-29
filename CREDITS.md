@@ -28,3 +28,7 @@
 
 
 运动区与相机复核参考 [2022 年公开视频](https://www.bilibili.com/video/BV11G41157oY/)、[2023 年航拍照片](https://commons.wikimedia.org/wiki/File:Aerial_View,_Liwan_Campus,_Guangdong_Experimental_High_School_20230827-B.jpg) 和 [运动场翻新记录](https://www.bsmcn.com/news/hydtxq/1499)。亭子和连廊另参照[省实 AP 近照](https://www.siagz.com/template/cms/default/images/xiao3.jpg)、[校友相册](https://www.sohu.com/a/228270860_99976835)和[荔湾新生攻略](https://www.bangnizexiao.com/school/1105/news/12404/)。图书馆参考[设计单位项目图集](http://gd-adg.com/ShowCase_list/atccategoryid_4453_articleid_415973_language_zh-CN#ad-image-6)和[广州日报报道](https://huacheng.gz-cmc.com/pages/2022/05/20/0f3f3cbfe3ee4ba3b0efa5ae1f9baa68.html)。仅提供来源链接，未收录视频或参考照片。
+
+## 枝叶面片
+
+本次更新的 `textures/cluster.png` 和 `textures/leaf.png` 为使用 OpenAI 图像生成工具新生成的透明灰度枝叶纹理，模型按材质染色。两张纹理不属于上文的 CC0 环境资产。实拍和参考录屏只用于本地比对。
