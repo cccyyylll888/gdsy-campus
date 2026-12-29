@@ -1,6 +1,8 @@
 #version 330
 uniform sampler2DArray maps;
 in vec2 uv;
+in vec3 P;
+uniform vec4 shootZone;
 flat in vec4 T;
 flat in vec4 M;
 flat in float mid;
@@ -16,5 +18,7 @@ float leafCutoff(vec2 st){
 }
 void main(){
  if(T.w==7.||mid==505.)discard;
- if(T.w==3.0 && texture(maps,vec3(uv,M.x)).g<leafCutoff(uv))discard;
+ if(M.w== -1. && distance(P,shootZone.xyz)<shootZone.w)discard;
+ if(M.w== -2. && distance(P,shootZone.xyz)>shootZone.w+.2)discard;
+ if(T.w==3.0 && M.x>=0. && texture(maps,vec3(uv,M.x),-.62).g<leafCutoff(uv))discard;
 }

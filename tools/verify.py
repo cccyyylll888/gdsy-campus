@@ -127,6 +127,46 @@ def binary(key):
     return gzip.decompress((SITE / manifest["files"][key][0]).read_bytes())
 
 
+def check_shoots():
+    # The viewer reads the original per-mesh loop ranges from the first frame.
+    starts = [m["firstLoop"] for m in db["instance"]]
+    if starts:
+        check(0 <= starts[0] and starts[-1] < len(src), "plant range")
+        check(all(a < b for a, b in zip(starts, starts[1:])), "plant order")
+        n = len(src) - starts[0]
+        check(np.array_equal(order[split-n:split], np.arange(starts[0], len(src))),
+              "plant loops out of order")
+    ids = np.asarray(db["table"]).reshape(3, -1, 4)[2, :, 0]
+    uv = src[:, 16:18].view("<f2")[:, 0]
+    v = src[:, 18:].view("<f2")[:, 0]
+    marked = (((ids >= 74) & (ids <= 94))[src[:, 15]]
+              & (uv >= 4) & (uv <= 17) & (v >= 0) & (v <= 1))
+    check(not marked[order[split:]].any(), "missing first-frame leaf carriers")
+    tags = (uv[marked] // 4).astype("i4").reshape(-1, 4)
+    check((tags == tags[:, :1]).all(), "incomplete leaf quad")
+    kind = tags[:, 0]
+    check(((kind >= 1) & (kind <= 4)).all(), "invalid leaf carrier")
+    check(np.array_equal(np.flatnonzero((kind == 2) | (kind == 3)) + 1,
+                         np.flatnonzero(kind == 4)), "unpaired leaf fold")
+
+    data = binary("shoots")
+    offset = 0
+    for i in range(12):
+        n, count, blades = map(int, np.frombuffer(data, "<u4", 3, offset))
+        offset += 12
+        vertices = np.frombuffer(data, "<f4", n * 9, offset).reshape(n, 9)
+        offset += vertices.nbytes
+        triangles = np.frombuffer(data, "<u2", count, offset).reshape(-1, 3)
+        offset = (offset + triangles.nbytes + 3) & ~3
+        check(np.isfinite(vertices).all() and triangles.max() < n, "invalid twig mesh")
+        leaf = vertices[triangles, 8] < 8
+        check((leaf == leaf[:, :1]).all(), "mixed stem and leaf triangle")
+        check(blades > 0 and leaf[:, 0].sum() == blades * (32, 4, 2)[i // 4],
+              "incomplete individual leaves")
+    check(offset == len(data), "twig payload size")
+
+
+check_shoots()
 check(len(binary("surface")) == 192 * 192 * 2 * len(db["names"]), "primer maps")
 check(len(binary("ambient")) == 121 * 198 * 13, "primer volume")
 check(binary("mask") == restored("mask"), "picking mask")

@@ -1,6 +1,7 @@
 #version 330
 uniform sampler2DArray maps;
 uniform vec3 eye;
+uniform vec4 shootZone;
 uniform float clockT;
 uniform float mood;
 uniform sampler2D reflectionTex;
@@ -244,11 +245,13 @@ void main(){
  if(mirrorClip>.001 && (P.z<mirrorClip+.003 || kind==4))discard;
  vec3 c=T.rgb;
  float rough=M.z;
- float metal=M.w;
+ float metal=max(M.w,0.);
+ if(M.w== -1. && distance(P,shootZone.xyz)<shootZone.w)discard;
+ if(M.w== -2. && distance(P,shootZone.xyz)>shootZone.w+.2)discard;
  float opacity=1.;
  float grain=1.;
  if (M.x>=0.){
-  vec2 tx=texture(maps, vec3(uv,M.x)).rg;
+  vec2 tx=texture(maps, vec3(uv,M.x),kind==3 ? -.62 : 0.).rg;
   grain=tx.r*M.y;
   if(kind==3){
    if(tx.g<leafCutoff(uv))discard;
@@ -277,6 +280,10 @@ void main(){
    float age=value2(P.xy*.69);
    c*=mix(vec3(.8,.68,.57),vec3(1.18,1.18,1.06),age);
    c*=.43+.71*barkA+.36*barkB;
+   // Keep fine ridges visible under the shaded side of a trunk.
+   float ridge=value2(vec2((P.x-.86*P.y)*96.+barkB*3.,P.z*8.64));
+   float fleck=value2(vec2(P.x+P.y,P.z)*74.);
+   c*=.77+.29*ridge+.17*fleck;
    c=mix(c,vec3(.296,.263,.188),.797*old);
    float root=smoothstep(.06,.55,P.z+.10*(barkB-.5));
    c*=mix(vec3(.32,.43,.27),vec3(1.),root);
@@ -296,6 +303,20 @@ void main(){
   }
   if (mid==112.||mid==113.)c*=.77+.241*value2(P.xy*.57)+.119*value2(P.xy*5.53);
   if(mid==11.||mid==7.)c*=vec3(1.08,.982,.941);
+ }
+ if(kind==3 && M.w== -2.){
+  // Each physical blade carries its own UVs, midrib, veins and waxy margins.
+  float wing=abs(uv.x-.5);
+  float width=clamp(fwidth(uv.x),.004,.13);
+  float taper=1.-.64*uv.y;
+  float spine=1.-smoothstep(.004*taper,.014*taper+.66*width,wing);
+  float arch=uv.y-.51*wing+.23*wing*wing-.037*(uv.x-.5);
+  float sideVeins=1.-smoothstep(.009,.042+width,abs(fract(arch*(7.+arch)+.35)-.5));
+  float detail=1.-smoothstep(.014,.106,width);
+  float margin=smoothstep(.39,.515,wing);
+  grain=.79+.2*uv.y+.1*value2(uv*vec2(18.,37.))+.11*value2(uv*vec2(5.,9.));
+  c*=grain*mix(vec3(1.),vec3(.86,.915,.78),margin);
+  c=mix(c,vec3(.29,.39,.094),(.53*spine+.13*sideVeins)*detail);
  }
  float nl=dot(n,sunDir);
  // On two-sided leaves bias the shadow lookup towards the light,
@@ -376,7 +397,16 @@ void main(){
   direct=(vec3(1.27,1.29,1.07)*(.28+.72*frontLit)+trans*behind)*vis;
   indirect=mix(vec3(.166,.201,.135),vec3(.241,.312,.295),up);
   c*=mix(vec3(.73,.81,.83),vec3(1.19,1.13,.94),patchLight);
-  spec=vec3(.042)*pow(max(.0,dot(n,H)),24.)*frontLit*vis*(.47+tissue);
+   if(mid>=74. && mid<=89.){
+    // Vary tint across whole boughs, with softer shading within a leaf spray.
+    float flush=value2(P.xy*.218+P.z*vec2(.17,-.12));
+    float tip=smoothstep(.08,.96,uv.y);
+    c*=mix(vec3(.78,.88,1.17),vec3(1.13,.98,.87),flush);
+    c*=.81+.21*tip+.11*tissue;
+    direct=mix(direct,vec3(.84,.88,.71)*vis,.42);
+    indirect=mix(indirect,vec3(.192,.244,.225),.38);
+   }
+   spec=vec3(M.w== -2. ? .098 : .042)*pow(max(.0,dot(n,H)),24.)*frontLit*vis*(.47+tissue);
  }else if(kind==1){
   // Glazing: variations in panel flatness, sky, ground and drapery
   float f=pow(1.-nv,4.5);

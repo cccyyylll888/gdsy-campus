@@ -43,6 +43,7 @@ def getgl():
             "float indexM",
             "vec3 offsetP",
             "vec3 spin",
+            "vec4 shootAxis",
         ]
     ):
         vert = vert.replace(

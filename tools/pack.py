@@ -90,6 +90,38 @@ def materials():
     )
 
 
+def match_crowns(groups, vertices, indices):
+    """Match simplified broadleaf crowns by footprint. Keep pruned silhouettes intact."""
+    a = np.arange(16) * (np.pi / 8)
+    directions = np.stack((np.cos(a), np.sin(a)))
+    shapes = {}
+    distant = []
+    for j, group in enumerate(groups):
+        if group["style"] not in ("far", "fig", "mid"):
+            continue
+        start = group["base"] // 3
+        faces = indices[start : start + group["count"] // 3]
+        xy = vertices[np.unique(faces), :2]
+        shapes[j] = (xy @ directions).max(axis=0)
+        if group["style"] == "far":
+            distant.append(j)
+    if not distant:
+        return
+    footprints = np.array([shapes[k] for k in distant])
+    sizes = footprints.mean(axis=1)
+    for j, extent in shapes.items():
+        if j in distant:
+            continue
+        ratios = extent.mean() / np.maximum(0.001, sizes)
+        delta = footprints * ratios[:, None] - extent
+        k = int(np.argmin(np.square(delta).mean(axis=1)))
+        if delta[k].max() > 0.43 * extent.mean():
+            continue
+        g, proxy = groups[j], groups[distant[k]]
+        height = g["bound"][2] / max(proxy["bound"][2], 0.001)
+        g["proxy"] = [distant[k], round(float(ratios[k]), 5), round(height, 5)]
+
+
 def geometry():
     V = np.memmap(geo / "position.f32", dtype="f", mode="r").reshape(-1, 9)
     I = np.memmap(geo / "index.u32", dtype="I", mode="r").reshape(-1, 3)
@@ -203,20 +235,10 @@ def geometry():
     db["tiles"] = tiles
     del db["grid"]
     # Build plant LOD references with actual canopy envelopes.
-    buckets = []
-    for j, g in enumerate(db["instance"]):
-        ind = I[g["base"] // 3 : (g["base"] + g["count"]) // 3]
-        coords = V[ind, :3]
-        g["bound"] = [
-            round(float(np.linalg.norm(coords[:, :, :2], axis=2).max()), 3),
-            round(float(coords[:, :, 2].min()), 3),
-            round(float(coords[:, :, 2].max()), 3),
-        ]
+    match_crowns(db["instance"], V, I)
+    for g in db["instance"]:
         g["instances"] = np.round(np.array(g["instances"], "d"), 5).ravel().tolist()
         g.pop("name")
-        if g["style"] == "far":
-            buckets.append(j)
-    db["lf"] = buckets
     t = np.empty_like(I)
     t[:lim] = ix[order]
     t[lim:] = I[lim:]

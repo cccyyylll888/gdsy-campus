@@ -94,7 +94,7 @@ async function resource(chunk) {
 }
 const prefetched = new Map();
 function preloadSurfaces() {
-  const tasks = ['surface', 'ambient', 'pano', 'sun', 'path'];
+  const tasks = ['surface', 'ambient', 'pano', 'sun', 'path', 'shoots'];
   for (let k of tasks) {
     const p = resource(web.files[k]);
     prefetched.set(k, p);
@@ -497,14 +497,21 @@ class CampusRenderer {
     this.counts = new Int32Array(this.groups.length);
     this.offsets = new Int32Array(this.groups.length);
     this.visible = [];
-    this.plants = db.instance.map((b, j) => {
+    this.plants = db.instance.map((b) => {
+      // The distant mesh shares the original root, height and mean crown radius.
+      // Include both silhouettes at the edge of the viewing or shadow frustum.
+      const [target, xy, height] = b.proxy || [-1, 1, 1];
+      const bound = target < 0 ? b.bound : db.instance[target].bound;
+      const radius = Math.max(b.bound[0], bound[0] * xy);
+      const low = Math.min(b.bound[1], bound[1] * height);
+      const high = Math.max(b.bound[2], bound[2] * height);
       let vals = new Float32Array(b.instances),
         a = [];
       for (let k = 0; k < vals.length; k += 6) {
         let w = Math.hypot(vals[k + 3], vals[k + 4]);
-        let r = w * b.bound[0] + 0.08,
+        let r = w * radius + 0.08,
           h = vals[k + 5],
-          z = vals[k + 2] + h * (b.bound[1] + b.bound[2]) * 0.5;
+          z = vals[k + 2] + h * (low + high) * 0.5;
         a.push({
           x: vals[k],
           y: vals[k + 1],
@@ -512,13 +519,15 @@ class CampusRenderer {
           w,
           r,
           h,
-          rz: h * (b.bound[2] - b.bound[1]) * 0.5 + 0.09,
+          rz: h * (high - low) * 0.5 + 0.09,
           id: k,
-          far: db.lf[(j + k / 6) % db.lf.length],
         });
       }
       return {
         style: b.style,
+        target,
+        xy,
+        height,
         v: vals,
         a,
         base: b.base,
@@ -539,7 +548,8 @@ class CampusRenderer {
       tri = 0;
     vis.length = 0;
     this.use(pp);
-    this.uniforms({ MVP: mvp, clockT: clock });
+    const zone = [...this.canopy.eye, shadow === 2 ? 0 : this.canopy.radius];
+    this.uniforms({ MVP: mvp, clockT: clock, shootZone: zone, individual: 0 });
     const ex = eye[0],
       ey = eye[1],
       ez = eye[2];
@@ -582,10 +592,8 @@ class CampusRenderer {
     g.bindVertexArray(this.trees);
     for (let b of this.plants) b.n = 0;
     for (let b of this.plants) {
-      let small = b.style === 'top' || b.style === 'pink',
-        high = b.style === 'fig',
-        medium = b.style === 'mid',
-        palm = b.style === 'fan' || b.style === 'royal';
+      const small = b.style === 'top' || b.style === 'pink';
+      const limit = b.style === 'fig' ? 124 : 133;
       for (let v of b.a) {
         if (!inBox(p, v.x, v.y, v.z, v.r, v.r, v.rz)) continue;
         let dx = ex - v.x,
@@ -596,7 +604,7 @@ class CampusRenderer {
         if (d > 1350) continue;
         if (shadow === 1) d = Math.min(68, d);
         let k = v.id,
-          j = (medium && d > 133) || (high && d > 124) || (palm && d > 229) ? this.plants[v.far] : b;
+          j = b.target >= 0 && d > limit ? this.plants[b.target] : b;
         let a = j.n,
           s = j.sub,
           x = b.v;
@@ -606,9 +614,10 @@ class CampusRenderer {
         s[a + 3] = x[k + 3];
         s[a + 4] = x[k + 4];
         s[a + 5] = x[k + 5];
-        if (palm && j !== b) {
-          s[a + 3] *= 0.62;
-          s[a + 4] *= 0.62;
+        if (j !== b) {
+          s[a + 3] *= b.xy;
+          s[a + 4] *= b.xy;
+          s[a + 5] *= b.height;
         }
         j.n += 6;
       }
@@ -620,6 +629,7 @@ class CampusRenderer {
         g.drawElementsInstanced(g.TRIANGLES, b.count, g.UNSIGNED_INT, b.base * 4, b.n / 6);
         tri += b.count * (b.n / 6);
       }
+    if (zone[3]) tri += this.canopy.draw(this, p, shadow, zone);
     g.bindVertexArray(null);
     if (!shadow) this.tris = Math.round(tri / 3);
   }
@@ -880,6 +890,7 @@ class CampusRenderer {
     let g = this.gl,
       eye = cam.pos;
     if (this.resizeNeeded) this.adjust(this.quality);
+    this.canopy.prepare(eye, this.quality, this.eco);
     this.relight(cam, day);
     const fwd = viewDir(cam.yaw, cam.pitch),
       right = [Math.cos(cam.yaw), -Math.sin(cam.yaw), 0],
@@ -1014,6 +1025,7 @@ class CampusRenderer {
   }
   async init(data, index) {
     this.geometry(data, index);
+    this.canopy = new LeafCanopy(this, data, await unpack('shoots'));
     await this.textures();
     this.finishPrograms();
     this.shadowSetup();

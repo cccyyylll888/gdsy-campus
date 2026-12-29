@@ -153,6 +153,12 @@ def bake_geometry():
         for p in manual_files
     }
 
+    def shoot_layer(obj):
+        return any(
+            m.type == "NODES" and m.node_group and m.node_group.get("campus_shoots")
+            for m in obj.modifiers
+        )
+
     def add(ob, transform=None):
         if ob.hide_render or ob.type not in {
             "MESH",
@@ -171,14 +177,17 @@ def bake_geometry():
         M = transform if transform is not None else ob.matrix_world.copy()
         if not np.isfinite(np.array(M)).all():
             raise ValueError("Invalid object transform")
-        me = ob.data if ob.type == "MESH" else ob.to_mesh()
+        # The viewer instantiates the same twigs around its own moving camera.
+        # Never flatten the camera's Blender instances into the public mesh.
+        source_tree = ob.type == "MESH" and shoot_layer(org)
+        me = (org.data if source_tree else ob.data) if ob.type == "MESH" else ob.to_mesh()
         if not me or not len(me.polygons):
             return
         row["objects"] += 1
         row["triangles"] += (
             len(me.loops) - 2 * len(me.polygons) if not org.get("species") else 0
         )
-        if org.get("species") and ob.type == "MESH" and not org.modifiers:
+        if org.get("species") and ob.type == "MESH" and (not org.modifiers or source_tree):
             x, y, z = M.to_scale()
             if (
                 abs(x - y) < 0.0002
@@ -192,6 +201,8 @@ def bake_geometry():
 
     for inst in deps.object_instances:
         if inst.is_instance:
+            if inst.parent and shoot_layer(inst.parent.original):
+                continue
             add(inst.object, inst.matrix_world.copy())
         elif inst.show_self:
             add(inst.object)
@@ -238,6 +249,13 @@ def bake_geometry():
             me.uv_layers.active.data.foreach_get("uv", uv.ravel())
         count = np.empty(nf, "i")
         me.polygons.foreach_get("loop_total", count)
+        # Reserve UV bands outside the atlas to mark whole, centre-folded and
+        # vertically split shoots. Each corner keeps its own original UV.
+        marks = me.attributes.get("shoot_panel")
+        if marks is not None:
+            tag = np.empty(nf, "i")
+            marks.data.foreach_get("value", tag)
+            uv[:, 0] += np.repeat(tag * 4, count)
         mi = np.empty(nf, "i")
         me.polygons.foreach_get("material_index", mi)
         slots = (
@@ -319,6 +337,13 @@ def bake_geometry():
                 {
                     "style": obs[0][0],
                     "name": mesh.name,
+                    "firstLoop": n,
+                    # Use the entire crown for both baked light and runtime culling.
+                    "bound": [
+                        float(np.linalg.norm(v[:, :2], axis=1).max()),
+                        float(v[:, 2].min()),
+                        float(v[:, 2].max()),
+                    ],
                     "base": offset,
                     "count": int(i.size),
                     "instances": ins,

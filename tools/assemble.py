@@ -4,6 +4,7 @@ from pathlib import Path
 import os, sys, time, json, gzip, re, hashlib, zlib
 import numpy as np
 from glsl import getgl
+from shoots import make_shoot
 
 root = Path(__file__).resolve().parents[1]
 src = root / "tour"
@@ -100,6 +101,12 @@ def partition():
     active = np.zeros(len(raw), bool)
     active[tri[:count][first].reshape(-1)] = True
     active[tri[count:].reshape(-1)] = True
+    # Keep all corners of a folded leaf carrier together in the first block.
+    # The instancer can then recover its local axes before detail streaming.
+    mat = np.array(db["table"]).reshape(3, -1, 4)[2, :, 0]
+    foliage = (mat >= 74) & (mat <= 94)
+    u, v = raw[:, 16:].view("<f2").T
+    active |= foliage[raw[:, 15]] & (u >= 4) & (u <= 17) & (v >= 0) & (v <= 1)
     ranges = db["sourceRanges"]
     begin = 0
     for end, zone in ranges:
@@ -163,6 +170,27 @@ def partition():
 
 
 files = partition()
+
+
+def shoots():
+    # Twelve indexed meshes serve every visible shoot. The full campus
+    # never needs a buffer with a vertex per individual leaf.
+    payload = []
+    for level in range(3):
+        for seed in range(4):
+            vertices, faces, leaves = make_shoot(seed, level)
+            v = np.asarray(vertices, "<f4")
+            ix = np.asarray(faces, "<i4")
+            assert v.shape[1] == 9 and np.isfinite(v).all()
+            assert ix.shape[1] == 3 and ix.min() >= 0 and ix.max() < len(v) < 65536
+            payload.extend([
+                np.array([len(v), ix.size, leaves], "<u4").tobytes(),
+                v.tobytes(), ix.astype("<u2").tobytes(), bytes(-ix.size * 2 % 4),
+            ])
+    return asset(gzip_bytes(b"".join(payload)), "bin")
+
+
+files["shoots"] = shoots()
 # Primer maps are for the first frame only. The native light volume and material textures below
 # are kept byte-for-byte, with the same shader inputs and color handling.
 from PIL import Image
@@ -200,7 +228,7 @@ def bytes_of(key):
 size = sum(bytes_of(k) for k in files)
 initial = sum(
     bytes_of(k)
-    for k in ("vtx", "tri", "mask", "path", "sun", "pano", "surface", "ambient")
+    for k in ("vtx", "tri", "mask", "path", "sun", "pano", "surface", "ambient", "shoots")
 )
 print(
     "First frame",
@@ -218,7 +246,7 @@ cover = asset((src / "cover.webp").read_bytes(), "webp")[0]
 icon = asset(textfile("icon.svg"), "svg")[0]
 css = textfile("campus.css") + "\n" + textfile("collab.css")
 style = asset(css.replace("@@COVER@@", Path(cover).name), "css")[0]
-js = ["engine", "walk", "nav", "path", "menu", "road", "links", "collab", "viewer"]
+js = ["engine", "leaves", "walk", "nav", "path", "menu", "road", "links", "collab", "viewer"]
 code = "\n;\n".join(textfile(n + ".js") for n in js)
 globals_js = "const db=" + as_json(db) + ";\nconst shaders=" + as_json(getgl()) + ";\n"
 version = (

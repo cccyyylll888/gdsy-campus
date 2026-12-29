@@ -110,9 +110,11 @@ class Lighting:
         for obj in geo["instance"]:
             vals = np.array(obj["instances"], "f")
             org = vals[:, :3].copy()
-            org[:, 2] += vals[:, 5] * 0.521
-            size = np.linalg.norm(vals[:, 3:5], axis=1) * 1.431 + 0.129
-            rad = np.column_stack((size, size, vals[:, 5] * 0.7 + 0.14))
+            radius, low, high = obj["bound"]
+            org[:, 2] += vals[:, 5] * ((low + high) * 0.5)
+            size = np.linalg.norm(vals[:, 3:5], axis=1) * radius + 0.09
+            half = vals[:, 5] * ((high - low) * 0.5) + 0.09
+            rad = np.column_stack((size, size, half))
             self.slots.append((obj, org, rad, vals))
         self.trans = c.buffer(
             reserve=24 * max(5000, max(len(g["instances"]) for g in geo["instance"])),
