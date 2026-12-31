@@ -89,6 +89,36 @@ float value2(vec2 p){
  vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);
 }
+// Paving dimensions are metres. Integrate the seam over the pixel footprint
+// so thin joints fade at grazing angles instead of breaking up into dots.
+float slabJoint(vec2 q, vec2 pitch, float gap, vec2 footprint){
+ vec2 d=abs(fract(q/pitch+.5)-.5)*pitch;
+ vec2 w=max(footprint,vec2(.0001));
+ vec2 coverage=(1.-smoothstep(.5*gap-.5*w,.5*gap+.5*w,d))*min(vec2(1.),gap/w);
+ return max(coverage.x,coverage.y);
+}
+// Same bays as the saw cuts in 12-roads. Average the physical widths
+// across each pixel to prevent isolated black samples at grazing angles.
+vec2 roadBay(float x){
+ return x< -82.?vec2(-93.96,-82.25):x< -57.?vec2(-81.87,-57.19):
+          x< -28.?vec2(-56.78,-31.23):x< -7.4?vec2(-26.63,-7.59):
+          x<30.?vec2(-7.17,27.51):vec2(32.2,65.2);
+}
+float crossCut(float x, vec2 run){
+ return run.x+5.77*max(1.,round((x-run.x)/5.77));
+}
+float roadCuts(vec2 xy, vec2 footprint){
+ float x=xy.x;
+ vec2 run=roadBay(x);
+ if(x<run.x || x>run.y)return 0.;
+ float center=crossCut(x,run);
+ vec2 d=abs(xy-vec2(center,33.65));
+ vec2 w=max(footprint,vec2(.0001));
+ vec2 gap=vec2(.009,.011);
+ vec2 cov=(1.-smoothstep(.5*(gap-w),.5*(gap+w),d))*min(vec2(1.),gap/w);
+ if(center>=run.y || d.y>2.81)cov.x=0.;
+ return max(cov.x,cov.y);
+}
 float pcf(sampler2DShadow tex,vec3 v, float r){
  float total=0.;
  total+=texture(tex,v+vec3(-.75,-.24,0)*r);
@@ -156,52 +186,53 @@ vec3 windowBand14(vec3 shade,vec3 cam,vec3 to,float z0,float z1,vec2 a,vec2 b){
  float film=mix(.813,1.,smoothstep(.14,.837,incidence))*(.974+.042*dust);
  return shade*vec3(.483,.541,.568)*film*(1.-f)+env*f*.583+vec3(.008,.015,.018)*(.82+.35*dust)+vec3(.021,.027,.031)*edge;
 }
-vec3 stairGlazing32(vec3 base,vec2 offset){
- // Object 47 wraps the corner. Object 54 extends the east pane and turns north.
- vec2 lo=min(eye.xy,P.xy)-offset,hi=max(eye.xy,P.xy)-offset;
- if(hi.x<83.60 || lo.x>86.44 || hi.y<34.181 || lo.y>40.739 ||
-    max(eye.z,P.z)<.865 || min(eye.z,P.z)>21.54)return base;
- base=windowBand14(base,eye,P,.865,21.54,offset+vec2(83.60,34.181),offset+vec2(86.44,34.181));
- base=windowBand14(base,eye,P,.865,21.54,offset+vec2(86.44,34.181),offset+vec2(86.44,40.517));
- return windowBand14(base,eye,P,.865,21.54,offset+vec2(86.194,40.739),offset+vec2(84.033,40.739));
-}
+// Test pane intersections in their original compositing order. Keep a single
+// reflection path so WebGL drivers need not compile it for every pane.
+struct WindowPane { vec4 line; vec2 z; };
+const WindowPane panes[20]=WindowPane[20](
+ WindowPane(vec4(83.60,34.181,86.44,34.181),vec2(.865,21.54)),
+ WindowPane(vec4(86.44,34.181,86.44,40.517),vec2(.865,21.54)),
+ WindowPane(vec4(86.194,40.739,84.033,40.739),vec2(.865,21.54)),
+ WindowPane(vec4(50.6,47.11,62.65,47.11),vec2(5.12,7.39)),
+ WindowPane(vec4(-80.88,47.52,-70.62,47.52),vec2(1.13,3.26)),
+ WindowPane(vec4(-70.62,57.31,-80.88,57.31),vec2(1.13,3.26)),
+ WindowPane(vec4(-89.315,43.865,-86.272,43.865),vec2(.647,21.325)),
+ WindowPane(vec4(-89.315,49.74,-89.315,43.865),vec2(.647,21.325)),
+ WindowPane(vec4(15.512,170.899,19.235,171.465),vec2(.34,3.26)),
+ WindowPane(vec4(19.235,171.465,22.628,172.672),vec2(.34,3.26)),
+ WindowPane(vec4(22.628,172.672,27.064,173.101),vec2(.34,3.26)),
+ WindowPane(vec4(29.612,173.101,31.06,173.101),vec2(.34,3.26)),
+ WindowPane(vec4(31.06,173.101,31.06,178.712),vec2(.34,3.26)),
+ WindowPane(vec4(4.33,170.71,7.722,170.971),vec2(4.388,7.124)),
+ WindowPane(vec4(7.722,170.971,15.49,171.003),vec2(4.388,7.124)),
+ WindowPane(vec4(15.49,171.003,19.264,172.759),vec2(4.388,7.124)),
+ WindowPane(vec4(19.264,172.759,24.433,175.122),vec2(4.388,7.124)),
+ WindowPane(vec4(24.433,175.122,30.805,175.338),vec2(4.388,7.124)),
+ WindowPane(vec4(30.805,177.94,30.805,178.054),vec2(4.39,7.124)),
+ WindowPane(vec4(30.805,178.054,32.691,178.054),vec2(4.39,7.124))
+);
 vec3 glaze14(vec3 base){
- // New south-facing classroom, and the two facing office window bands.
- if(min(eye.z,P.z)<7.39&&max(eye.z,P.z)>5.12&&min(eye.x,P.x)<62.65&&max(eye.x,P.x)>50.6)
-  base=windowBand14(base,eye,P,5.12,7.39,vec2(50.6,47.11),vec2(62.65,47.11));
- if(min(eye.z,P.z)<3.26&&max(eye.z,P.z)>1.13&&min(eye.x,P.x)< -70.62&&max(eye.x,P.x)> -80.88){
-  base=windowBand14(base,eye,P,1.13,3.26,vec2(-80.88,47.52),vec2(-70.62,47.52));
-  base=windowBand14(base,eye,P,1.13,3.26,vec2(-70.62,57.31),vec2(-80.88,57.31));
+ vec3 lo=min(eye,P), hi=max(eye,P);
+ if(lo.z>21.54 || hi.z<.34 || hi.y<43.865 || lo.y>178.8)return base;
+ int mask=0;
+ if(lo.z<7.39 && hi.z>5.12 && lo.x<62.65 && hi.x>50.6)mask|=1;
+ if(lo.z<3.26 && hi.z>1.13 && lo.x< -70.62 && hi.x> -80.88)mask|=6;
+ if(lo.z<=21.54 && hi.z>=.865){
+  if(hi.x>=83.60 && lo.x<=86.44 && hi.y>=44.181 && lo.y<=50.739)mask|=7<<3;
+  if(hi.x>=87.50 && lo.x<=90.34 && hi.y>=87.10 && lo.y<=93.658)mask|=7<<6;
  }
- // Lexue and Hengxue east stairs, including the northern half-landing return.
- base=stairGlazing32(base,vec2(0.0,10.0));
- base=stairGlazing32(base,vec2(3.9,52.919));
- // Boxue west glazing. Outward normals face south and west.
- if(min(eye.x,P.x)< -86.272 && max(eye.x,P.x)> -89.315 &&
-    min(eye.y,P.y)<49.74 && max(eye.y,P.y)>43.865 &&
-    min(eye.z,P.z)<21.325 && max(eye.z,P.z)>.647){
-  base=windowBand14(base,eye,P,.647,21.325,vec2(-89.315,43.865),vec2(-86.272,43.865));
-  base=windowBand14(base,eye,P,.647,21.325,vec2(-89.315,49.74),vec2(-89.315,43.865));
+ if(lo.x< -86.272 && hi.x> -89.315 && lo.y<49.74 && hi.y>43.865 &&
+    lo.z<21.325 && hi.z>.647)mask|=3<<9;
+ if(hi.y>=170.6 && lo.y<=178.8 && hi.x>=4.2 && lo.x<=36.41 && lo.z<=7.3 && hi.z>=.251){
+  if(lo.z<4.1)mask|=31<<11;
+  if(hi.z>4.23)mask|=127<<16;
  }
- if((eye.y<170.6&&P.y<170.6)||(P.y>178.8&&eye.y>178.8))return base;
- if((eye.x<4.2&&P.x<4.2)||(P.x>36.41&&eye.x>36.41))return base;
- if((eye.z>7.3&&P.z>7.3)||(eye.z<.251&&P.z<.251))return base;
- if(min(P.y,eye.y)>180.||max(P.y,eye.y)<169.6)return base;
- if(P.z<4.1||eye.z<4.1){
-  base=windowBand14(base,eye,P,.34,3.26,vec2(15.512,170.899),vec2(19.235,171.465));
-  base=windowBand14(base,eye,P,.34,3.26,vec2(19.235,171.465),vec2(22.628,172.672));
-  base=windowBand14(base,eye,P,.34,3.26,vec2(22.628,172.672),vec2(27.064,173.101));
-  base=windowBand14(base,eye,P,.34,3.26,vec2(29.612,173.101),vec2(31.06,173.101));
-  base=windowBand14(base,eye,P,.34,3.26,vec2(31.06,173.101),vec2(31.06,178.712));
- }
- if(P.z>4.23||eye.z>4.23){
-  base=windowBand14(base,eye,P,4.388,7.124,vec2(4.33,170.71),vec2(7.722,170.971));
-  base=windowBand14(base,eye,P,4.388,7.124,vec2(7.722,170.971),vec2(15.49,171.003));
-  base=windowBand14(base,eye,P,4.388,7.124,vec2(15.49,171.003),vec2(19.264,172.759));
-  base=windowBand14(base,eye,P,4.388,7.124,vec2(19.264,172.759),vec2(24.433,175.122));
-  base=windowBand14(base,eye,P,4.388,7.124,vec2(24.433,175.122),vec2(30.805,175.338));
-  base=windowBand14(base,eye,P,4.39,7.124,vec2(30.805,177.94),vec2(30.805,178.054));
-  base=windowBand14(base,eye,P,4.39,7.124,vec2(30.805,178.054),vec2(32.691,178.054));
+ for(int i=0;mask!=0 && i<23;i++,mask>>=1){
+  if((mask & 1)==0)continue;
+  int idx=i<3?i+3:(i<9?(i-3)%3:i-3);
+  WindowPane pane=panes[idx];
+  vec2 offset=i<3 || i>=9 ? vec2(0.) : (i<6? vec2(0.,10.) : vec2(3.9,52.919));
+  base=windowBand14(base,eye,P,pane.z.x,pane.z.y,pane.line.xy+offset,pane.line.zw+offset);
  }
  return base;
 }
@@ -223,6 +254,12 @@ float leafCutoff(vec2 st){
 }
 void main(){
  if(mid==505.)discard;
+ // Only the narrow straight cuts are integrated into the asphalt below.
+ // Retain the physical frames at the drains and both raised curbs.
+ if(mid==497. && P.x> -94. && P.x<65.3 && abs(P.y-33.65)<2.82){
+  if(abs(P.z-.1056)<.000045 && abs(P.y-33.65)<.006)discard;
+  if(abs(P.z-.1054)<.000045 && abs(P.x-crossCut(P.x,roadBay(P.x)))<.005)discard;
+ }
  vec3 V=eye-P;
  float distanceTo=length(V);
  V/=distanceTo;
@@ -249,6 +286,15 @@ void main(){
  if(M.w== -1. && distance(P,shootZone.xyz)<shootZone.w)discard;
  if(M.w== -2. && distance(P,shootZone.xyz)>shootZone.w+.2)discard;
  float opacity=1.;
+ // Only change the lighting normal. Preserve the geometric normal for occlusion.
+ vec3 ddx=dFdx(P), ddy=dFdy(P);
+ vec3 footprint=abs(ddx)+abs(ddy);
+ float pixelSpan=max(length(ddx),length(ddy));
+ float heightMM=0.;
+ bool bitumen=mid==59. || mid==183.;
+ bool concrete=mid>=180. && mid<=182.;
+ bool stone=mid>=54. && mid<=58.;
+ bool facade=mid<=11. || mid==32. || mid==33. || mid==428. || mid==429.;
  float grain=1.;
  if (M.x>=0.){
   vec2 tx=texture(maps, vec3(uv,M.x),kind==3 ? -.62 : 0.).rg;
@@ -289,20 +335,83 @@ void main(){
    c*=mix(vec3(.32,.43,.27),vec3(1.),root);
    c*=mix(vec3(.79,.91,.74),vec3(1.),smoothstep(.28,.91,P.z+old*.34));
   }
-  if(mid>=180. && mid<=183. && abs(n.z)>.78){
-   // Concrete blooms, damp patches, fine aggregate, and small variations in repaired bays.
-   float blocks=value2(floor(P.xy*vec2(.23,.189))+.5)*.12;
-   float age=value2(P.xy*.427)*.42+value2(P.xy*2.23)*.343+value2(P.xy*8.03)*.153+value2(P.xy*34.1)*.084;
-   float dust=smoothstep(.466,.782,age);
-   float gran=value2(P.xy*138.5);
-   float nearGround=1.-smoothstep(4.,12.,distanceTo);
-   c*=(.909+blocks+(gran-.32)*nearGround*.31)*mix(vec3(1.129),vec3(.764,.768,.715),dust);
-   if(mid==183.)c*=vec3(.94,.968,.93);
-   if(mid==180.)c*=vec3(1.013,1.027,1.051);
-   if(mid==181.)c*=vec3(.919,.969,.893);
+  if((bitumen || concrete) && abs(n.z)>.78){
+   // Use two scales of the source aggregate, with different orientations.
+   vec2 xy=P.xy;
+   vec2 t=mat2(.796,.605,-.605,.796)*uv*2.41+.32;
+   float other=texture(maps,vec3(t,M.x)).r*M.y;
+   float relief=mix(grain,other,.42);
+   c*=mix(1.,clamp((relief+.14)/(grain+.14),.51,1.86),.68);
+   float broad=value2(xy*.315+.57);
+   float cloud=value2(xy*1.41+.9*broad);
+   float streak=value2(xy*vec2(.73,6.8)+cloud*.43);
+   float age=.57*broad+.32*cloud+.11*streak;
+   float fine=1.-smoothstep(.006,.065,pixelSpan);
+   float grit=(value2(xy*92.)-.5)*fine;
+   float fleck=(value2(xy*29.3+.71)-.5)*(1.-smoothstep(.02,.089,pixelSpan));
+   float chip=max(0.,fleck+grit-.40);
+   float edge=0.;
+   float wear=0.;
+   if(mid==59. && xy.y>30.68 && xy.y<36.62 && P.z>.100 && P.z<.103){
+    // Dezheng frontage. The blacktop is lighter along the worn lanes.
+    float lateral=abs(xy.y-33.65+.039*(cloud-.5));
+    edge=smoothstep(2.40,2.955,lateral+(.08*streak-.04));
+    wear=1.-smoothstep(.068,.54,abs(abs(lateral-1.426)-.746)+.07*streak);
+    float repair=1.-smoothstep(.015,.085,abs(xy.y-33.65)+.027*cloud);
+    float cut=roadCuts(xy,footprint.xy);
+    c*=mix(vec3(1.29,1.26,1.21),vec3(.76,.70,.62),edge)*(1.+.118*wear-.17*repair-.58*cut);
+   }
+   if(mid==181. && xy.x> -37. && xy.x<76. && xy.y< -32. && xy.y> -38.){
+    edge=smoothstep(2.235,2.86,abs(xy.y+34.98)+.09*cloud);
+    c*=mix(vec3(1.),vec3(.78,.79,.67),edge);
+   }
+   float bleach=smoothstep(.28,.74,age);
+   c*=mix(vec3(.817,.836,.834),vec3(1.183,1.143,1.101),bleach);
+   c*=1.+.178*grit+.135*fleck+(bitumen?.42:.19)*chip;
+   rough=clamp(rough+.074*(cloud-.5)+.07*edge-.092*wear-.058*grit,.52,.94);
+   heightMM=(bitumen?1.85:1.04)*(relief-1.)+.47*grit+.21*fleck;
+  }else if(stone){
+   // The plaza is laid in square slabs. Paths use narrower courses.
+   float shade=value2(P.xy*.41+.11);
+   heightMM=(grain-1.)*1.12;
+   if(abs(n.z)>.84 && mid!=58. && mid!=57.){
+    vec2 pitch=mid==54.?vec2(.6):mid==56.?vec2(.50,.25):vec2(.60,.30);
+    float joint=slabJoint(P.xy,pitch,mid==54.?.006:.005,footprint.xy);
+    float slab=(h2(floor(P.xy/pitch)+.324)-.5)*(1.-smoothstep(.03,.21,pixelSpan));
+    float mineral=(value2(P.xy*83.)-.5)*(1.-smoothstep(.01,.04,pixelSpan));
+    c*=mix(vec3(.962,.969,.984),vec3(1.027,1.001,.973),shade);
+    c*=(1.+.125*slab+.146*mineral)*(1.-.53*joint);
+    rough=clamp(rough+.092*slab+.15*joint-.072*shade,.38,.94);
+    heightMM+=.44*mineral-2.*joint;
+   }
+   // Boxue's green-grey clay pavers have their own modeled joints.
+   if(P.x> -90.5 && P.x< -33. && P.y>36.59 && P.y<45.7 && P.z>.108){
+    if(mid==55. && P.z<.16)c*=vec3(.782,.802,.673);
+    if(mid==57. && P.z<1.6)c=mix(vec3(.323,.309,.25),vec3(.421,.4,.365),smoothstep(.16,.31,P.z))*(.955+.085*shade);
+   }
+  }else if(facade){
+   bool ceramic=mid<=3. || (mid>=7. && mid<=11.) || mid==428. || mid==429.;
+   float side=1.-smoothstep(.24,.86,abs(fN.z));
+   // Use the existing UVs to keep rain traces vertical even on the curved blocks.
+   vec2 plane=vec2(uv.x*3.,P.z);
+   float stain=value2(plane*vec2(1.37,.431));
+   float trail=value2(plane*vec2(13.68,.887)+stain*.18);
+   float run=smoothstep(.45,.892,stain*.53+trail*.47);
+   float dust=1.-smoothstep(.145,1.14,P.z+.23*(trail-.5));
+   c*=mix(vec3(1.),vec3(1.012,.999,.984)*(1.-.104*run-.118*dust),side);
+   rough=clamp(rough+.047*(trail-.5)-.09*(grain-1.),.28,.94);
+   if(ceramic)heightMM=(grain-1.)*(mid<4.?1.66:3.14);
+   if(mid==4.){
+    float quartz=(value2(plane*167.)-.5)*(1.-smoothstep(.004,.027,pixelSpan));
+    c*=1.+.182*quartz;
+    heightMM+=.41*quartz;
+   }
+   // The lower border of the Lexue hall uses cool tiles below the warm balustrades.
+   if(mid==0. && P.x>38.59 && P.x<61.04 && P.y>41.49 && P.y<41.694 && P.z>3.39 && P.z<5.33)
+     c*=vec3(.607,.677,.772);
   }
   if (mid==112.||mid==113.)c*=.77+.241*value2(P.xy*.57)+.119*value2(P.xy*5.53);
-  if(mid==11.||mid==7.)c*=vec3(1.08,.982,.941);
+
  }
  if(kind==3 && M.w== -2.){
   // Each physical blade carries its own UVs, midrib, veins and waxy margins.
@@ -317,6 +426,25 @@ void main(){
   grain=.79+.2*uv.y+.1*value2(uv*vec2(18.,37.))+.11*value2(uv*vec2(5.,9.));
   c*=grain*mix(vec3(1.),vec3(.86,.915,.78),margin);
   c=mix(c,vec3(.29,.39,.094),(.53*spine+.13*sideVeins)*detail);
+ }
+ // Street paint shares the road grain. Fade small chips beyond their
+ // pixel footprint and keep white signs and raised speed cushions intact.
+ bool whiteDash=mid==1. && P.x>73. && P.x<136. && abs(P.z-.0958)<.00005;
+ if((whiteDash || mid==27. || mid==60.) && P.z>.093 && P.z<.098 && abs(n.z)>.9){
+  float wear=value2(P.xy*vec2(5.3,2.7));
+  float grit=value2(P.xy*83.);
+  float chips=smoothstep(.59,.91,.76*grit+.24*wear);
+  c*=.97-.13*wear-.43*chips*(1.-smoothstep(.009,.060,pixelSpan));
+  rough=mix(rough,.82,.33+.39*wear);
+ }
+ // Convert a sub-millimetre height field into a tangent-space slope.
+ vec2 dh=vec2(dFdx(heightMM),dFdy(heightMM));
+ if(bitumen || concrete || stone || facade){
+  vec3 tx=cross(ddy,fN),ty=cross(fN,ddx);
+  float area=dot(ddx,tx);
+  vec3 slope=(tx*dh.x+ty*dh.y)*(.001*sign(area)/max(abs(area),1.e-9));
+  float detail=1.-smoothstep(.016,.113,pixelSpan);
+  n=normalize(fN-slope*(detail/max(1.,5.6*length(slope))));
  }
  float nl=dot(n,sunDir);
  // On two-sided leaves bias the shadow lookup towards the light,
@@ -410,6 +538,10 @@ void main(){
  }else if(kind==1){
   // Glazing: variations in panel flatness, sky, ground and drapery
   float f=pow(1.-nv,4.5);
+  bool gymGlass=mid>=42. && mid<=48. && P.x> -39.30 && P.x< -36.8 &&
+                P.y> -26. && P.y<21. && P.z<18.4;
+  float highBay=smoothstep(4.25,10.6,P.z);
+  if(gymGlass)c*=mix(vec3(.43,.53,.71),vec3(.67,1.095,1.24),highBay);
   float pane=hash3(vec3(floor(dot(P,vec3(1.,1.,0.))*.737),floor(P.z*.682),mid));
   vec3 r=normalize(refl+.022*(pane-.5)+.004*sin(P*1.592));
   vec3 env=firmament(r,2.79)*.72;
@@ -424,6 +556,7 @@ void main(){
   float stripe=.901+.081*sin((P.x+P.y)*37.1);
   c*=mix(1.,stripe,curtains);
   spec=env*(vec3(.276,.321,.353)+f*vec3(.39,.51,.52))*(.695+.341*vis)*(1.-.66*curtains);
+  if(gymGlass)spec*=mix(vec3(.55,.68,.83),vec3(.77,1.06,1.21),highBay);
   direct*=.217;
   indirect*=.763;
  }else if(kind==4){
@@ -495,7 +628,13 @@ void main(){
   float ph=pow(max(dot(n,H),0.),min(817.,2./max(.001,pow(rough,3.71))));
   float sheen=ph*vis*(.04+.062*(1./max(.04,rough*rough)));
   spec=tint*sheen*max(0.,nl);
-  if(kind==2){
+  if(bitumen || concrete || stone){
+   // Broad sky sheen on worn aggregate, strongest at a low viewing angle.
+   float skyFill=smoothstep(.12,.63,n.z);
+   float amount=(bitumen?.021:concrete?.015:.019)*skyFill;
+   spec*=bitumen?.39:.59;
+   spec+=vec3(.73,.841,.96)*amount*(.24+1.62*fresnel)*(.24+.76*vis);
+  }else if(kind==2){
    float edge=.09+.77*fresnel;
    vec3 sky=mix(vec3(.139,.124,.092),min(firmament(refl,5.),vec3(2.36)),smoothstep(.018,.23,refl.z));
    if(reflecting==1 && metal>.3){
@@ -796,13 +935,53 @@ void main(){
     access=mix(access,.51+.49*access,portico);
  }
  vec3 bounce=mix(vec3(1.18,.905,.734),vec3(1.),openness);
+ // Daylight reflected off the pale granite stairs travels under the
+ // open front of Dezheng Hall. Let this fill fall off into the corridor.
+ if(abs(P.x)<8.2 && P.y>38.3 && P.y<54. && P.z<8.7 && kind!=3){
+  float edge=1.-smoothstep(3.64,5.56,abs(P.x));
+  float mouth=edge*smoothstep(38.3,41.15,P.y)*(1.-smoothstep(47.2,53.,P.y))*(1.-smoothstep(7.24,8.1,P.z));
+  float soffit=smoothstep(.27,.8,-fN.z);
+  float stoneFace=mid==4.?1.:0.;
+  float fill=mouth*(.71+.29*abs(fN.z))*(1.-.75*vis*max(0.,nl));
+  bounce=mix(bounce,vec3(1.022,1.,.97),fill);
+  access=mix(access,.54+.46*access,fill);
+  indirect+=vec3(.089,.108,.134)*fill+vec3(.047,.084,.112)*soffit*fill;
+  if(mid==55.)indirect+=vec3(.231,.218,.243)*fill;
+  if(mid==4.)indirect+=vec3(.045,.004,-.026)*fill;
+  if(mid==1. && P.z>3.28)c=mix(c,vec3(.816,.831,.823),soffit*mouth);
+  c*=mix(vec3(1.),vec3(1.08,1.12,1.127),mouth*stoneFace);
+  // Gilded lettering catches the bright opening even when in shade.
+  if(mid==21.){
+   float frontFace=smoothstep(.14,.96,-fN.y);
+   float glint=pow(max(.0,dot(refl,normalize(vec3(.19,-1.,-.16)))),8.);
+   float metalBrush=.917+.116*value2(vec2(P.x*7.,P.z*59.));
+   spec+=mouth*vec3(.428,.204,.012)*(.17+.59*frontFace+.61*glint)*metalBrush;
+  }
+  if(mid==14.)spec+=vec3(.024,.011,.008)*mouth;
+  if(mid==4. && abs(P.x)>3.75 && P.y<40.6){
+   float pier=smoothstep(3.75,4.11,abs(P.x))*(1.-smoothstep(5.1,5.5,abs(P.x)));
+   direct*=mix(vec3(1.),vec3(.77,.80,.89),pier);
+  }
+ }
+ // Thin bracts pass warm light through the flowered skywalk.
+ if((mid==73. || mid==423. || mid==424.) && P.x> -31.7 && P.x< -26.1 &&
+    P.y>22.45 && P.y<40.1 && P.z>4.56 && P.z<5.87){
+  indirect+=vec3(.225,.125,.139)*(.59+.41*abs(nl));
+  access=mix(access,.88,.44);
+ }
+ if(bitumen || concrete){
+  // A dry, low-angle reflection from the opening in the tree canopy.
+  float grazing=pow(1.-nv,3.7)*smoothstep(.55,.95,fN.z);
+  float antiSun=pow(max(0.,dot(refl,sunDir)),11.);
+  spec+=grazing*(.31+.69*openness)*(vec3(.023,.032,.041)+vec3(.132,.105,.076)*antiSun*mood);
+ }
  direct*=mix(vec3(1.),vec3(1.384,1.038,.675),mood);
  indirect*=mix(vec3(1.),vec3(1.08,.981,.937),mood);
  vec3 colour=c*(indirect*access*bounce+direct)+spec*(kind==4?1.:mix(.59,1.,openness));
  if(mid==127.)colour+=vec3(.124,.134,.151);
  if(mid==13.)colour+=vec3(.058,.004,.003);
  if(kind==3)colour*=vec3(.993,.929,1.);
- if(kind==1&&mid>41.5&&mid<48.5)colour=colour*vec3(.96,1.146,1.093)+vec3(.002,.011,.013);
+ if(kind==1 && mid>41.5 && mid<48.5)colour=colour*vec3(.94,1.013,1.067)+vec3(.001,.006,.011);
  if((mid==29.||mid==28.)&&n.z>.68) colour*=vec3(.788,.769,.75)*(.89+.189*value2(P.xy*.336));
  if(kind==5) colour+=2.16*c;
  if(kind==6) colour+=vec3(.931,1.01,1.063)*1.043;
@@ -814,24 +993,15 @@ void main(){
   colour=(colour+vec3(.045))*mix(vec3(1.),vec3(.82,.766,.665),patina*patina*(.3+marks));
   colour*=.993-.19*smoothstep(.49,.827,marks)*patina;
  }
- if(mid<=11.||mid==32.||mid==33.){
-  vec2 ax=vec2(P.x+P.y,P.z);
-  float weather=value2(ax*vec2(1.15,.38))*.524+value2(ax*vec2(5.,.77))*.293+value2(ax*vec2(28.1,3.))*.183;
-  colour*=1.016-.148*smoothstep(.464,.827,weather)*mix(.45,1.,1.-abs(n.z));
-  if(mid==11.)colour*=vec3(1.012,.984,.979);
-  if(mid==10.)colour*=vec3(.901,.89,.894);
- }
- if(mid>=54.&&mid<=59.){
-  float stains=.361*value2(P.xy*.454)+.372*value2(P.xy*.985)+.267*value2(P.xy*4.49);
-  colour*=1.021-.185*smoothstep(.449,.813,stains);
- }
+ if(facade && fN.z<-.83)colour*=vec3(.927,.956,.992);
+ if(mid==10.)colour*=vec3(.931,.918,.921);
  if(mid==126.){
   vec2 st=vec2(P.x+P.y,P.z);
   float veins=value2(st*5.5)*.43+.571*value2(st*1.14);
   float v=.83+.461*veins+.174*value2(st*68.);
   colour=colour*v*vec3(1.15,1.129,1.078);
  }
- if(mid==128.)colour*=vec3(1.31,1.29,1.232);
+ if(mid==128.)colour*=vec3(1.23,1.26,1.292);
  if(kind==0&&n.z<.8&&P.z<1.23&&P.z>.02)colour*=.823+.177*smoothstep(.042,.87,P.z);
  if(mid>=143.&&mid<=147.) colour*=vec3(.775,.793,.832);
  if(P.x>-.4&&P.x<3.523 && northXY.y>154.48&&northXY.y<157.55&&P.z>.915&&mid==13.)colour=colour*vec3(1.519,.637,.869)+vec3(.103,.002,.003);

@@ -57,6 +57,28 @@ vec3 film(vec3 x){
  y=pow(clamp(y,.0,1.),vec3(.489));
  return y;
 }
+// A branch or a roof crossing the solar disc blocks lens flare. Sample
+// the disc in viewing angles, not in pixels, to keep the halo stable on zoom.
+float sunWindow(){
+#ifdef GL_ES
+ float forwardSun=dot(front,sunDir);
+ if(forwardSun<=0.)return 0.;
+ vec2 span=vec2(dot(rightVec,rightVec),dot(upVec,upVec));
+ vec2 center=.5+.5*vec2(dot(rightVec,sunDir),dot(upVec,sunDir))/(span*forwardSun);
+ vec2 edge=min(center,1.-center);
+ float onScreen=smoothstep(0.,.035,min(edge.x,edge.y));
+ if(onScreen<=0.)return 0.;
+ vec2 rayStep=.00265*inversesqrt(span)/forwardSun;
+ float sky=0.;
+ for(int i=0;i<9;i++){
+  vec2 tap=vec2(i%3-1,i/3-1);
+  sky+=step(1.,textureLod(depthTex,center+tap*rayStep,0.).r);
+ }
+ return onScreen*(sky/9.);
+#else
+ return 0.;
+#endif
+}
 void main(){
  float dem=texture(depthTex,uv).r;
  vec3 pt=pointAt(uv,dem);
@@ -81,7 +103,15 @@ void main(){
  }
  vec2 pos=uv-.5;
  color*=exp2(EV+.126)*(1.-dot(pos,pos)*.285);
- color+=(.046+.245*mood)*vec3(1.,.81,.56)*pow(sun,8.);
+ vec3 warm=mix(vec3(1.,.92,.81),vec3(1.,.655,.318),mood);
+ float glow=(.008+.015*mood)*pow(sun,20.);
+ if(sun>.78){
+  float aperture=sunWindow();
+  float peak=pow(sun,364.);
+  glow+=aperture*(.061+.154*mood)*pow(sun,47.);
+  if(dem>=1.)glow+=(.25+.93*mood)*peak+6.*smoothstep(.999965,.999994,sun);
+ }
+ color+=warm*glow;
  color=film(color);
  float lum=dot(color,vec3(.229,.684,.087));
  color=mix(vec3(lum),color,1.022);
