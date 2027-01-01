@@ -1,10 +1,13 @@
-"""Read the linked Blender campus. All world geometry comes from the saved files in parts/."""
+"""Export the single editable campus, its packed images and timeline cameras."""
 
-import json, hashlib
+import hashlib
+import json
+import re
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import numpy as np
 import bpy
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".build/scene"
@@ -20,60 +23,93 @@ def stop(ok, msg):
         raise RuntimeError(msg)
 
 
-def normalized(path):
-    return Path(bpy.path.abspath(path)).resolve()
-
-
-def local_library(lib):
-    if lib is None:
-        return ROOT / "Campus.blend"
-    return (
-        normalized(lib.filepath)
-        if lib.parent is None
-        else Path(bpy.path.abspath(lib.filepath, library=lib.parent)).resolve()
-    )
-
-
 source = ROOT / "Campus.blend"
 stop(bpy.app.version[:2] == (4, 5), "Use Blender 4.5 LTS")
 bpy.ops.wm.open_mainfile(filepath=str(source), load_ui=False, use_scripts=False)
 sc = bpy.context.scene
 bpy.context.view_layer.update()
 deps = bpy.context.evaluated_depsgraph_get()
-manual_files = sorted((ROOT / "parts").glob("*.blend"))
-stop(
-    len(manual_files) == 15
-    and [p.name[:2] for p in manual_files] == [f"{i:02}" for i in range(1, 16)],
-    "Expected the 15 numbered files in parts",
-)
-expected = {p.name for p in manual_files} | {"Surfaces.blend"}
-names = {q.filepath.replace("\\", "/").rsplit("/", 1)[-1] for q in bpy.data.libraries}
-stop(expected == names, "Unexpected or missing linked file " + repr(expected ^ names))
-for l in bpy.data.libraries:
-    p = local_library(l)
-    stop(
-        not l.is_missing
-        and p.is_file()
-        and p.parent in (ROOT / "parts", ROOT / "shared"),
-        "Re-link the libraries using relative paths",
-    )
+stop(len(bpy.data.scenes) == 1, "Campus.blend should contain one campus scene")
+stop(not bpy.data.libraries, "Make linked data local before saving Campus.blend")
 for t in ["objects", "materials", "meshes", "collections", "images"]:
     stop(not any(x.is_missing for x in getattr(bpy.data, t)), "Missing " + t)
 stop(
     not (bpy.data.sounds or bpy.data.movieclips or bpy.data.texts),
     "Remove videos, audio and embedded scripts",
 )
-for im in bpy.data.images:
-    if im.source != "FILE" or im.packed_file:
-        continue
-    path = Path(bpy.path.abspath(im.filepath, library=im.library)).resolve()
-    stop(
-        path.parent == ROOT / "textures" and path.is_file(),
-        "Missing or external texture " + im.name,
-    )
-spec = json.loads((ROOT / "tour/materials.json").read_text("utf8"))
+
+
+def load_table(name):
+    return json.loads((ROOT / "tour" / name).read_text("utf8"))
+
+
+spec = load_table("materials.json")
 base = {m["name"]: n for n, m in enumerate(spec)}
 index = {}
+place_ids = {row["id"] for row in load_table("zones.json")}
+
+
+def unpack_surfaces():
+    """Use only packed image payloads. Never resolve a stored path on the host."""
+    folder = CACHE / "textures"
+    folder.mkdir(exist_ok=True)
+    needed = {m["tex"] for m in spec if m["tex"]} | {"sky"}
+    seen = set()
+    for im in bpy.data.images:
+        if im.source != "FILE":
+            stop(im.source in {"GENERATED", "VIEWER"}, "Unsupported image " + im.name)
+            continue
+        stop(len(im.packed_files) == 1 and im.packed_file.size, "Pack image " + im.name)
+        # Blender's // prefix denotes a relative path even on Windows.
+        key = PurePosixPath(im.filepath_raw.replace("\\", "/")).stem
+        if key not in needed:
+            continue
+        stop(re.fullmatch("[a-z0-9_]+", key) and key not in seen, "Invalid or duplicate texture " + key)
+        seen.add(key)
+        # Decode by image signature, independent of the original file extension.
+        target = folder / ("sky.hdr" if key == "sky" else key + ".img")
+        stop(target.resolve() == target, "Invalid texture cache path")
+        target.write_bytes(im.packed_file.data)
+    stop(seen == needed, "Missing packed textures " + str(sorted(needed - seen)))
+    return len(seen)
+
+
+def camera_index():
+    """Use stable study keys with the actual Blender lens and optical centre."""
+    rows = load_table("cameras.json")
+    markers = [m for m in sc.timeline_markers if m.camera]
+    cameras = {m.frame: m.camera for m in markers}
+    stop(
+        len(rows) == len(markers) and set(cameras) == {c["frame"] for c in rows},
+        "Match the camera markers to the frame numbers in tour/cameras.json",
+    )
+    for row in rows:
+        ob = cameras[row["frame"]]
+        camera = ob.data
+        stop(camera.type in {"PERSP", "ORTHO"}, "Unsupported camera: " + ob.name)
+        # Keep plan view 113 orthographic in Blender. The interactive
+        # viewer uses its saved perspective lens for the top-down view.
+        # The web camera keeps a level horizon and a 36 mm horizontal sensor.
+        size = camera.sensor_width
+        axis = Vector((camera.shift_x * size, camera.shift_y * size, -camera.lens))
+        matrix = ob.matrix_world
+        start = matrix.translation
+        aim = start + 12 * (matrix.to_quaternion() @ axis.normalized())
+        lens = 36 * camera.lens / size
+        row["pose"] = [round(x, 7) for x in (*start, *aim, lens)] + [row.pop("hour", 0)]
+    return rows
+
+
+with source.open("rb") as file:
+    model = {
+        "sha256": hashlib.file_digest(file, "sha256").hexdigest(),
+        "textures": unpack_surfaces(),
+        "cameras": camera_index(),
+    }
+(CACHE / "model.json").write_text(
+    json.dumps(model, ensure_ascii=False, allow_nan=False), encoding="utf8"
+)
+info("Campus.blend", model["sha256"], model["textures"], "textures", len(model["cameras"]), "cameras")
 
 
 def srgb(c):
@@ -94,11 +130,7 @@ def matid(m):
     key = m.as_pointer()
     if key in index:
         return index[key]
-    linked = (
-        m.library
-        and m.library.filepath.replace("\\", "/").rsplit("/", 1)[-1] == "Surfaces.blend"
-    )
-    if linked and m.name in base:
+    if m.name in base:
         i = base[m.name]
         # Water-streaked granite and transmission glass have separate measured display tints.
         if m.name not in {"喷泉 · 旋纹红花岗石", "图书馆 · 透光玻璃"}:
@@ -109,7 +141,7 @@ def matid(m):
         i = len(spec)
         stop(
             i < 256,
-            "WebGL budget 256 materials. Reuse samples in shared/Surfaces.blend",
+            "WebGL supports 256 materials. Reuse the existing Campus.blend materials.",
         )
         rgb = m.diffuse_color[:3]
         rough = m.roughness
@@ -143,15 +175,6 @@ def bake_geometry():
     bpy.context.view_layer.update()
     linked = defaultdict(list)
     static = []
-    summary = {
-        p.name: {
-            "objects": 0,
-            "triangles": 0,
-            "plants": 0,
-            "digest": hashlib.sha256(p.read_bytes()).hexdigest()[:14],
-        }
-        for p in manual_files
-    }
 
     def shoot_layer(obj):
         return any(
@@ -169,11 +192,11 @@ def bake_geometry():
         }:
             return
         org = ob.original
-        lib = org.library or (org.data and org.data.library)
-        src = local_library(lib).name
-        if src not in summary:
-            raise RuntimeError("Place geometry in a linked partition, not Campus.blend")
-        row = summary[src]
+        # A display hint for G / Shift-click and early detail loading. New
+        # geometry can be placed anywhere, including the scene root.
+        place = org.get("漫游地点", 15 if org.get("species") else 12)
+        if not isinstance(place, int) or place not in place_ids:
+            place = 12
         M = transform if transform is not None else ob.matrix_world.copy()
         if not np.isfinite(np.array(M)).all():
             raise ValueError("Invalid object transform")
@@ -183,10 +206,6 @@ def bake_geometry():
         me = (org.data if source_tree else ob.data) if ob.type == "MESH" else ob.to_mesh()
         if not me or not len(me.polygons):
             return
-        row["objects"] += 1
-        row["triangles"] += (
-            len(me.loops) - 2 * len(me.polygons) if not org.get("species") else 0
-        )
         if org.get("species") and ob.type == "MESH" and (not org.modifiers or source_tree):
             x, y, z = M.to_scale()
             if (
@@ -195,9 +214,8 @@ def bake_geometry():
                 and M.to_3x3().determinant() > 0
             ):
                 linked[me].append((org.get("species"), M))
-                row["plants"] += 1
                 return
-        static.append((me, M, ob, int(src[:2])))
+        static.append((me, M, ob, place))
 
     for inst in deps.object_instances:
         if inst.is_instance:
@@ -207,20 +225,11 @@ def bake_geometry():
         elif inst.show_self:
             add(inst.object)
     stop(
-        all(row["objects"] > 0 for row in summary.values()),
-        "A partition is empty or hidden "
-        + str([p for p, r in summary.items() if not r["objects"]]),
-    )
-    stop(
         len(linked) > 0 and len(static) > 0,
         "Empty main geometry or missing tree assets",
     )
-    parts_out = ROOT / ".build/partitions.json"
-    parts_out.write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8"
-    )
     info(
-        "15 zones",
+        "One campus scene",
         len(static),
         "static meshes",
         sum(len(a) for a in linked.values()),
@@ -301,7 +310,7 @@ def bake_geometry():
     vlist = []
     ilist = []
     n = 0
-    # Store only partition numbers and cumulative vertex ranges, never object labels.
+    # Store only location hints and cumulative vertex ranges, never object labels.
     parts["sourceRanges"] = []
     for me, M, ob, zone in static:
         v, i = unpack(me, M, ob)

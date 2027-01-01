@@ -86,6 +86,7 @@ def scrub(original):
         if kind not in (
             "FileSelectParams",
             "Image",
+            "ImagePackedFile",
             "Library",
             "FileGlobal",
             "FileAssetSelectParams",
@@ -110,7 +111,7 @@ def scrub(original):
                 current = src.split(b"\0", 1)[0]
                 if typ == "FileSelectParams" and field in ("dir", "file", "renamefile"):
                     target = b"//" if field == "dir" else b""
-                elif typ in ("Image", "Library") and field in ("name", "filepath"):
+                elif typ in ("Image", "ImagePackedFile", "Library") and field in ("name", "filepath"):
                     if current and not current.startswith(b"//"):
                         raise ValueError(
                             "Use File > External Data > Make Paths Relative before sharing."
@@ -134,8 +135,9 @@ def scrub(original):
 def audit(b):
     if b[:9] != b"BLENDER-v":
         raise ValueError("Expected Blender 4.5 file")
+    lower = b.lower()
     if any(
-        s in b.lower()
+        s in lower
         for s in (
             b"\\users\\",
             b"/users/",
@@ -152,6 +154,7 @@ def audit(b):
         )
     ):
         raise ValueError("Local metadata or embedded media path")
+    del lower
     for match in re.finditer(
         rb"(?i)(?<![A-Za-z0-9])[a-z]:[\\/](?!/)[A-Z0-9_. -]{2,98}[\\/][^\\/\x00-\x1f]{2,120}",
         b,

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Rebuild 15 partitions and check walks
+    name: Rebuild Campus.blend and check walks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -39,10 +39,11 @@ jobs:
         with:
           node-version: "22"
           package-manager-cache: false
-      - name: Check Blender sources
+      - name: Check the single Blender source
         run: |
           git lfs fsck
-          test "$(git lfs ls-files -n | wc -l)" -eq 18
+          test "$(git ls-files '*.blend')" = "Campus.blend"
+          test "$(git lfs ls-files -n)" = "Campus.blend"
           python -m pip install --only-binary=:all: -r tools/requirements.txt
       - name: Install the Blender 4.5.18 Python module in an isolated environment
         shell: bash
@@ -58,7 +59,7 @@ jobs:
           python -c 'import moderngl as gl; c=gl.create_standalone_context(require=330,backend="egl"); print(c.info["GL_RENDERER"]); c.release()'
           "$bp" -c 'import bpy; assert bpy.app.version == (4, 5, 18)'
           echo "BLENDER_PYTHON=$bp" >> "$GITHUB_ENV"
-      - name: Export linked meshes, materials, lighting and routes
+      - name: Export the campus, packed textures, cameras and routes
         run: python tools/build.py
       - name: Package the viewer only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

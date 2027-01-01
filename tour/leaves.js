@@ -26,7 +26,7 @@ class LeafCanopy {
             !material[raw[j * 20 + 15]]) continue;
         let p = j * 5;
         const fold = u >= 0x4800 && u < 0x4a00, bent = u >= 0x4a00;
-        if (j + (fold || bent ? 8 : 4) > end) throw Error('枝条顶点超出分区');
+        if (j + (fold || bent ? 8 : 4) > end) throw Error('枝条顶点超出范围');
         const k = out.length;
         for (let a = 0; a < 3; a++, p++) {
           const base = fold ? co[p + 5] : (co[p] + co[p + 5]) * .5;

@@ -1,16 +1,43 @@
 # 省实路一号
 
-广东实验中学荔湾校区的校友三维复原项目。校园按米建模，15 个分区共用一个坐标系。不同年代的影像有差异，部分室内和遮挡处按比例补画。此项目由校友维护，与校方无隶属关系，不能作为通行指南。
+广东实验中学荔湾校区的校友三维复原项目。**只打开仓库根目录的 [Campus.blend](Campus.blend) 建模。** 建筑、道路、树木、贴图和 290 个校对机位都在这个文件里。用 Blender 4.5 LTS 打开即可跨楼编辑，漫游也从它生成。
 
-[分区表](#按文件分工)　·　[本机预览](BUILD.md)　·　[问题反馈](https://github.com/cccyyylll888/gdsy-campus/issues)　·　[290 个校对机位](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+[取得模型](#取得模型)　·　[两人协作](#两人协作)　·　[本机预览](BUILD.md)　·　[按地点查看](#按地点查看)　·　[机位索引](Review.md)　·　[地图与推定范围](地图依据.md)　·　[资料及使用范围](CREDITS.md)
+
+不同年代的校园有变化，部分室内、背面和遮挡处按比例估建。本项目与校方无隶属关系，仅供虚拟漫游和模型校对。
+
+## 取得模型
+
+安装 [Git](https://git-scm.com/) 和 [Git LFS](https://git-lfs.com/)，在准备存放工程的目录运行以下命令。
+
+~~~shell
+git lfs install
+git clone https://github.com/cccyyylll888/gdsy-campus.git
+cd gdsy-campus
+git lfs pull
+git lfs fsck
+~~~
+
+`Campus.blend` 是仓库中唯一的 Blender 文件。若只拿到一百多字节的文件，说明拿到了 LFS 指针，请在仓库目录运行 `git lfs pull`。完整文件包含贴图，可以单独复制查看。参与修改请在 Git 工作目录内操作。
 
 ## 两人协作
 
-**两人都直接在 `main` 上改，本地检查通过后提交，执行 `git push origin main` 就行。** 不用另开分支、建 Issue、提 PR 或等审核。
+**轮流编辑同一个 `Campus.blend`，继续直接推送到 `main`。** 即使修改不同楼栋，也先约好谁持有模型。另一人可以同时校对照片、整理反馈或修改网页。无需另开分支或先建 Issue。
 
-两人各用自己的 GitHub 账号，都需要仓库写入权限。首次使用先[取得模型](#取得模型)，日常操作见[提交示例](#提交示例)。
+1. 接手前确认上一位已完成推送，关闭 Blender 中的旧文件，检查工作区并拉取最新版本。打开仓库根目录的 `Campus.blend`。
+2. 保存后重新打开文件，核对建筑交接、楼层标高、净宽和遮挡。用[本机预览](BUILD.md)走过改动处。网页按 G 可对照机位。
+3. [准备并推送](#提交示例)后告知对方提交号和变更位置。对方拉取后重新打开模型，避免把旧窗口的内容保存到新版本上。
 
-开工前互相说一声要改哪个文件，各自在本机拉取最新的 `main`。不同分区可以同时改，**同一个 `.blend` 一次只由一个人编辑**。前一个人推送后，另一个人拉取并重新打开文件再接手。
+从旧工程迁移时，有未交接的修改先另存到仓库外。Git LFS 无法合并两套几何改动。发生冲突时保留两份文件，选最新模型作底，在 Blender 用「文件 → 追加」带入需要的对象，核对重复网格、材质、世界坐标和通路，避免强制推送。
+
+## 在 Blender 打开
+
+| 操作 | 方法 |
+| --- | --- |
+| 查看整校 | 当前保存视角是第 84 帧正门。第 1 帧俯瞰校园。小键盘 0 切换相机视图，中键环绕，滚轮缩放，Shift 加中键平移。 |
+| 复核同一机位 | 鼠标放到时间线上，按左右方向键或输入帧号。第 3 帧看广场，49 看万有楼，71 看一体，113 看正北总平面，194 和 195 看东校道，252 看饭堂。 |
+| 修改建筑 | 在大纲视图按物体名称搜索，小键盘句点聚焦。集合按功能组织。进入编辑模式，将鼠标移到构件表面按 L 可选相连面。 |
+| 调整连廊 | 同时选择两端的建筑和楼板，在一个场景内对齐标高和开口。从通道两端检查踏步、护栏、悬空收边与遮挡。 |
 
 ## 在浏览器走一圈
 
@@ -52,95 +79,69 @@
 
 用 WASD 移动，鼠标拖动环顾。F 切换飞行和步行，E／Q 升降，双击建筑可以环绕。按 M 打开地图，选择「直达」或「沿路走」。触屏用左侧摇杆移动，右手拖动转头。
 
-- **G 选分区**。在 15 个文件和 290 个机位间切换，同一个机位可反复比对。Shift 加单击建筑或路面可查所属文件。系统依据碰撞面判断，遇到树、玻璃和细杆请在列表里确认。
-- **P 复制视角**。链接可恢复坐标、朝向、光线和视野。想让同学知道哪栋楼有问题，可在分区面板点「标出问题」。网页只打开一份 GitHub 草稿，点提交后才会公开。
-- **推送后刷新**。`main` 通过构建并发布后，网页会提示哪些分区变了。点「原位更新」后留在同一角度。个人保存的模型可以[在本机预览](BUILD.md)，不会自行发布。
+- **G 选地点和机位**。地点编号只用于导航、点选和浏览器优先加载。Shift 加单击建筑或路面可查坐标和附近地点。遇到树、玻璃和细杆请在列表里确认。
+- **P 复制视角**。链接可恢复坐标、朝向、光线和视野。在地点面板点「标出问题」可生成附带当前视角和帧号的 GitHub 反馈草稿，提交后公开。
+- **推送后刷新**。`main` 通过构建并发布后，网页会提示新版本。点「原位更新」可留在同一角度。[本机预览](BUILD.md)只显示本机修改。
 
-## 在 Blender 打开
+## 按地点查看
 
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 从任意角度看全校 | 用 Blender 4.5 LTS 打开 **Campus.blend**。中键环绕，滚轮缩放，Shift 加中键平移。 |
-| 对比同一个角度 | 打开 **Review.blend**，鼠标放在时间轴，按左右箭头换机位。例如 03 广场、37 湖岸、84 大门、87 图书馆、99 篮球场、105 喷泉、[114 饭堂外楼梯](https://cccyyylll888.github.io/gdsy-campus/#review=114)、[117 万有楼北侧讲台](https://cccyyylll888.github.io/gdsy-campus/#review=117)。 |
-| 修改建筑与环境 | 单独打开 **parts/** 下自己负责的文件。保存后重开 Campus.blend，或在大纲视图里重新加载该链接库。 |
+旧的 `#zone=01` 至 `#zone=15` 链接继续有效。下表提供定位，每一处都在同一份 `Campus.blend` 中编辑。
 
-## 取得模型
-
-安装 [Git](https://git-scm.com/) 和 [Git LFS](https://git-lfs.com/)。在准备存放模型的目录打开终端。仅用 GitHub 的普通 ZIP 可能拿到很小的 LFS 指针。克隆完成后请保留目录结构。
-
-~~~shell
-git lfs install
-git clone https://github.com/cccyyylll888/gdsy-campus.git
-cd gdsy-campus
-git lfs pull
-git lfs fsck
-~~~
-
-如果 .blend 只有一百多字节，先在仓库目录运行 `git lfs pull`。出现粉色材质时，请检查 shared 和 textures 是否与 parts 同级，再用 Blender 的「文件 → 外部数据 → 报告缺失文件」检查路径。
-
-## 按文件分工
-
-按文件分工即可。比如篮球场和足球场都在 08，花园和湖岸都在 11，即使改的是不同地点，也要错开编辑。需要公开记录分工或反馈细节时，可以在漫游页按 G 打开对应分区。
-
-| 漫游定位 | parts 下的文件 | 负责范围 |
+| 漫游定位 | 地点 | 可检查的内容 |
 | --- | --- | --- |
-| [01 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=01) | [01-gate.blend](parts/01-gate.blend) | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
-| [02 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=02) | [02-wanyou.blend](parts/02-wanyou.blend) | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
-| [03 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=03) | [03-teaching.blend](parts/03-teaching.blend) | 博学楼、乐学楼、恒学楼、首层台阶和通廊、外廊饮水点、乐学楼教室样间、三栋楼的玻璃梯、外梯及相邻连廊 |
-| [04 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=04) | [04-clock.blend](parts/04-clock.blend) | 德政楼门厅、玻璃幕墙与钟楼 |
-| [05 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=05) | [05-chongshi.blend](parts/05-chongshi.blend) | 格致楼、崇实楼、弧形空中花园和天象馆 |
-| [06 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=06) | [06-library.blend](parts/06-library.blend) | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
-| [07 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=07) | [07-gym.blend](parts/07-gym.blend) | 第一体育馆、北侧门廊楼梯、看台与舞台、奖杯柜、北侧花廊 |
-| [08 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=08) | [08-track.blend](parts/08-track.blend) | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
-| [09 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=09) | [09-dorms.blend](parts/09-dorms.blend) | 宿舍门廊与床位样间、小卖部、饭堂入口、操场侧外楼梯与两个就餐区、连廊、宣传栏和校道减速带 |
-| [10 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=10) | [10-south.blend](parts/10-south.blend) | 模型南侧的扩建校舍与宿舍，分区名用于定位 |
-| [11 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=11) | [11-gardens.blend](parts/11-gardens.blend) | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
-| [12 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=12) | [12-roads.blend](parts/12-roads.blend) | 道路、后门、冠军林、树池、活动栏杆和周边地形 |
-| [13 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=13) | [13-canal.blend](parts/13-canal.blend) | 河涌、列车段、龙溪大道 |
-| [14 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=14) | [14-skyline.blend](parts/14-skyline.blend) | 远景楼群 |
-| [15 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=15) | [15-trees.blend](parts/15-trees.blend) | 校内外植物和共用树种网格 |
+| [01 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=01) | 大门与校名墙 | 东门、校名墙、伸缩门、右侧入口与前池喷头 |
+| [02 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=02) | 万有楼与广场 | 万有广场、万有楼台阶、报告厅、自习室与承运坛 |
+| [03 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=03) | 教学楼与连廊 | 博学楼、乐学楼、恒学楼、首层台阶和通廊、外廊饮水点、乐学楼教室样间、三栋楼的玻璃梯、外梯及相邻连廊 |
+| [04 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=04) | 德政楼与钟楼 | 德政楼门厅、玻璃幕墙与钟楼 |
+| [05 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=05) | 崇实楼与天象馆 | 格致楼、崇实楼、弧形空中花园和天象馆 |
+| [06 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=06) | 图书馆与新综合楼 | 综合教学大楼、图书馆阅览区、特藏区、三角中庭、外梯、内梯、两层地库和南山科教中心 |
+| [07 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=07) | 第一体育馆 | 第一体育馆、北侧门廊楼梯、看台与舞台、奖杯柜、北侧花廊 |
+| [08 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=08) | 运动场与二体 | 篮球场与两侧低栏、跑道、足球场与外圈围栏、第二体育馆 |
+| [09 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=09) | 宿舍与饭堂 | 宿舍门廊与床位样间、小卖部、饭堂入口、操场侧外楼梯与两个就餐区、连廊、宣传栏和校道减速带 |
+| [10 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=10) | 南侧扩建区 | 模型南侧的扩建校舍与宿舍，楼群内部仍待核实 |
+| [11 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=11) | 院士园与敬师亭 | 院士广场、喷泉两侧的院士园与纪念像步道、石球和水池、敬师亭、题名石、湖面、折桥及临水木栏 |
+| [12 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=12) | 校道与地面 | 道路、后门、冠军林、树池、活动栏杆和周边地形 |
+| [13 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=13) | 河涌与龙溪大道 | 河涌、列车段、龙溪大道 |
+| [14 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=14) | 周边楼群 | 远景楼群 |
+| [15 ↗](https://cccyyylll888.github.io/gdsy-campus/#zone=15) | 校园树木 | 校内外植物和共用树种网格 |
 
 ## 提交示例
 
-**开工前**，在仓库根目录运行 `git status`，确认工作区干净后同步。
+开工前检查状态。有未提交的工作时先妥善保留，确认工作区干净后再同步。
 
 ~~~shell
+git status
 git switch main
 git pull --ff-only origin main
+git lfs pull
 ~~~
 
-**改完在本地检查**。以东门为例，保存并关闭 `parts/01-gate.blend`，重开 `Campus.blend` 看校道接缝，用 `Review.blend` 第 84 和 96 帧核对正面和右侧。结束本机预览后，在[配好依赖的 Python 环境](BUILD.md#第一次运行)中执行以下命令，`01` 换成实际分区号。
+保存并关闭 `Campus.blend`，结束监听中的本机预览。在[配好依赖的 Python 环境](BUILD.md#第一次运行)中，用空暂存区运行以下命令。
 
 ~~~shell
-python tools/share.py 01
+python tools/share.py
 python tools/build.py
 git lfs status
-~~~
-
-`share.py` 会备份、清理路径并暂存一个分区，运行前暂存区要为空。改网页或脚本时，用 `git add -- 文件路径` 暂存对应文件，再跑完整构建。只改文档时，暂存改过的文件，核对排版和链接即可。
-
-**核对提交内容**。确认暂存区只有本次改动，检查未报错。
-
-~~~shell
 git diff --cached --check
 git diff --cached --stat
 ~~~
 
-**提交并直接推送**。提交说明写清改了哪里。
+`share.py` 会备份模型至 `.local/backups/`，清理本机路径，只暂存 `Campus.blend` 并检查 LFS 指针。它不会提交或推送。网页代码或文档的修改另用 `git add -- 文件路径` 暂存。只改文档时可直接核对排版、链接和暂存差异。
+
+确认检查通过，暂存区仅有本次改动，再提交并推送。
 
 ~~~shell
-git commit -m "校正东门门廊比例"
+git commit -m "校正东门门廊比例与相邻铺地"
 git push origin main
 ~~~
 
-如果对方先推送导致本次推送被拒，确认工作区干净后执行 `git pull --rebase origin main`，重新检查再推送。遇到 `.blend` 冲突就用 `git rebase --abort` 退出，按下方约定保留两版再处理。**不要强制推送**。网页会在 [Campus 构建](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml)通过后自动发布。
+如果远端已更新，先运行 `git fetch origin main`，查看双方改动。双方都改了模型时按[交接约定](#两人协作)保留两版处理。推送后可在 [Campus 构建](https://github.com/cccyyylll888/gdsy-campus/actions/workflows/campus.yml) 查看检查与自动发布进度。
 
 ## 共同约定
 
-- 分区中的主集合由总场景按名字引用。保留它的名称、文件名、相对路径和世界坐标。新增物体放进该集合或其下的子集合，放在场景根部的散件不会出现在总场景。场景用米为单位，正 X 向东，正 Y 向北，正 Z 向上。
-- 总场景只负责装配和两盏固定灯。几何体在各分区编辑。部分构件合并在同一网格，编辑模式下可把光标放到一块独立结构上，按 L 选择相连面。植物复用网格，改动一种树的网格前先确认是否想改该类型的所有实例。
-- 材质和天空来自 shared/Surfaces.blend。这个文件内的 206 个色卡只用于选材。建议由一位同学统筹共用材质，改一处会影响多栋楼。仅改变单个构件时，可在分区里复制出独立材质再改名。贴图位于 textures，保留相对路径。
-- 多人若误改同一文件，各自先把版本另存到仓库外，选一个版本作底，再用 Blender 的“追加”功能移入另一版的必要物体，检查重复网格。Git LFS 不会自动合并两套几何修改。
-- 原始照片、视频、人员信息、本地备份和安装程序请留在本机。只提交有权分享的内容。公开可浏览，模型整体的再使用许可尚未选定。
+- 保持世界坐标。一个 Blender 单位等于一米，X 正向朝东、Y 正向朝北、Z 正向朝上。
+- 新物体可以放在同一场景的任意可见集合。集合用于整理选择和显示。植物实例可能共用网格，修改前先看是否会影响同类植物。
+- 共用材质和原始贴图均在 `Campus.blend` 内。网页当前使用全部 256 个材质槽，新构件请复用已有材质。保留已用材质和贴图的名称。交接前确认外部数据已打包，库链接已转成本地数据。
+- 原始照片、视频、人员信息、备份和安装程序请留在本机。只提交有权分享的内容。模型整体的再使用许可尚未选定。
 
-[Blender 的链接与追加](https://docs.blender.org/manual/en/4.5/files/linked_libraries/link_append.html) · [安装 Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage)
+[Blender 的链接与追加](https://docs.blender.org/manual/en/4.5/files/linked_libraries/link_append.html) · [安装 Git LFS](https://git-lfs.com/)

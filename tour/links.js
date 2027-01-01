@@ -212,9 +212,8 @@ async function checkBuild() {
       return;
     if (v.published && v.published < web.published) return;
     nextRelease = v.version;
-    const changed = zones.filter((z) => z.digest !== v.parts?.[z.file]).map((z) => zoneCode(z.id));
     $('updateLabel').textContent =
-      changed.length && changed.length <= 3 ? '分区 ' + changed.join('、') + ' 已更新' : '校园有新版本';
+      v.model && v.model !== web.model ? '整校模型已更新' : '校园有新版本';
     $('updateZone').hidden = false;
   } catch {
   } finally {

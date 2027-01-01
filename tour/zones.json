@@ -1,7 +1,6 @@
 [
   {
     "id": 1,
-    "file": "01-gate.blend",
     "title": "大门与校名墙",
     "spot": 1,
     "spots": [
@@ -14,7 +13,6 @@
   },
   {
     "id": 2,
-    "file": "02-wanyou.blend",
     "title": "万有楼与广场",
     "spot": 8,
     "spots": [
@@ -29,7 +27,6 @@
   },
   {
     "id": 3,
-    "file": "03-teaching.blend",
     "title": "教学楼与连廊",
     "spot": 33,
     "spots": [
@@ -47,7 +44,6 @@
   },
   {
     "id": 4,
-    "file": "04-clock.blend",
     "title": "德政楼与钟楼",
     "spot": 6,
     "spots": [
@@ -59,7 +55,6 @@
   },
   {
     "id": 5,
-    "file": "05-chongshi.blend",
     "title": "崇实楼与天象馆",
     "spot": 10,
     "spots": [
@@ -75,7 +70,6 @@
   },
   {
     "id": 6,
-    "file": "06-library.blend",
     "title": "图书馆与新综合楼",
     "spot": 12,
     "spots": [
@@ -94,7 +88,6 @@
   },
   {
     "id": 7,
-    "file": "07-gym.blend",
     "title": "第一体育馆",
     "spot": 14,
     "spots": [
@@ -108,7 +101,6 @@
   },
   {
     "id": 8,
-    "file": "08-track.blend",
     "title": "运动场与二体",
     "spot": 16,
     "spots": [
@@ -124,7 +116,6 @@
   },
   {
     "id": 9,
-    "file": "09-dorms.blend",
     "title": "宿舍与饭堂",
     "spot": 18,
     "spots": [
@@ -143,7 +134,6 @@
   },
   {
     "id": 10,
-    "file": "10-south.blend",
     "title": "南侧扩建区",
     "spot": 20,
     "spots": [
@@ -155,7 +145,6 @@
   },
   {
     "id": 11,
-    "file": "11-gardens.blend",
     "title": "院士园与敬师亭",
     "spot": 4,
     "spots": [
@@ -172,7 +161,6 @@
   },
   {
     "id": 12,
-    "file": "12-roads.blend",
     "title": "校道与地面",
     "spot": 42,
     "spots": [
@@ -187,7 +175,6 @@
   },
   {
     "id": 13,
-    "file": "13-canal.blend",
     "title": "河涌与龙溪大道",
     "spot": 22,
     "spots": [
@@ -210,7 +197,6 @@
   },
   {
     "id": 14,
-    "file": "14-skyline.blend",
     "title": "周边楼群",
     "spot": 21,
     "spots": [
@@ -232,7 +218,6 @@
   },
   {
     "id": 15,
-    "file": "15-trees.blend",
     "title": "校园树木",
     "spot": 24,
     "spots": [

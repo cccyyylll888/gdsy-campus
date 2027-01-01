@@ -1,4 +1,4 @@
-"""Rebuild the public WebGL viewer from the linked Blender files. No Git writes or uploads."""
+"""Rebuild the public WebGL viewer from Campus.blend. No Git writes or uploads."""
 
 import argparse
 from pathlib import Path
@@ -37,15 +37,14 @@ def run(*command):
 
 
 def sources():
-    files = [ROOT / "Campus.blend", ROOT / "Review.blend", ROOT / "reference.json"]
-    for folder in ("shared", "parts", "textures", "tour", "tools"):
+    files = [ROOT / "Campus.blend", ROOT / "reference.json"]
+    for folder in ("tour", "tools"):
         files.extend(
             p
             for p in (ROOT / folder).rglob("*")
             if p.is_file()
             and p.suffix
             in {
-                ".blend",
                 ".js",
                 ".py",
                 ".json",
@@ -77,11 +76,11 @@ def stage(args):
     bpy_python = os.environ.get("BLENDER_PYTHON") if not args.blender else None
     blender = None if bpy_python else blender_path(args.blender)
     before = stamp()
-    files = [p for p in sources() if p.suffix == ".blend"]
-    if len(files) != 18 or any(p.stat().st_size <= 1024 for p in files):
-        raise ValueError("请检查 18 个 Blender 文件是否齐全。先运行 git lfs pull。")
+    model = ROOT / "Campus.blend"
+    if not model.is_file() or model.stat().st_size <= 1024:
+        raise ValueError("请运行 git lfs pull 取得完整的 Campus.blend。")
     if not args.preview:
-        run(PYTHON, TOOLS / "hygiene.py", *files)
+        run(PYTHON, TOOLS / "hygiene.py", model)
     if bpy_python:
         run(bpy_python, TOOLS / "export_scene.py")
     else:
@@ -127,7 +126,7 @@ def watch(args):
     with server(args.port) as http:
         addr = "http://127.0.0.1:" + str(http.server_address[1]) + "/"
         threading.Thread(target=http.serve_forever, daemon=True).start()
-        log("本机预览", addr, "。保存分区后自动重建，按 Ctrl+C 退出。")
+        log("本机预览", addr, "。保存 Campus.blend 后自动重建，按 Ctrl+C 退出。")
         opened = False
         try:
             while True:
@@ -143,7 +142,7 @@ def watch(args):
                     if current != stamp():
                         continue
                     origin = current
-                    log("读取修改后的分区…")
+                    log("读取修改后的 Campus.blend…")
                     origin = stage(args)
                 except (
                     OSError,

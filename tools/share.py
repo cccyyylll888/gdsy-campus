@@ -1,4 +1,4 @@
-"""Prepare exactly one selected Blender partition for a public commit."""
+"""Prepare the self-contained Campus.blend for a public commit."""
 
 import argparse
 import hashlib
@@ -18,23 +18,22 @@ def git(*args):
 
 
 def digest(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    with p.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def prepare(code):
-    if not code.isdecimal() or not 1 <= int(code) <= 15:
-        raise ValueError("请输入 01 到 15 之间的分区号。")
+def prepare():
     if Path(git("rev-parse", "--show-toplevel")).resolve() != ROOT:
         raise ValueError("请从项目的 Git 工作目录运行。")
-    [work] = (ROOT / "parts").glob(f"{int(code):02d}-*.blend")
-    if work.resolve() != work or work.stat().st_size < 1024:
-        raise ValueError("请先用 git lfs pull 取得完整的分区文件。")
+    work = ROOT / "Campus.blend"
+    if work.resolve() != work or not work.is_file() or work.stat().st_size < 1024:
+        raise ValueError("请先用 git lfs pull 取得完整的 Campus.blend。")
     name = work.relative_to(ROOT).as_posix()
     git("ls-files", "--error-unmatch", "--", name)
     if git("ls-files", "-u", "--", name):
-        raise ValueError("请先处理这一分区的合并冲突。")
+        raise ValueError("请先处理 Campus.blend 的合并冲突。")
     if git("diff", "--cached", "--name-only"):
-        raise ValueError("已有暂存的改动，请先核对并提交，用空的暂存区准备分区。")
+        raise ValueError("已有暂存的改动，请先核对并提交，用空的暂存区准备整校模型。")
     git("lfs", "version")
     if not git("check-attr", "filter", "--", name).endswith("filter: lfs"):
         raise ValueError("请检查 .gitattributes 的 LFS 选项。")
@@ -54,7 +53,7 @@ def prepare(code):
         export_copy(backup, dst)
         check(dst)
         if digest(work) != before:
-            raise ValueError("检测到分区在准备期间被修改。请保存并关闭分区后重试。")
+            raise ValueError("准备时检测到模型有改动，请保存并关闭 Campus.blend 后重试。")
         if digest(dst) != before:
             os.replace(dst, work)
     git("add", "--", name)
@@ -70,5 +69,5 @@ def prepare(code):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("zone", help="01 to 15")
-    prepare(parser.parse_args().zone)
+    parser.parse_args()
+    prepare()

@@ -1,4 +1,4 @@
-"""保留省实路一号 Blender 的顶点、法线、UV、实例与材质表，按分区整理帧前可见性数据。"""
+"""保留省实路一号 Blender 的顶点、法线、UV、实例与材质表，整理首帧可见性数据。"""
 
 from pathlib import Path
 import json, gzip, hashlib, time
@@ -6,14 +6,13 @@ import numpy as np
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
-import cv2 as cv
-from foliage import CROWN_LUMA, surface_channels
+from foliage import CROWN_LUMA, sky_radiance, surface_channels
 
 out = root / ".build/data"
 out.mkdir(exist_ok=True, parents=True)
 geo = root / ".build/scene"
 src = root / "tour/gl"
-A = root / "textures"
+A = root / ".build/scene/textures"
 db = json.loads((geo / "scene.json").read_text("utf-8"))
 
 
@@ -77,7 +76,7 @@ def materials():
                 dest.with_suffix(".webp"), quality=92, method=4
             )
             db["sides"].append(0)
-    sky = cv.imdecode(np.fromfile(A / "sky.hdr", dtype=np.uint8), -1)[:, :, ::-1]
+    sky = sky_radiance(A)
     sky = np.clip(sky, 0, 10)
     # High dynamic range sky encoded with a square root shoulder.
     sky = np.rint(255 * np.sqrt(sky / (sky + 1))).astype(np.uint8)

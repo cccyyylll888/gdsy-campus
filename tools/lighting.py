@@ -7,10 +7,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 src = ROOT / "tour/gl"
-AS = ROOT / "textures"
+AS = ROOT / ".build/scene/textures"
 CACHE = ROOT / ".build/scene"
-import cv2 as cv, moderngl as gl
-from foliage import CROWN_LUMA, surface_channels
+import moderngl as gl
+from foliage import CROWN_LUMA, sky_radiance, surface_channels
 
 start = time.perf_counter()
 
@@ -244,7 +244,7 @@ class Lighting:
         self.atlas.filter = (gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR)
         self.atlas.anisotropy = 4
         self.atlas.use(1)
-        sky = cv.imdecode(np.fromfile(AS / "sky.hdr", dtype=np.uint8), -1)[:, :, ::-1]
+        sky = sky_radiance(AS)
         self.sky = c.texture(
             (sky.shape[1], sky.shape[0]),
             3,

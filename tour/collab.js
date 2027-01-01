@@ -22,7 +22,7 @@ function pickAt(x, y) {
   const hit = hitAt(x, y);
   endPicking();
   if (!hit) {
-    toast('这里没有可识别的建筑面，请按 G 从分区列表选择。', 2800);
+    toast('这里没有可识别的建筑面，请按 G 从地点列表选择。', 2800);
     return;
   }
   showTeam(hit);
@@ -36,24 +36,21 @@ function zoneIssues(z) {
   return (
     repoURL +
     '/issues?' +
-    new URLSearchParams({ q: 'is:issue is:open in:title "[分区 ' + zoneCode(z.id) + ']"' })
+    new URLSearchParams({ q: 'is:issue is:open in:title "[校对 ' + zoneCode(z.id) + ']"' })
   );
 }
-function issueURL(z, kind) {
-  const prefix = (kind === 'claim' ? '[分区 ' : '[校对 ') + zoneCode(z.id) + '] ';
-  const issueTitle = prefix + z.title + ' · ' + (kind === 'claim' ? '认领' : '实景差异');
+function issueURL(z) {
+  const issueTitle = '[校对 ' + zoneCode(z.id) + '] ' + z.title + ' · 实景差异';
   const pt = selectedHit?.point;
   const b = [
-    '分区文件  **parts/' + z.file + '**',
+    '整校模型 **Campus.blend** · ' + z.title,
     '',
     '[在校园里查看这个角度](' + linkToView(publicSite, true) + ')',
-    selectedFrame ? 'Review.blend 第 ' + selectedFrame + ' 帧' : '',
+    selectedFrame ? 'Campus.blend 第 ' + selectedFrame + ' 帧' : '',
     pt ? '模型坐标（米）  ' + pt.map((x, i) => 'XYZ'[i] + ' ' + x.toFixed(3)).join('，') : '',
     web.local ? '来自本机预览，公开版可能有差异。' : '模型版本  ' + web.version.slice(0, 9),
     '',
-    kind === 'claim'
-      ? '## 预计修改的范围\n\n\n## 预计交接时间（选填）'
-      : '## 与实景的差异\n\n\n## 建议怎么改',
+    '## 与实景的差异\n\n\n## 建议怎么改',
     '',
     '## 参考年份和依据',
     '',
@@ -65,15 +62,15 @@ function issueURL(z, kind) {
 function drawSelected() {
   const z = zoneById(chosenZone);
   $('zoneTitle').textContent = zoneCode(z.id) + '  ' + z.title;
-  $('zoneFile').textContent = z.file + ' ↗';
-  $('zoneFile').href = repoURL + '/blob/main/parts/' + z.file;
+  $('zoneFile').textContent = 'Campus.blend ↗';
+  $('zoneFile').href = repoURL + '/blob/main/Campus.blend';
   const r = reviewById(selectedFrame);
   $('zoneDescription').textContent = r
-    ? 'Review.blend · ' +
+    ? 'Campus.blend · ' +
       zoneCode(r.frame) +
       '　' +
       r.title +
-      (r.zones.length > 1 ? ' ｜ 相关分区 ' + r.zones.map(zoneCode).join('、') : '')
+      (r.zones.length > 1 ? ' ｜ 相关地点 ' + r.zones.map(zoneCode).join('、') : '')
     : z.summary;
   const coord = $('hitLocation');
   coord.hidden = !selectedHit;
@@ -97,14 +94,12 @@ function drawSelected() {
     };
     $('spotChips').append(btn);
   }
-  $('issueList').textContent = '查看进度 ↗';
   $('issueList').href = zoneIssues(z);
-  $('issueList').title = '到 GitHub 核对分区 ' + zoneCode(z.id) + ' 的认领情况';
-  $('newTask').textContent = '认领分区 ↗';
-  $('newTask').href = issueURL(z, 'claim');
-  $('newTask').title = '可在 GitHub 公开记录分工。两人已约好时可以跳过。';
-  $('newNote').href = issueURL(z, 'note');
-  $('newNote').title = '把这里的视角和分区编号带入一个公开的 GitHub 反馈草稿';
+  $('issueList').title = '在 GitHub 查看这个地点的反馈';
+  $('handoff').href = repoURL + '#两人协作';
+  $('handoff').title = '整校模型轮流编辑，查看交接方法';
+  $('newNote').href = issueURL(z);
+  $('newNote').title = '把这里的视角和地点编号带入一个公开的 GitHub 反馈草稿';
 }
 function showSelected() {
   changedView();
@@ -135,7 +130,7 @@ function listTeam(focus = false) {
     const z = all ? item : zoneById(item.zones[0]),
       id = all ? z.id : item.frame;
     const search = all
-      ? [z.file, z.title, z.summary, ...z.spots.map((j) => locations[j - 1].name)].join(' ')
+      ? [z.title, z.summary, ...z.spots.map((j) => locations[j - 1].name)].join(' ')
       : [item.title, z.title, item.key, item.frame >= 151 ? '四处修订 新增' : item.frame >= 127 ? '新增' : ''].join(' ');
     if (
       key &&
@@ -152,8 +147,8 @@ function listTeam(focus = false) {
     num.textContent = zoneCode(id);
     label.className = 'zlabel';
     label.textContent = item.title;
-    hint.textContent = all ? z.file.slice(3, -6) : '分区 ' + item.zones.map(zoneCode).join('/');
-    b.title = (all ? z.file : 'Review.blend 第 ' + id + ' 帧') + ' · ' + z.summary;
+    hint.textContent = all ? z.spots.length + ' 站' : '地点 ' + item.zones.map(zoneCode).join('/');
+    b.title = (all ? z.title : 'Campus.blend 第 ' + id + ' 帧') + ' · ' + z.summary;
     b.append(num, label, hint);
     b.onclick = () => selectRow(item);
     list.append(b);
@@ -171,7 +166,7 @@ function selectList(mode) {
   $('framesTab').setAttribute('aria-pressed', String(mode === 'frames'));
   $('zoneSearch').value = '';
   $('zoneSearch').placeholder =
-    mode === 'zones' ? '查找地点、文件名或编号' : '输入校对帧号或地点，如 84、敬师亭';
+    mode === 'zones' ? '查找地点或编号' : '输入校对帧号或地点，如 84、敬师亭';
   listTeam(true);
 }
 function showTeam(hit = null) {
@@ -187,7 +182,7 @@ function showTeam(hit = null) {
   );
   selectedHit = hit;
   if (hit || !preferred) {
-    // At a named stop prefer its own file. A centre ray can pass through
+    // At a named stop prefer its own location. A centre ray can pass through
     // the main gate all the way to the opposite sports hall.
     const source = locations[visitor.lastId];
     const atStop =
@@ -258,7 +253,7 @@ function setupTeam() {
     toast(
       c
         ? '机位 ' + zoneCode(c.frame) + ' · ' + c.title
-        : '分区 ' + zoneCode(chosenZone) + ' · ' + zoneById(chosenZone).title,
+        : '地点 ' + zoneCode(chosenZone) + ' · ' + zoneById(chosenZone).title,
     );
   };
   loadViews();

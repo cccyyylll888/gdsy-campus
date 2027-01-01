@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>省实路一号 · 自由漫游</title>
-<meta name="description" content="走进广东实验中学荔湾校区的校友三维复原。可步行、飞行、打开地图，参与 15 个 Blender 分区的校对。">
+<meta name="description" content="走进广东实验中学荔湾校区的校友三维复原。可步行、飞行、打开地图，按地点和机位校对整校模型。">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="@@FAVICON@@">
 <link rel="preload" as="image" href="@@COVER@@">
@@ -42,7 +42,7 @@
     <button data-mode="orbit" aria-pressed="false" title="环绕校园  O"><svg><use href="#orbitIcon"/></svg>环绕</button>
   </nav>
   <div class="glass float" id="tools">
-   <button id="openTeam" title="分区协作 · G" aria-label="分区协作"><svg><use href="#layerIcon"/></svg><span>分区</span></button>
+   <button id="openTeam" title="地点与机位 · G" aria-label="地点与机位"><svg><use href="#layerIcon"/></svg><span>地点</span></button>
    <button id="linkHere" class="icon" aria-label="复制视角链接 · P"><svg><use href="#shareIcon"/></svg></button>
    <i></i>
    <button id="sun" class="icon" aria-label="切换光线 · T"><svg><use href="#sunIcon"/></svg></button>
@@ -102,25 +102,25 @@
 </dialog>
 <dialog id="collab" aria-labelledby="teamHeading">
  <header>
-  <div class="teamTitle"><span class="eyebrow">CAMPUS / 15</span><h2 id="teamHeading">分区协作</h2></div>
-  <button class="identify" id="identify" title="点选建筑或路面，查找分区"><svg><use href="#pickIcon"/></svg>点选模型</button>
-  <button data-close class="icon" aria-label="关闭分区并留在当前视角"><svg><use href="#xIcon"/></svg></button>
+  <div class="teamTitle"><span class="eyebrow">CAMPUS</span><h2 id="teamHeading">地点与机位</h2></div>
+  <button class="identify" id="identify" title="点选建筑或路面，查找地点"><svg><use href="#pickIcon"/></svg>点选模型</button>
+  <button data-close class="icon" aria-label="关闭地点并留在当前视角"><svg><use href="#xIcon"/></svg></button>
  </header>
  <div class="teamTabs" role="group" aria-label="选择浏览方式">
-  <button id="zonesTab" aria-pressed="true">分区 <span>15</span></button>
+  <button id="zonesTab" aria-pressed="true">地点 <span>@@PLACES@@</span></button>
   <button id="framesTab" aria-pressed="false">校对机位 <span>@@CAMERAS@@</span></button>
   <button id="returnPose" title="回到打开面板前的位置">回到原位</button>
  </div>
- <div class="teamSearch"><input id="zoneSearch" placeholder="查找地点、文件名或编号" type="search" aria-label="查找分区或机位" spellcheck="false" autocomplete="off"></div>
- <div id="zoneList" aria-label="分区与校对机位"></div>
+ <div class="teamSearch"><input id="zoneSearch" placeholder="查找地点或编号" type="search" aria-label="查找地点或机位" spellcheck="false" autocomplete="off"></div>
+ <div id="zoneList" aria-label="地点与校对机位"></div>
  <section id="selectedZone">
-   <div class="zoneName"><strong id="zoneTitle"></strong><a id="zoneFile" target="_blank" rel="noreferrer" title="在 GitHub 打开分区文件"></a></div>
+   <div class="zoneName"><strong id="zoneTitle"></strong><a id="zoneFile" target="_blank" rel="noreferrer" title="在 GitHub 查看整校模型"></a></div>
    <p id="zoneDescription"></p>
    <p id="hitLocation" hidden></p>
    <div id="spotChips" class="zoneChips" aria-label="换一个位置"></div>
    <div class="collabLinks">
-    <a target="_blank" rel="noreferrer" id="issueList">查看进度 ↗</a>
-    <a target="_blank" rel="noreferrer" id="newTask">认领分区 ↗</a>
+    <a target="_blank" rel="noreferrer" id="issueList">查看反馈 ↗</a>
+    <a target="_blank" rel="noreferrer" id="handoff">交接说明 ↗</a>
     <a target="_blank" rel="noreferrer" id="newNote">标出问题 ↗</a>
    </div>
    <div class="zoneActions">
@@ -131,7 +131,7 @@
  </section>
 </dialog>
 <dialog id="copyManually" aria-labelledby="copyTitle"><header><h2 id="copyTitle">分享当前视角</h2><button data-close class="icon" aria-label="关闭"><svg><use href="#xIcon"/></svg></button></header><div class="scrollBody"><p>选中下方链接，复制给同学即可。</p><input readonly id="manualURL" aria-label="漫游链接"></div></dialog>
-<div id="pickBanner" hidden role="status" class="glass"><svg><use href="#pickIcon"/></svg><span>点选建筑或地面来查找分区</span><button id="endIdentify">取消</button></div>
+<div id="pickBanner" hidden role="status" class="glass"><svg><use href="#pickIcon"/></svg><span>点选建筑或地面来查找地点</span><button id="endIdentify">取消</button></div>
 <div id="updateZone" hidden class="glass" role="status"><span id="updateLabel">校园有新版本</span><button id="seeUpdate">原位更新</button><button id="later" class="icon" aria-label="稍后再看"><svg><use href="#xIcon"/></svg></button></div>
 <dialog id="options">
  <header><div><span class="eyebrow">VIEW</span><h2>漫游设置</h2></div><button data-close class="icon" aria-label="关闭设置"><svg><use href="#xIcon"/></svg></button></header>
@@ -157,11 +157,11 @@
  <div class="helpRow"><span>飞行时升高 ／ 降低</span><span><kbd>E</kbd> 或 <kbd>空格</kbd> ／ <kbd>Q</kbd></span></div>
  <div class="helpRow"><span>环绕全校 ／ 环绕一点</span><span><kbd>O</kbd> ／ 双击景物</span></div>
  <div class="helpRow"><span>地图 ／ 回到校门</span><span><kbd>M</kbd> ／ <kbd>R</kbd></span></div>
- <div class="helpRow"><span>分区协作 ／ 复制视角</span><span><kbd>G</kbd> ／ <kbd>P</kbd></span></div>
- <div class="helpRow"><span>查找建筑所属分区</span><span><kbd>Shift</kbd> ＋ 单击</span></div>
+ <div class="helpRow"><span>地点与机位 ／ 复制视角</span><span><kbd>G</kbd> ／ <kbd>P</kbd></span></div>
+ <div class="helpRow"><span>查询建筑所在地点</span><span><kbd>Shift</kbd> ＋ 单击</span></div>
  <div class="helpRow"><span>收藏视角 ／ 拍照</span><span><kbd>B</kbd> ／ <kbd>C</kbd></span></div>
  <div class="helpRow"><span>切换光线 ／ 隐藏界面</span><span><kbd>T</kbd> ／ <kbd>H</kbd></span></div>
- <p class="footnote"><b>一起校对</b> 打开「分区」可浏览 15 个文件和 @@CAMERAS@@ 个固定机位。点「点选模型」再点一处建筑，系统按碰撞面推荐分区。树冠、玻璃、细栏杆可能被穿过，请在列表里复核。认领与反馈在公开的 GitHub 页面提交。共享链接包含视角和时间光线，收藏只保存在当前浏览器。<br><b>校道图层</b> 地图下方可切换校道与地标。金色线表示主路，浅色虚线表示步道。线位来自公开地图、航拍与校友照片，部分位置按模型通行空间推定，仅供虚拟漫游。<br><b>沿路走</b> 在地面打开地图，选「沿路走」后点地标，也可以直接右键单击路面。按 WASD 或 Esc 随时停止，按住 Shift 加快。图书馆地库可走坡道进入。前往饭堂圆桌区时，会从操场侧上楼。空中机位会走到附近校道。<br><b>步行</b> 会沿地面和台阶移动。遇到水池或墙壁时可以绕开。<b>飞行</b> 能穿越模型，自由改变高度。<b>环绕</b> 时拖动旋转，滚轮改变距离，按 F 原地改用自由飞行。按方向键也可以移动与转向。</p>
+ <p class="footnote"><b>一起校对</b> 按 G 浏览 @@PLACES@@ 组地点和 @@CAMERAS@@ 个校对机位。点「点选模型」后再点一处建筑，可以查看坐标和附近地点。光线可能穿过树冠、玻璃或细栏杆。点「标出问题」会打开 GitHub 反馈草稿，提交后公开。所有建筑在同一个 Campus.blend 中编辑，两人轮流保存和交接。收藏只保存在当前浏览器。<br><b>校道图层</b> 地图下方可切换校道与地标。金色线表示主路，浅色虚线表示步道。线位来自公开地图、航拍与校友照片，部分位置按模型通行空间推定，仅供虚拟漫游。<br><b>沿路走</b> 在地面打开地图，选「沿路走」后点地标，也可以直接右键单击路面。按 WASD 或 Esc 随时停止，按住 Shift 加快。图书馆地库可走坡道进入。前往饭堂圆桌区时，会从操场侧上楼。空中机位会走到附近校道。<br><b>步行</b> 会沿地面和台阶移动。遇到水池或墙壁时可以绕开。<b>飞行</b> 能穿越模型，自由改变高度。<b>环绕</b> 时拖动旋转，滚轮改变距离，按 F 原地改用自由飞行。按方向键也可以移动与转向。</p>
  <p class="footnote"><b>触屏</b> 左手用摇杆，右手拖动转头。双指缩放，飞行时可用右下方的升降键。点小地图换地点。</p>
  <div class="wideRow"><button id="tryMap">打开地图</button><button data-close>继续漫游</button></div>
  </div>

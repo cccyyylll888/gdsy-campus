@@ -54,12 +54,11 @@ def gzip_bytes(b):
 db = load(data / "scene.json")
 db["path"] = load(data / "path.json")
 db["probes"] = load(data / "probes.json")
-parts = load(root / ".build/partitions.json")
+model = load(root / ".build/scene/model.json")
 zones = load(src / "zones.json")
-cameras = load(src / "cameras.json")
-assert [z["file"] for z in zones] == sorted(parts) and [z["id"] for z in zones] == list(
-    range(1, 16)
-)
+cameras = model["cameras"]
+place_ids = {z["id"] for z in zones}
+assert len(place_ids) == len(zones) and {12, 15} <= place_ids
 assert [c["frame"] for c in cameras] == list(range(1, len(cameras) + 1))
 # Shared study links and the current-view title both look up cameras by key.
 assert len({c["key"] for c in cameras}) == len(cameras), "Duplicate camera key"
@@ -67,18 +66,17 @@ assert len({c["key"] for c in cameras}) == len(cameras), "Duplicate camera key"
 spot_count = db["path"].pop("spotCount")
 assert type(spot_count) is int and spot_count > 0
 for z in zones:
-    z.update(parts[z["file"]])
     assert all(
         type(n) is int and 1 <= n <= spot_count for n in (z["spot"], *z["spots"])
-    ), f"Unknown location in {z['file']}"
+    ), f"Unknown destination for {z['title']}"
 for c in cameras:
-    assert c["zones"] and all(1 <= i <= 15 for i in c["zones"]) and len(c["pose"]) == 8
+    assert c["zones"] and all(i in place_ids for i in c["zones"]) and len(c["pose"]) == 8
 assert db["sourceRanges"] and db["colliders"] > 0
 
 
 # Keep all route surfaces, instanced vegetation and the architectural envelope in the first
 # transfer. Stable vertex remapping preserves the original triangle order and picking mask.
-def partition():
+def stream_geometry():
     raw = np.frombuffer(
         gzip.decompress((data / "vtx.gz").read_bytes()), dtype="u1"
     ).reshape(-1, 20)
@@ -169,7 +167,7 @@ def partition():
     return result
 
 
-files = partition()
+files = stream_geometry()
 
 
 def shoots():
@@ -272,12 +270,13 @@ if local:
 release = dict(
     version=version,
     published=int(time.time()),
-    parts={k: v["digest"] for k, v in parts.items()},
+    model=model["sha256"],
 )
 manifest = dict(
     files=files,
     bytes=size,
     initial=initial,
+    model=release["model"],
     zones=zones,
     cameras=cameras,
     local=local,
@@ -291,6 +290,7 @@ program = asset(bundle, "js")[0]
 page = textfile("index.html")
 for key, value in {
     "CAMERAS": str(len(cameras)),
+    "PLACES": str(len(zones)),
     "MAP": map_file,
     "COVER": cover,
     "FAVICON": icon,
@@ -304,4 +304,4 @@ assert not any(
 )
 write(site / "index.html", page.encode())
 write(site / "version.json", as_json(release).encode())
-print("Ready", version, "camera views", len(cameras), "zones", len(zones), flush=True)
+print("Ready", version, "camera views", len(cameras), "places", len(zones), flush=True)

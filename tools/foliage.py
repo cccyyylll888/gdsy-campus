@@ -1,5 +1,6 @@
 """Shared mip-safe leaf packing for both the light bake and the WebGL viewer."""
 
+import os
 import cv2 as cv
 import numpy as np
 
@@ -9,10 +10,17 @@ import numpy as np
 CROWN_LUMA = {"leaf": 139 / 255, "cluster": 137 / 255}
 
 
+def sky_radiance(folder):
+    # OpenCV's in-memory HDR decoder may create a temporary file. Read this
+    # cached file directly, with an ASCII relative name even on Windows.
+    sky = cv.imread(os.path.relpath(folder / "sky.hdr"), cv.IMREAD_UNCHANGED)
+    if sky is None or sky.ndim != 3 or sky.shape[2] != 3:
+        raise ValueError("Cannot read the packed sky.hdr")
+    return sky[:, :, ::-1]
+
+
 def surface_channels(folder, name, side, cutout):
-    path = folder / (name + ".png")
-    if not path.is_file():
-        path = folder / (name + ".jpg")
+    path = folder / (name + ".img")
     image = cv.imdecode(np.fromfile(path, dtype=np.uint8), -1)
     if image is None:
         raise ValueError(f"Cannot read texture {path.name}")

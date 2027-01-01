@@ -1178,6 +1178,22 @@ for (const dx of [-0.34, 0, 0.34]) {
   for (const z of [4.196, 8.246])
     pairs145('WY–HX across gallery ' + dx + '/' + z, [[29.84, 89.49 + dx], [35.83, 89.49 + dx], [39.1, 88.81 + dx], [53.6, 88.81 + dx]], z, z);
 }
+// Probe the bridge deck itself. A successful trip can step over a narrow gap.
+for (const x of [-29.8, -29.4, -28.95, -28.6]) {
+  for (let cm = 4422; cm <= 4730; cm++) {
+    const z = w.floor(x, cm / 100, 4.55);
+    if (Math.abs(z - 4.196) > 0.025) throw Error('Boxue bridge seam ' + [x, cm / 100, z]);
+  }
+}
+// Sample across the tapering paving between the arc and library forecourt.
+for (const [x, y] of [
+  [-4.9, 147.30847], [-1.5, 147.83102], [1.9, 148.30145], [5.3, 148.71971],
+  [8.7, 149.08602], [12.1, 149.42603], [15.5, 149.63289], [20.9, 149.53309], [29.1, 149.67189],
+]) {
+  const z = w.floor(x, y, 0.4);
+  if (Math.abs(z - 0.14) > 0.01) throw Error('Library paving seam ' + [x, y, z]);
+}
+
 // Check the seams between the former single-wing routes in both directions.
 // Test manual steps first, then the planner, elevation and collision along every
 // automatic trip. A path ending on the pavement below a camera is not a pass.
@@ -1213,7 +1229,7 @@ for (const dy of [-0.4, 0, 0.4]) {
   const connected = new Set([teaching.gates[0]]);
   for (const i of connected) for (const [j] of teaching.links[i]) connected.add(j);
   if (connected.size !== teaching.points.length) throw Error('Disconnected teaching gallery');
-  const views = JSON.parse(load('cameras.json'));
+  const views = JSON.parse(load('../.build/scene/model.json')).cameras;
   const fromView = (id) => {
     const [x, y, z] = views.find((c) => c.frame === id).pose;
     const p = w.safeLanding(x, y, z - 0.22, 0);
@@ -1245,9 +1261,15 @@ for (const dy of [-0.4, 0, 0.4]) {
     const lx = [43.15, 45.2, z], bx = [-54.05, 45.27, z];
     both('Lexue–Hengxue ' + z, lx, [67.64, 88.57, z], z - 0.15, z + 0.2);
     both('Lexue–Wanyou east ' + z, lx, [11.611, 89.767, z], z - 0.15, z + 0.2);
-    // The sill at the west entrance reaches 4.405 and 8.455 m.
+    // The west gallery and the landing meet across a short transition.
     const sill = w.floor(-28.92, 88.72, z + 0.25);
-    if (sill > z + 0.22) throw Error('High Wanyou threshold ' + sill);
+    if (!(Math.abs(sill - z) < 0.05)) throw Error('Uneven Wanyou threshold ' + sill);
+    for (const x of [-29.15, -28.92]) {
+      for (const y of [88.5, 88.63, 88.75, 88.9]) {
+        if (!(Math.abs(w.floor(x, y, z + 0.25) - z) < 0.05))
+          throw Error('West gallery seam ' + [x, y, z]);
+      }
+    }
     const westLimit = Math.max(z + 0.2, sill + 0.01);
     both('Boxue–Wanyou west ' + z, bx, [-11.65, 89.87, z], z - 0.15, westLimit);
     both('Boxue–west gallery ' + z, bx, [-32.43, 119.5, z], z - 0.15, westLimit);

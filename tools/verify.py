@@ -74,11 +74,28 @@ manifest = json.loads(
 )
 release = json.loads(read("version.json"))
 check(release["version"] == manifest["version"], "version")
-check(len(release["parts"]) == len(manifest["zones"]) == 15, "zones")
+with (ROOT / "Campus.blend").open("rb") as f:
+    model_sha = hashlib.file_digest(f, "sha256").hexdigest()
+model = json.loads((ROOT / ".build/scene/model.json").read_bytes())
 check(
-    len(manifest["cameras"]) >= 116
-    and manifest["cameras"] == json.loads((ROOT / "tour/cameras.json").read_bytes()),
+    release["model"] == manifest["model"] == model["sha256"] == model_sha,
+    "wrong Campus.blend version",
+)
+check(
+    manifest["zones"] == json.loads((ROOT / "tour/zones.json").read_bytes())
+    and not any("file" in z for z in manifest["zones"]),
+    "location index",
+)
+check(
+    len(manifest["cameras"]) >= 290 and manifest["cameras"] == model["cameras"],
     "camera index",
+)
+check(
+    all(
+        t not in source + read("index.html")
+        for t in ("Review.blend", "/parts/", "Surfaces.blend", "认领分区")
+    ),
+    "obsolete editor link",
 )
 size = 0
 for key, item in manifest["files"].items():

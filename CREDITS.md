@@ -4,6 +4,8 @@
 
 ## 环境贴图
 
+下列贴图已打包进 `Campus.blend`。原始照片、实拍视频与本机校对页面未收录在模型里。
+
 以下六份资源来自 [Poly Haven](https://polyhaven.com/license)，按 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。
 
 | 文件 | 来源 |
@@ -31,4 +33,4 @@
 
 ## 枝叶面片
 
-本次更新的 `textures/cluster.png` 和 `textures/leaf.png` 为使用 OpenAI 图像生成工具新生成的透明灰度枝叶纹理，模型按材质染色。两张纹理不属于上文的 CC0 环境资产。实拍和参考录屏只用于本地比对。
+本次更新的 `cluster.png` 和 `leaf.png` 为使用 OpenAI 图像生成工具新生成的透明灰度枝叶纹理，模型按材质染色。两张纹理不属于上文的 CC0 环境资产。实拍和参考录屏只用于本地比对。
